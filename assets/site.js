@@ -33,10 +33,30 @@ for (const group of document.querySelectorAll('.group')) left += !(group.hidden 
 document.querySelector('.none').hidden = left > 0;
 };
 }
+const systems = {
+win: { folder: 'C:\\7DTD-Friends', shell: 'PowerShell', check: 'Get-FileHash .\\ModSync-Player.zip' },
+linux: { home: '/home/', shell: 'Terminal', check: 'sha256sum ModSync-Player.zip' },
+mac: { home: '/Users/', shell: 'Terminal', check: 'shasum -a 256 ModSync-Player.zip' }
+};
+const user = document.getElementById('user');
+let system = /mac/i.test(navigator.platform) ? 'mac' : /linux/i.test(navigator.platform) && !/android/i.test(navigator.userAgent) ? 'linux' : 'win';
+function steps() {
+if (!user) return;
+const { home, folder: fixed, shell, check } = systems[system];
+const folder = home ? home + (user.value.trim().replace(/["/]/g, '') || '<name>') + '/7DTD-Friends' : fixed;
+const lines = { folder, check, options: `-UserDataFolder="${folder}" -PlayerPrefsFile=true` };
+for (const [name, line] of Object.entries(lines)) document.querySelector(`[data-v=${name}]`).textContent = line;
+document.querySelector('.user').hidden = !home;
+for (const spot of document.querySelectorAll('[data-shell]')) spot.textContent = shell;
+for (const b of document.querySelectorAll('[data-os]')) b.setAttribute('aria-pressed', b.dataset.os === system);
+}
+for (const b of document.querySelectorAll('[data-os]')) b.onclick = () => { system = b.dataset.os; steps(); };
+if (user) user.oninput = steps;
 fetch('/join.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(join => {
 if (!/^https:\/\//.test(join.zip || '')) return;
-join.options = `-UserDataFolder="${join.folder}" -PlayerPrefsFile=true`;
 for (const spot of document.querySelectorAll('[data-v]')) spot.textContent = join[spot.dataset.v] || '';
 for (const link of document.querySelectorAll('[data-zip]')) link.href = join.zip;
+if (join.folder) systems.win.folder = join.folder;
+steps();
 document.documentElement.classList.add('out');
 }).catch(() => { });
