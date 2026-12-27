@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zombie Paths | 7 Days to Die Next Gen</title>
-<meta name="description" content="A tool for admins, meant to show where zombies walk. It has a fault in 0.2.0 and shows no ways yet. Guide for the mod pack 7 Days to Die Next Gen.">
+<meta name="description" content="Shows admins where zombies walk and which blocks they break. Guide for the mod pack 7 Days to Die Next Gen.">
 <link rel="canonical" href="https://7-days-to-die-next-gen.github.io/mods/zombie-paths/">
 <link rel="alternate" hreflang="en" href="https://7-days-to-die-next-gen.github.io/mods/zombie-paths/">
 <link rel="alternate" hreflang="de" href="https://7-days-to-die-next-gen.github.io/de/mods/zombie-paths/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="7 Days to Die Next Gen">
 <meta property="og:title" content="Zombie Paths | 7 Days to Die Next Gen">
-<meta property="og:description" content="A tool for admins, meant to show where zombies walk. It has a fault in 0.2.0 and shows no ways yet. Guide for the mod pack 7 Days to Die Next Gen.">
+<meta property="og:description" content="Shows admins where zombies walk and which blocks they break. Guide for the mod pack 7 Days to Die Next Gen.">
 <meta property="og:url" content="https://7-days-to-die-next-gen.github.io/mods/zombie-paths/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="de_DE">
@@ -26,9 +26,9 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/icon-180.png?v=c06e854b">
 <link rel="preload" href="/assets/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=7a64752b">
-<script src="/assets/site.js?v=9cb8f36e" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://7-days-to-die-next-gen.github.io/#site", "name": "7 Days to Die Next Gen", "url": "https://7-days-to-die-next-gen.github.io/", "inLanguage": ["en", "de"]}, {"@type": "WebPage", "@id": "https://7-days-to-die-next-gen.github.io/mods/zombie-paths/", "url": "https://7-days-to-die-next-gen.github.io/mods/zombie-paths/", "name": "Zombie Paths", "description": "A tool for admins, meant to show where zombies walk. It has a fault in 0.2.0 and shows no ways yet. Guide for the mod pack 7 Days to Die Next Gen.", "inLanguage": "en", "isPartOf": {"@id": "https://7-days-to-die-next-gen.github.io/#site"}, "author": {"@type": "Person", "name": "Avolicious"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "7 Days to Die Next Gen", "item": "https://7-days-to-die-next-gen.github.io/"}, {"@type": "ListItem", "position": 2, "name": "All mods", "item": "https://7-days-to-die-next-gen.github.io/mods/"}, {"@type": "ListItem", "position": 3, "name": "Zombie Paths", "item": "https://7-days-to-die-next-gen.github.io/mods/zombie-paths/"}]}]}</script>
+<link rel="stylesheet" href="/assets/site.css?v=742bd998">
+<script src="/assets/site.js?v=b5cc3059" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://7-days-to-die-next-gen.github.io/#site", "name": "7 Days to Die Next Gen", "url": "https://7-days-to-die-next-gen.github.io/", "inLanguage": ["en", "de"]}, {"@type": "WebPage", "@id": "https://7-days-to-die-next-gen.github.io/mods/zombie-paths/", "url": "https://7-days-to-die-next-gen.github.io/mods/zombie-paths/", "name": "Zombie Paths", "description": "Shows admins where zombies walk and which blocks they break. Guide for the mod pack 7 Days to Die Next Gen.", "inLanguage": "en", "isPartOf": {"@id": "https://7-days-to-die-next-gen.github.io/#site"}, "author": {"@type": "Person", "name": "Avolicious"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "7 Days to Die Next Gen", "item": "https://7-days-to-die-next-gen.github.io/"}, {"@type": "ListItem", "position": 2, "name": "All mods", "item": "https://7-days-to-die-next-gen.github.io/mods/"}, {"@type": "ListItem", "position": 3, "name": "Zombie Paths", "item": "https://7-days-to-die-next-gen.github.io/mods/zombie-paths/"}]}]}</script>
 </head><body>
 <a class="skip" href="#content">Skip to the content</a>
 <aside class="offer" aria-label="Deutsch" lang="de" hidden><a href="/de/mods/zombie-paths/" hreflang="de">Diese Seite gibt es auch auf Deutsch.</a><button type="button">Schließen</button></aside>
@@ -36,8 +36,8 @@
 <nav><a href="/#join">Join</a><a href="/mods/" aria-current=page>All mods</a><a href="/changelog/">What's new</a><a href="/server/">For servers</a><a href="/#genuine" class=far>Signing key</a><a href="/de/mods/zombie-paths/" hreflang="de" lang="de">Deutsch</a></nav></header>
 <main id="content">
 <section class="intro"><p class="trail"><a href="/mods/">All mods</a><a href="/mods/#system">Interface, server</a></p>
-<h1>Zombie Paths</h1><p class="lead">A tool for admins, meant to show where zombies walk. It has a fault in 0.2.0 and shows no ways yet.</p></section>
-<section class="guide"><div class="text"><div><h2>Does not work in 0.2.0</h2><p>The commands below run, but no way appears. This is how it is meant to work.</p></div><div><h2>Find the weak spots of a base</h2><p>Stand where you want to be on horde night, press F1 and type a command. By default only admins of level 0 may use it. No zombie is needed for the test.</p><p>zp test: searches ways from 8 directions to your place, and again every few seconds. Build something and watch them change.</p><p>zp from: sets a start where you stand. The ways lead from there to you.</p><p>zp: shows or hides the ways of the zombies around you.</p><p>zp list: names the blocks in the way.</p><p>zp off: hides everything.</p></div><div><h2>What the colors mean</h2><p>Orange is the way of most zombies, blue the way of those who avoid walls, and white a zombie that is there. A thin line ends before you.</p><p>Zombies have to break the yellow blocks. They hit the red ones right now.</p></div><div><h2>Good to know</h2><p>Zombies only know the land around a player. For a large base set a start outside with zp from.</p></div></div><div class="face"><img src="/assets/items/ZombiePaths.webp?v=3ebb5d1b" width="240" height="240" alt=""></div></section>
+<h1>Zombie Paths</h1><p class="lead">Shows admins where zombies walk and which blocks they break.</p></section>
+<section class="guide"><div class="text"><div><h2>Find the weak spots of a base</h2><p>Stand where you want to be on horde night, press F1 and type a command. By default only admins of level 0 may use it. No zombie is needed for the test.</p><p>zp test: searches ways from 8 directions to your place, and again every few seconds. Build something and watch them change.</p><p>zp from: sets a start where you stand. The ways lead from there to you.</p><p>zp: shows or hides the ways of the zombies around you.</p><p>zp list: names the blocks in the way.</p><p>zp off: hides everything.</p></div><div><h2>What the colors mean</h2><p>Orange is the way of most zombies, blue the way of those who avoid walls, and white a zombie that is there. A thin line ends before you.</p><p>Zombies have to break the yellow blocks. They hit the red ones right now.</p></div><div><h2>Good to know</h2><p>Zombies only know the land around a player. For a large base set a start outside with zp from.</p></div></div><div class="face"><img src="/assets/items/ZombiePaths.webp?v=3ebb5d1b" width="240" height="240" alt=""></div></section>
 <section class="see"><h2>See also</h2><ul><li><img src="/assets/items/HordeFrame.webp?v=5cda928b" width="240" height="240" alt="" loading=lazy decoding=async><h3><a href="/mods/horde-frame/">Smoother hordes</a></h3><p>Removes the shadows of distant zombies when many of them slow your game down.</p></li></ul></section>
 </main>
 <footer><p>This is a fan project. It is not made or endorsed by The Fun Pimps.</p><p>Mods without an item of their own show a picture we drew for them. The game does not contain it.</p><p>Made by Avolicious</p></footer>

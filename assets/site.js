@@ -63,6 +63,16 @@ else root.classList.remove('served');
 if (!web(join.zip)) return root.classList.remove('out');
 for (const spot of document.querySelectorAll('[data-v]')) spot.textContent = join[spot.dataset.v] || '';
 for (const link of document.querySelectorAll('[data-zip]')) link.href = join.zip;
+const latest = document.querySelector('.latest');
+if (latest && join.release) {
+const known = JSON.parse(latest.dataset.days)[join.release], day = known || join.date, time = latest.querySelector('time'), link = latest.querySelector('a');
+time.hidden = !/^\d{4}-\d\d-\d\d$/.test(day || '');
+if (!time.hidden) {
+time.dateTime = day;
+time.textContent = new Date(day + 'T12:00').toLocaleDateString(german ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+link.href = link.pathname + (known ? '#v' + join.release : '');
+}
 if (join.folder) systems.win.folder = join.folder;
 steps();
 }).catch(() => root.classList.remove('out', 'served'));
