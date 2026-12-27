@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run the pack on your own server | 7 Days to Die Next Gen</title>
+<meta name="description" content="How to install the 7 Days to Die Next Gen mod pack on your own dedicated server: what you need, every step, updates, world rules and the way back.">
+<link rel="canonical" href="https://7-days-to-die-next-gen.github.io/server/">
+<link rel="alternate" hreflang="en" href="https://7-days-to-die-next-gen.github.io/server/">
+<link rel="alternate" hreflang="de" href="https://7-days-to-die-next-gen.github.io/de/server/">
+<link rel="alternate" hreflang="x-default" href="https://7-days-to-die-next-gen.github.io/server/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="7 Days to Die Next Gen">
+<meta property="og:title" content="Run the pack on your own server | 7 Days to Die Next Gen">
+<meta property="og:description" content="How to install the 7 Days to Die Next Gen mod pack on your own dedicated server: what you need, every step, updates, world rules and the way back.">
+<meta property="og:url" content="https://7-days-to-die-next-gen.github.io/server/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://7-days-to-die-next-gen.github.io/assets/share-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="7 Days to Die Next Gen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cda977">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://7-days-to-die-next-gen.github.io/#site", "name": "7 Days to Die Next Gen", "url": "https://7-days-to-die-next-gen.github.io/", "inLanguage": ["en", "de"]}, {"@type": "WebPage", "@id": "https://7-days-to-die-next-gen.github.io/server/", "url": "https://7-days-to-die-next-gen.github.io/server/", "name": "Run it on your own server", "description": "How to install the 7 Days to Die Next Gen mod pack on your own dedicated server: what you need, every step, updates, world rules and the way back.", "inLanguage": "en", "isPartOf": {"@id": "https://7-days-to-die-next-gen.github.io/#site"}, "author": {"@type": "Person", "name": "Avolicious"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "7 Days to Die Next Gen", "item": "https://7-days-to-die-next-gen.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Run it on your own server", "item": "https://7-days-to-die-next-gen.github.io/server/"}]}]}</script>
+</head><body>
+<a class="skip" href="#content">Skip to the content</a>
+<aside class="offer" aria-label="Deutsch" lang="de" hidden><a href="/de/server/" hreflang="de">Diese Seite gibt es auch auf Deutsch.</a><button type="button">Schließen</button></aside>
+<header class="top"><a class="name" href="/">7 Days to Die Next Gen</a>
+<nav><a href="/#join">Join</a><a href="/mods/">All mods</a><a href="/server/" aria-current=page>For servers</a><a href="/#genuine" class=far>Signing key</a><a href="/de/server/" hreflang="de" lang="de">Deutsch</a></nav></header>
+<main id="content">
+<section class="intro"><h1>Run it on your own server</h1><p class="lead">You have a server of your own? The pack is made for it. You install it once, and your players only need ModSync.</p><p class="until-served state">There is no download for servers yet. It will appear here, and these steps show you what to expect.</p></section>
+<section class="needs"><h2>What you need</h2><ul><li>A dedicated server for 7 Days to Die in version <b>V3.50 b16</b>. The pack refuses other versions, so ask your host not to update the game by itself.</li><li>Access to its files, and permission to use mods with their own DLL files.</li><li>The anti-cheat EAC switched off. With it no mod of this kind loads.</li><li>Memory to spare. Nobody has measured the pack on a small server yet, and large maps need more.</li></ul><p class="state">No other server owner has tried the pack yet. So far it has run on Windows only. For Linux it was compared with the files of a real server, but not started there. Try it on a copy first.</p></section>
+<section class="join"><h2>Install the pack</h2><ol class="steps"><li><h3>Stop the server and make a backup</h3><p>Copy <b>Saves</b>, <b>GeneratedWorlds</b>, <b>Mods</b> and <b>serverconfig.xml</b> to your PC. If anything goes wrong, this is your way back.</p></li><li><h3>Upload the pack</h3><div class="when-served"><p><a class="button" data-server>ModSync-Server.zip</a> <span data-v="serverSize"></span></p><p>Its check value (SHA-256)</p><div class="copy"><code data-v="serverSha256"></code><button type="button">Copy</button></div></div><p>Find the folder on the server that holds <b>Saves</b>. If <b>serverconfig.xml</b> has a line <b>UserDataFolder</b>, it names this folder. If it already has a folder <b>Mods</b>, <b>ModSync</b> or <b>ModSyncServer</b>, rename it, for example to <b>Mods.old</b>. Then unpack the ZIP there. It brings these three folders.</p><p>The game has a second <b>Mods</b> folder beside its program. Leave that one as it is.</p></li><li><h3>Switch off EAC</h3><p>Set this line in <b>serverconfig.xml</b>, or use the switch in the panel of your host.</p><div class="copy"><code>&lt;property name=&quot;EACEnabled&quot; value=&quot;false&quot;/&gt;</code><button type="button">Copy</button></div></li><li><h3>Choose the world</h3><p>A <b>new world</b> gets everything, also the bigger cities, new lands and new buildings. Generate it only after the pack is in place.</p><p>In a <b>world you already play in</b>, bases and characters stay. New cities, lands and buildings do not appear there. So far this was tried only on a copy without players, so do the same first. Blocks and items of other mods you take out are lost.</p></li><li><h3>Start and look at the log</h3><p>Wait for the line <b>[MODS] Loading done</b>. No line with <b>ERR</b> or <b>EXC</b> should name a mod. Join alone first, look around, restart once and look again.</p></li><li><h3>Invite your players</h3><p>Send them the link to <a href="/#join">How to join</a> and the address of your server. They install ModSync once, and it brings the same mods your server runs.</p><p>Your server can show the steps too. Set <b>WebDashboardEnabled</b> to <b>true</b> in <b>serverconfig.xml</b>, and players open this address:</p><div class="copy"><code>http://&lt;server&gt;:&lt;dashboard port&gt;/webmods/JoinPage/index.html</code><button type="button">Copy</button></div></li></ol></section>
+<section class="asked"><h2>Good to know as the host</h2><div class="pairs"><div><h3>Updates</h3><p>The server looks for a new pack every 20 minutes and checks its signature. It tells everybody in the chat and installs the pack at the next restart. Restart soon after, because players who update earlier may not be able to join until then.</p></div><div><h3>Who decides what runs</h3><p>Your server runs whatever Avolicious signs and publishes here. If you do not want that, delete <b>ModSync/update.conf</b> and updates stay off. New players always get the newest pack, so they can't join a server that stays behind.</p></div><div><h3>Your own rules</h3><p>As an admin you set how rough the world is, from bandit raids and bosses to wear on vehicles. See the guide <a href="/mods/world-rules/">World rules</a>.</p></div><div><h3>Watching the server</h3><p><a href="/mods/server-pulse/">Server Pulse</a> writes into the log how evenly the server runs. <a href="/mods/server-guard/">Server Guard</a> watches for impossible movement and chat spam, and you decide whether it may step in.</p></div><div><h3>The way back</h3><p>Stop the server and put <b>Mods</b>, <b>Saves</b> and <b>GeneratedWorlds</b> of your backup back together. What was played since then is lost. Never open the world without the mods, because the game drops everything it no longer knows.</p></div></div></section>
+</main>
+<footer><p>This is a fan project. It is not made or endorsed by The Fun Pimps.</p><p>Made by Avolicious</p></footer>
+</body>
+</html>
