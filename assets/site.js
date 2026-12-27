@@ -43,10 +43,12 @@ let system = /mac/i.test(navigator.platform) ? 'mac' : /linux/i.test(navigator.p
 function steps() {
 if (!user) return;
 const { home, folder: fixed, shell, check } = systems[system];
-const folder = home ? home + (user.value.trim().replace(/["/]/g, '') || '<name>') + '/7DTD-Friends' : fixed;
-const lines = { folder, check, options: `-UserDataFolder="${folder}" -PlayerPrefsFile=true` };
+const folder = home ? home + (user.value.trim().replace(/["'/]/g, '') || '<name>') + '/7DTD-Friends' : fixed;
+const lines = { folder, check, options: `-UserDataFolder="${folder}" -PlayerPrefsFile=true`,
+rights: `sudo chown -R "$USER": '${folder}' && chmod -R u+rwX '${folder}'` };
 for (const [name, line] of Object.entries(lines)) document.querySelector(`[data-v=${name}]`).textContent = line;
 document.querySelector('.user').hidden = !home;
+for (const part of document.querySelectorAll('[data-on]')) part.hidden = !part.dataset.on.split(' ').includes(system);
 for (const spot of document.querySelectorAll('[data-shell]')) spot.textContent = shell;
 for (const b of document.querySelectorAll('[data-os]')) b.setAttribute('aria-pressed', b.dataset.os === system);
 }
