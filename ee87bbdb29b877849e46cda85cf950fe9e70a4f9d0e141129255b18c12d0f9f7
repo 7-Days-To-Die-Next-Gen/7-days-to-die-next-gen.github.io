@@ -1,0 +1,243 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+iaLedgerGuide,UI,XUI,,,,Tiers VII–XII award quality 7–12 gear.,,Stufen VII–XII bringen Ausrüstung der Qualität 7–12.,,,,,,,,,,,
+iaLedgerRank,UI,XUI,,,,Tier {0},,Stufe {0},,,,,,,,,,,
+iaLedgerTier,UI,XUI,,,,Complete trader jobs to reach tier {0}.,,Mit Händleraufträgen erreichst du Stufe {0}.,,,,,,,,,,,
+iaLedgerFinal,UI,XUI,,,,Finish the last tier with trader jobs.,,Schließe die letzte Stufe mit Händleraufträgen ab.,,,,,,,,,,,
+iaLedgerOne,UI,XUI,,,,1 point left,,Noch 1 Punkt,,,,,,,,,,,
+iaLedgerGear,UI,XUI,,,,Reward  ·  Q{0}  {1},,Belohnung  ·  Q{0}  {1},,,,,,,,,,,
+iaLedgerDone,UI,XUI,,,,More jobs are available at traders.,,Weitere Aufträge gibt es bei Händlern.,,,,,,,,,,,
+iaLedgerComplete,UI,XUI,,,,Complete,,Geschafft,,,,,,,,,,,
+iaLedgerNeed,UI,XUI,,,,{0} pts left,,Noch {0} Pkt.,,,,,,,,,,,
+iaLedgerQuality,UI,XUI,,,,Quality {0},,Qualität {0},,,,,,,,,,,
+iaLedgerCompare,UI,XUI,,,,Q{0}  {1}  Q{2},,Q{0}  {1}  Q{2},,,,,,,,,,,
+iaLedgerWorn,UI,XUI,,,,Q{0}  {1}  Q{2} worn,,Q{0}  {1}  Q{2} angelegt,,,,,,,,,,,
+iaLedgerRepair,UI,XUI,,,,Repair with {0},,Mit {0} reparieren,,,,,,,,,,,
+iaLedgerSlot,UI,XUI,,,,1 mod slot,,1 Modplatz,,,,,,,,,,,
+iaLedgerSlots,UI,XUI,,,,{0} mod slots,,{0} Modplätze,,,,,,,,,,,
+iaLedgerWornOut,UI,XUI,,,,Beyond repair,,Nicht reparierbar,,,,,,,,,,,
+iaLedgerWait,UI,XUI,,,,Repair later,,Später reparieren,,,,,,,,,,,
+iaLedgerPack,UI,XUI,,,,Slots {0} / {1},,Plätze {0} / {1},,,,,,,,,,,
+iaLedgerAgainst,UI,XUI,,,,Compare with,,Vergleich mit,,,,,,,,,,,
+iaLedgerFull,UI,XUI,,,,Full  {0} / {1},,Voll  {0} / {1},,,,,,,,,,,
+iaLedgerFreeMods,UI,XUI,,,,Mods  {0}/{1} free,,Mods  {0}/{1} frei,,,,,,,,,,,
+iaLedgerLock,UI,XUI,,,,Select slots to lock or unlock,,Plätze sperren oder freigeben,,,,,,,,,,,
+iaLedgerLimit,UI,XUI,,,,No tier points · daily limit,,Keine Stufenpunkte · Tageslimit,,,,,,,,,,,
+iaLedgerCategory,UI,Tooltip,,,,Filter by category,,Nach Kategorie filtern,,,,,,,,,,,
+iaLedgerSearch,UI,Tooltip,,,,Search by item name,,Nach Gegenstand suchen,,,,,,,,,,,
+iaLedgerEndFilter,UI,Tooltip,,,,Close the filter to use this action.,,Schließe den Filter für diese Aktion.,,,,,,,,,,,
+iaLedgerOpenStorage,UI,Tooltip,,,,Open a container or vehicle storage first.,,Öffne zuerst einen Behälter oder Kofferraum.,,,,,,,,,,,
+wiki_Ledger_title,UI,Wiki,,,,Contract journal,,Auftragsbuch,,,,,,,,,,,
+wiki_Ledger,UI,Wiki,,,,See how far you are in the trader tiers and compare gear before you choose it.,,"Sieh, wie weit du bei den Händlerstufen bist, und vergleiche Ausrüstung, bevor du sie wählst.",,,,,,,,,,,
+wiki_Ledger_text,UI,Wiki,,,,"# On your screens\n- Quests: your trader tier, the points still missing and the gear that waits at the end.\n- Rewards: the quality of a piece beside the one you wear.\n- Items: free mod slots and what is needed for a repair.\n- Containers: a filter by category and a search by name.\nThere is nothing to build or switch on.",,"# Auf deinen Seiten\n- Aufträge: deine Händlerstufe, die fehlenden Punkte und die Ausrüstung am Ende.\n- Belohnungen: die Qualität eines Stücks neben dem, das du trägst.\n- Gegenstände: freie Modplätze und was eine Reparatur braucht.\n- Behälter: ein Filter nach Kategorie und eine Suche nach Namen.\nDu musst nichts bauen oder einschalten.",,,,,,,,,,,
+wiki_Ledger_info,UI,Wiki,,,,"section=system;order=10;see=Quality,Contracts",,,,,,,,,,,,,
+<configs>
+<set xpath="/templates/quest_turnin_entry/rect[@controller='QuestTurnInEntry']/label[@name='durabilityValue']/@width">87</set>
+<set xpath="/templates/quest_turnin_entry/rect[@controller='QuestTurnInEntry']/label[@name='durabilityValue']/@pos">566,-5</set>
+<set xpath="/templates/quest_turnin_entry/rect[@controller='QuestTurnInEntry']/label[@name='durabilityValue']/@font_size">24</set>
+<set xpath="/templates/quest_turnin_entry/rect[@controller='QuestTurnInEntry']/label[@text='{rewardname}']/@pos">63,-11</set>
+<set xpath="/templates/quest_turnin_entry/rect[@controller='QuestTurnInEntry']/label[@text='{rewardname}']/@font_size">25</set>
+<append xpath="/templates/quest_turnin_entry/rect[@controller='QuestTurnInEntry'][not(sprite[@name='iaSelected'])]">
+<sprite name="iaSelected" depth="6" pos="519,-10" width="27" height="27" sprite="{chosenicon}" color="174,225,182,255" visible="{hasreward}"/>
+</append>
+<setattribute xpath="/templates/quest_turnin_entry/rect[@controller='QuestTurnInEntry']/label[@text='{rewardname}']" name="width">445</setattribute>
+<setattribute xpath="/templates/quest_turnin_entry/rect[@controller='QuestTurnInEntry']/label[@text='{rewardname}']" name="height">29</setattribute>
+<setattribute xpath="/templates/quest_turnin_entry/rect[@controller='QuestTurnInEntry']/label[@text='{rewardname}']" name="overflow">shrinkcontent</setattribute>
+<set xpath="/templates/item_action_entry/rect[@controller='ItemActionEntry']/@default_background_color">[mediumGrey]</set>
+<set xpath="/templates/item_action_entry/rect[@controller='ItemActionEntry']/@disabled_font_color">[lightestGrey]</set>
+<set xpath="/templates/item_action_entry/rect[@controller='ItemActionEntry']/sprite[@name='background']/@color">[mediumGrey]</set>
+<set xpath="/templates/item_action_entry/rect[@controller='ItemActionEntry']/label[@name='Name']/@pos">29,-22</set>
+<set xpath="/templates/item_action_entry/rect[@controller='ItemActionEntry']/label[@name='Name']/@width">72</set>
+<set xpath="/templates/item_action_entry/rect[@controller='ItemActionEntry']/label[@name='Name']/@font_size">22</set>
+<set xpath="/templates/item_action_entry/rect[@controller='ItemActionEntry']/label[@name='keyboardButton']/@font_size">21</set>
+<setattribute xpath="/templates/item_action_entry/rect[@controller='ItemActionEntry']/label" name="max_line_count">1</setattribute>
+<setattribute xpath="/templates/item_action_entry/rect[@controller='ItemActionEntry']/label" name="overflow">shrinkcontent</setattribute>
+<set xpath="/templates/quest_entry/rect[@controller='QuestEntry']/@row_color">[darkGrey]</set>
+<set xpath="/templates/quest_entry/rect[@controller='QuestEntry']/@hover_color">[mediumGrey]</set>
+<set xpath="/templates/quest_entry/rect[@controller='QuestEntry']/@disabled_color">[lightestGrey]</set>
+<set xpath="/templates/quest_entry/rect[@controller='QuestEntry']/@failed_color">255,155,134,255</set>
+<set xpath="/templates/quest_entry/rect[@controller='QuestEntry']/@finished_color">160,218,180,255</set>
+<set xpath="/templates/quest_entry/rect[@controller='QuestEntry']/sprite[@name='Tracking']/@pos">45,-5</set>
+<setattribute xpath="/templates/quest_entry/rect[@controller='QuestEntry']/sprite[@name='Tracking']" name="color">[beige]</setattribute>
+<set xpath="/templates/quest_entry/rect[@controller='QuestEntry']/label[@name='Name']/@pos">85,-7</set>
+<set xpath="/templates/quest_entry/rect[@controller='QuestEntry']/label[@name='Name']/@width">250</set>
+<setattribute xpath="/templates/quest_entry/rect[@controller='QuestEntry']/label[@name='Name']" name="font_size">24</setattribute>
+<setattribute xpath="/templates/quest_entry/rect[@controller='QuestEntry']/label[@name='Distance']" name="font_size">22</setattribute>
+<setattribute xpath="/templates/quest_entry/rect[@controller='QuestEntry']/label" name="max_line_count">1</setattribute>
+<setattribute xpath="/templates/quest_entry/rect[@controller='QuestEntry']/label" name="overflow">shrinkcontent</setattribute>
+<append xpath="/templates/quest_entry/rect[@controller='QuestEntry'][not(sprite[@name='iaTracked'])]">
+<sprite name="iaTracked" depth="5" pos="1,-3" width="4" height="37" type="sliced" visible="{istracking}" color="[beige]"/>
+</append>
+<set xpath="/templates/quest_objective_entry/rect[@controller='QuestObjectiveEntry']/label[@name='Description']/@width">264</set>
+<set xpath="/templates/quest_objective_entry/rect[@controller='QuestObjectiveEntry']/label[@name='Description']/@font_size">23</set>
+<setattribute xpath="/templates/quest_objective_entry/rect[@controller='QuestObjectiveEntry']/label[@name='Description']" name="max_line_count">1</setattribute>
+<setattribute xpath="/templates/quest_objective_entry/rect[@controller='QuestObjectiveEntry']/label[@name='Description']" name="overflow">shrinkcontent</setattribute>
+</configs>
+<configs>
+<set xpath="/windows/window[@name='windowQuestList' and @controller='QuestListWindow']/rect[@name='header']/label[@text='{queststier}']/@pos">162,-8</set>
+<set xpath="/windows/window[@name='windowQuestList' and @controller='QuestListWindow']/rect[@name='header']/label[@text='{queststier}']/@width">277</set>
+<append xpath="/windows/window[@name='windowQuestList' and @controller='QuestListWindow']/rect[@name='header'][label[@text='{queststier}'] and not(sprite[@name='iaTierRule'])]">
+<sprite name="iaTierRule" depth="4" pos="0,-40" width="443" height="3" type="sliced" color="[beige]"/>
+</append>
+<set xpath="/windows/window[@name='windowQuestRewards' and @controller='QuestRewardsWindow']/rect[@name='content']/rect[@visible='{showquest}']/label[@name='descriptionText']/@pos">10,-6</set>
+<set xpath="/windows/window[@name='windowQuestRewards' and @controller='QuestRewardsWindow']/rect[@name='content']/rect[@visible='{showquest}']/label[@name='descriptionText']/@width">632</set>
+<set xpath="/windows/window[@name='windowQuestRewards' and @controller='QuestRewardsWindow']/rect[@name='content']/rect[@visible='{showquest}']/label[@name='descriptionText']/@height">78</set>
+<set xpath="/windows/window[@name='windowQuestRewards' and @controller='QuestRewardsWindow']/rect[@name='content']/rect[@visible='{showquest}']/label[@name='descriptionText']/@font_size">23</set>
+<set xpath="/windows/window[@name='windowQuestRewards' and @controller='QuestRewardsWindow']/rect[@name='content']/rect[@visible='{showempty}']/label[@name='descriptionText']/@pos">10,-42</set>
+<setattribute xpath="/windows/window[@name='windowQuestRewards' and @controller='QuestRewardsWindow']/rect[@name='content']/rect[@visible='{showempty}']/label[@name='descriptionText']" name="width">632</setattribute>
+<set xpath="/windows/window[@name='windowQuestRewards' and @controller='QuestRewardsWindow']/rect[@name='content']/rect[@visible='{showempty}']/label[@name='descriptionText']/@height">78</set>
+<set xpath="/windows/window[@name='windowQuestRewards' and @controller='QuestRewardsWindow']/rect[@name='content']/rect[@visible='{showempty}']/label[@name='descriptionText']/@font_size">23</set>
+<append xpath="/windows/window[@name='windowQuestRewards' and @controller='QuestRewardsWindow']/rect[@name='content'][not(rect[@name='iaMilestone'])]">
+<rect name="iaMilestone" pos="4,-87" width="645" height="62" depth="4">
+<sprite name="iaBed" pos="0,0" width="645" height="62" color="[darkGrey]" type="sliced"/>
+<sprite depth="1" pos="0,0" width="94" height="62" color="[mediumGrey]" type="sliced"/>
+<sprite depth="2" pos="0,0" width="4" height="62" color="[beige]" type="sliced"/>
+<sprite name="iaAward" depth="2" pos="36,-6" width="24" height="24" sprite="ui_game_symbol_treasure" color="[beige]"/>
+<label name="iaRank" depth="2" pos="7,-32" width="82" height="26" font_size="21" text="" upper_case="true" justify="center" max_line_count="1" overflow="shrinkcontent" color="[beige]"/>
+<label name="iaNext" depth="2" pos="108,-7" width="392" height="29" font_size="23" text_key="iaLedgerGuide" max_line_count="1" overflow="shrinkcontent" color="245,237,214,255"/>
+<sprite name="iaTrack" depth="1" pos="108,-42" width="392" height="8" color="[darkestGrey]" type="sliced"/>
+<sprite name="iaProgress" depth="2" pos="108,-42" width="392" height="8" color="137,191,154,255" type="filled" fillspritepad="true" fill="0"/>
+<sprite depth="3" pos="205,-42" width="2" height="8" color="[darkGrey]" type="sliced"/>
+<sprite depth="3" pos="303,-42" width="2" height="8" color="[darkGrey]" type="sliced"/>
+<sprite depth="3" pos="401,-42" width="2" height="8" color="[darkGrey]" type="sliced"/>
+<sprite depth="1" pos="513,-8" width="2" height="46" color="[mediumGrey]" type="sliced"/>
+<label name="iaScore" depth="2" pos="522,-4" width="115" height="27" text="" font_size="24" justify="center" max_line_count="1" overflow="shrinkcontent" color="[labelColor]"/>
+<label name="iaRemaining" depth="2" pos="522,-33" width="115" height="24" font_size="19" text="" max_line_count="1" overflow="shrinkcontent" justify="center" color="177,216,190,255"/>
+</rect>
+</append>
+<set xpath="/windows/window[@name='windowQuestTurnInRewards' and @controller='QuestTurnInRewardsWindow']/rect[@name='content']/label[@visible='{questhasxpreward}']/@pos">14,-4</set>
+<set xpath="/windows/window[@name='windowQuestTurnInRewards' and @controller='QuestTurnInRewardsWindow']/rect[@name='content']/label[@visible='{questhasxpreward}']/@font_size">23</set>
+<set xpath="/windows/window[@name='windowQuestTurnInRewards' and @controller='QuestTurnInRewardsWindow']/rect[@name='content']/label[@visible='{questhasxpreward}']/@height">26</set>
+<set xpath="/windows/window[@name='windowQuestTurnInRewards' and @controller='QuestTurnInRewardsWindow']/rect[@name='content']/label[@visible='{questhasitemrewards}']/@pos">14,-31</set>
+<set xpath="/windows/window[@name='windowQuestTurnInRewards' and @controller='QuestTurnInRewardsWindow']/rect[@name='content']/label[@visible='{questhasitemrewards}']/@font_size">24</set>
+<set xpath="/windows/window[@name='windowQuestTurnInRewards' and @controller='QuestTurnInRewardsWindow']/rect[@name='content']/label[@visible='{questhasitemrewards}']/@height">30</set>
+<append xpath="/windows/window[@name='windowQuestTurnInRewards' and @controller='QuestTurnInRewardsWindow']/rect[@name='content'][not(sprite[@name='iaRewardRule'])]">
+<sprite depth="4" name="iaRewardRule" pos="2,-2" width="4" height="61" type="sliced" color="[beige]"/>
+</append>
+<set xpath="/windows/window[@name='windowQuestTurnInRewards' and @controller='QuestTurnInRewardsWindow']/rect[@name='rectAccept']/rect[@name='btnAccept']/button[@name='clickable']/@defaultcolor">55,85,69,255</set>
+<set xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='header']/label[@name='windowName']/@width">324</set>
+<set xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='header']/label[@name='windowName']/@font_size">27</set>
+<set xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='header']/label[@pivot='topright']/@width">199</set>
+<set xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='preview']/label[@name='durabilityValue']/@pos">1,-101</set>
+<set xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='preview']/label[@name='durabilityValue']/@font_size">26</set>
+<set xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='preview']/sprite[@name='itemPreview']/@width">98</set>
+<set xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='preview']/sprite[@name='itemPreview']/@height">98</set>
+<set xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='preview']/sprite[@name='itemPreview']/@pos">74,-53</set>
+<setattribute xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='header']/label" name="overflow">shrinkcontent</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestTurnInRewards' and @controller='QuestTurnInRewardsWindow']/rect[@name='content']/label" name="width">627</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestTurnInRewards' and @controller='QuestTurnInRewardsWindow']/rect[@name='content']/label" name="overflow">shrinkcontent</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestRewards' and @controller='QuestRewardsWindow']/rect[@name='content']/rect/label[@name='descriptionText']" name="overflow">shrinkcontent</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestList']/rect[@name='header']/label[@text_key='xuiQuests']" name="width">117</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestList']/rect[@name='header']/label[@text_key='xuiQuests']" name="overflow">shrinkcontent</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestList']/rect[@name='header']/label[@text='{queststier}']" name="overflow">shrinkcontent</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestList']/rect[@name='header']/label[@text='{queststier}']" name="color">[beige]</setattribute>
+<set xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='description']/rect[@visible='{showstats}']/rect/label[@justify='left']/@pos">12,-4</set>
+<set xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='description']/rect[@visible='{showstats}']/rect/label[@justify='left']/@width">232</set>
+<set xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='description']/rect[@visible='{showstats}']/rect/label[@justify='right']/@pos">254,-4</set>
+<set xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='description']/rect[@visible='{showstats}']/rect/label[@justify='right']/@width">186</set>
+<set xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='description']/rect[@visible='{showstats}']/rect/label/@font_size">23</set>
+<setattribute xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='description']/rect[@visible='{showstats}']/rect/label" name="height">26</setattribute>
+<setattribute xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='description']/rect[@visible='{showstats}']/rect/label" name="max_line_count">1</setattribute>
+<setattribute xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='description']/rect[@visible='{showstats}']/rect/label" name="overflow">shrinkcontent</setattribute>
+<append xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='preview'][filledsprite[@name='durabilityBar'] and not(label[@name='iaCondition'])]">
+<label name="iaItemSource" depth="13" pos="3,-78" width="141" height="22" text="" effect="outline" justify="center" font_size="19" max_line_count="1" overflow="shrinkcontent" color="[beige]"/>
+<label name="iaCondition" depth="13" pos="94,-105" width="49" height="23" text="" effect="outline" justify="right" font_size="19" overflow="shrinkcontent" color="[labelColor]" visible="{hasdurability}"/>
+</append>
+<append xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@name='searchControls' and @width='448' and button[@name='descriptionButton'] and not(label[@name='iaGrade' or @name='iaCare'])]">
+<sprite depth="3" pos="86,-7" width="2" height="29" type="sliced" color="[mediumGrey]" visible="{hasdurability}"/>
+<label name="iaGrade" depth="5" pos="94,-6" width="166" height="31" text="" font_size="22" overflow="shrinkcontent" color="[beige]" visible="{hasdurability}"/>
+<label name="iaCare" depth="5" pos="268,-6" width="171" height="31" text="" justify="right" font_size="21" overflow="shrinkcontent" color="[white]" visible="{hasdurability}"/>
+</append>
+<setattribute xpath="/windows/window[@name='windowBackpack' and @controller='BackpackWindow']/rect[@name='header']/headerbg" name="backcolor">[darkGrey]</setattribute>
+<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/sprite[@name='windowIcon']" name="color">[beige]</setattribute>
+<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/label[@name='windowName']/@width">143</set>
+<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/label[@name='windowName']/@font_size">27</set>
+<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/label[@text='{currencyamount}']/@pos">418,-8</set>
+<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/label[@text='{currencyamount}']/@width">154</set>
+<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/label[@text='{currencyamount}']" name="color">[beige]</setattribute>
+<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/label" name="overflow">shrinkcontent</setattribute>
+<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/label" name="max_line_count">1</setattribute>
+<append xpath="/windows/window[@name='windowBackpack' and @controller='BackpackWindow']/rect[@name='header'][button[@name='btnClearInventory'] and not(label[@name='iaPackSlots'])]">
+<sprite depth="2" pos="0,-40" width="603" height="3" type="sliced" color="[beige]"/>
+<label name="iaPackSlots" depth="3" pos="196,-2" width="154" height="24" font_size="20" text="" color="[labelColor]" justify="center" max_line_count="1" overflow="shrinkcontent"/>
+<sprite name="iaPackTrack" depth="2" pos="196,-29" width="154" height="5" type="sliced" color="[darkestGrey]" visible="false"/>
+<sprite name="iaPackFill" depth="3" pos="196,-29" width="154" height="5" type="filled" fillspritepad="true" fill="0" color="160,218,180,255"/>
+</append>
+<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/boxbg" name="backcolor">[darkGrey]</setattribute>
+<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/rect[@name='filters']/iconbutton[@name='btnFilterCategory']/@tooltip_key">iaLedgerCategory</set>
+<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/rect[@name='filters']/iconbutton[@name='btnFilterText']/@tooltip_key">iaLedgerSearch</set>
+<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/rect/iconbutton[@name='btnToggleLockMode']/@disabled_tooltip_key">iaLedgerEndFilter</set>
+<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/rect/button[@name='btnSort']/@disabled_tooltip_key">iaLedgerEndFilter</set>
+<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/rect/rect/button[@name='btnMoveFillAndSmart']/@disabled_tooltip_key">{% !lootingorvehiclestorage ? 'iaLedgerOpenStorage' : 'iaLedgerEndFilter' }</set>
+<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/rect/rect/button[@name='btnMoveAll']/@disabled_tooltip_key">{% !lootingorvehiclestorage ? 'iaLedgerOpenStorage' : 'iaLedgerEndFilter' }</set>
+<append xpath="/windows/window[@name='windowBackpack']/rect[@name='actions' and @controller='ContainerStandardControls'][not(label[@name='iaLockHelp'])]">
+<label name="iaLockHelp" depth="2" pos="102,-7" width="322" height="25" font_size="20" text_key="iaLedgerLock" color="[beige]" max_line_count="1" overflow="shrinkcontent" visible="{% userlockmode and !filtering_active }"/>
+</append>
+<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/sprite[@name='sprBackground']/@color">[darkGrey]</set>
+<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/defaultscrollbar/@thumb_color_active">[beige]</set>
+<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/defaultscrollbar/@background_color_active">[darkGrey]</set>
+<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='header']/headerbg" name="backcolor">[darkGrey]</setattribute>
+<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='header']/label" name="max_line_count">1</setattribute>
+<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='header']/sprite[@name='windowIcon']" name="color">[beige]</setattribute>
+<append xpath="/windows/window[@name='itemInfoPanel']/rect[@name='header'][not(sprite[@name='iaItemRule'])]">
+<sprite depth="3" name="iaItemRule" pos="0,-40" width="603" height="3" type="sliced" color="[beige]"/>
+</append>
+<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@name='searchControls']/label" name="max_line_count">1</setattribute>
+<set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{iscomparing}']/sprite/@color">[darkGrey]</set>
+<set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{iscomparing}']/label[@text_key='xuiCompareNoModded']/@pos">11,-39</set>
+<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{iscomparing}']/label[@text_key='xuiCompareNoModded']" name="font_size">20</setattribute>
+<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{iscomparing}']/label[@text_key='xuiCompareNoModded']" name="width">425</setattribute>
+<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{iscomparing}']/label[@text_key='xuiCompareNoModded']" name="height">28</setattribute>
+<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{iscomparing}']/label[@text_key='xuiCompareNoModded']" name="max_line_count">1</setattribute>
+<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{iscomparing}']/label[@text_key='xuiCompareNoModded']" name="overflow">shrinkcontent</setattribute>
+<append xpath="/windows/window[@name='itemInfoPanel' and @controller='ItemInfoWindow']/rect[@name='contentInfo']/rect[@visible='{iscomparing}' and not(label[@name='iaCompareTarget'])]">
+<sprite depth="3" pos="2,-3" width="4" height="68" type="sliced" color="[beige]"/>
+<label name="iaCompareCaption" depth="3" pos="14,-6" width="120" height="28" font_size="21" text_key="iaLedgerAgainst" max_line_count="1" overflow="shrinkcontent" color="[beige]"/>
+<label name="iaCompareTarget" depth="3" pos="142,-6" width="294" height="28" font_size="23" text="" justify="right" max_line_count="1" overflow="shrinkcontent" color="[labelColor]"/>
+</append>
+<setattribute xpath="/windows/window[@name='CharacterFrameWindow']/rect[@name='header']/headerbg" name="backcolor">[darkGrey]</setattribute>
+<setattribute xpath="/windows/window[@name='CharacterFrameWindow']/rect[@name='header']/label" name="overflow">shrinkcontent</setattribute>
+<setattribute xpath="/windows/window[@name='CharacterFrameWindow']/rect[@name='header']/label" name="max_line_count">1</setattribute>
+<setattribute xpath="/windows/window[@name='CharacterFrameWindow']/rect[@name='header']/label[@name='levelNumber']" name="color">[beige]</setattribute>
+<set xpath="/windows/window[@name='CharacterFrameWindow']/rect[@name='tabs']/rect[@name='tabsHeader']/boxbg/@backcolor">[mediumGrey]</set>
+<setattribute xpath="/windows/window[@name='windowQuestList']/rect[@name='header']/headerbg" name="backcolor">[darkGrey]</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestSharedList']/rect[@name='header']/headerbg" name="backcolor">[darkGrey]</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestList']/rect[@name='content']/rect[@name='searchControls']/button[@name='questRemoveBtn']" name="defaultcolor">255,163,141,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestSharedList']/rect[@name='content']/rect[@name='searchControls']/button[@name='acceptBtn']" name="defaultcolor">160,218,180,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestSharedList']/rect[@name='content']/rect[@name='searchControls']/button[@name='questRemoveBtn']" name="defaultcolor">255,163,141,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestDescription']/rect[@name='header']/headerbg" name="backcolor">[darkGrey]</setattribute>
+<set xpath="/windows/window[@name='windowQuestDescription']/rect[@name='header']/label[@text='{questtitle}']/@width">394</set>
+<set xpath="/windows/window[@name='windowQuestDescription']/rect[@name='header']/label[@text='{sharedbyname}']/@pos">448,-8</set>
+<set xpath="/windows/window[@name='windowQuestDescription']/rect[@name='header']/label[@text='{sharedbyname}']/@width">194</set>
+<setattribute xpath="/windows/window[@name='windowQuestDescription']/rect[@name='header']/label[@text='{sharedbyname}']" name="font_size">21</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestDescription']/rect[@name='header']/label" name="overflow">shrinkcontent</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestDescription']/rect[@name='header']/label" name="max_line_count">1</setattribute>
+<set xpath="/windows/window[@name='windowQuestDescription']/rect[@name='content']/label[@text='{questdescription}']/@font_size">24</set>
+<setattribute xpath="/windows/window[@name='windowQuestDescription']/rect[@name='content']/label[@text='{questdescription}']" name="overflow">shrinkcontent</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestObjectives']/rect[@name='header']/headerbg" name="backcolor">[darkGrey]</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestObjectives']/rect[@name='header']/label[@text_key='xuiObjectives']" name="width">202</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestObjectives']/rect[@name='header']/label" name="overflow">shrinkcontent</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestObjectives']/rect[@name='header']/label" name="max_line_count">1</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestObjectives']/rect[@name='header']/label[@text='{tieradd}']" name="color">160,218,180,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestObjectives']/rect[@name='header']/label[@text='{tieradd}']" name="visible">{# !tieraddlimited}</setattribute>
+<append xpath="/windows/window[@name='windowQuestObjectives' and @controller='QuestObjectivesWindow']/rect[@name='header'][sprite[@visible='{tieraddlimited}'] and not(label[@name='iaDailyLimit'])]">
+<label name="iaDailyLimit" depth="3" pos="256,-8" width="344" height="28" font_size="21" text_key="iaLedgerLimit" color="[beige]" max_line_count="1" overflow="shrinkcontent" justify="right" visible="{tieraddlimited}"/>
+</append>
+<set xpath="/windows/window[@name='windowQuestObjectives']/rect[@name='content']/rect[@visible='{showquest}']/label[@visible='{showrequirements}']/@pos">12,-161</set>
+<set xpath="/windows/window[@name='windowQuestObjectives']/rect[@name='content']/rect[@visible='{showquest}']/label[@visible='{showrequirements}']/@width">627</set>
+<setattribute xpath="/windows/window[@name='windowQuestObjectives']/rect[@name='content']/rect[@visible='{showquest}']/label[@visible='{showrequirements}']" name="font_size">21</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestObjectives']/rect[@name='content']/rect[@visible='{showquest}']/label[@visible='{showrequirements}']" name="overflow">shrinkcontent</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestObjectives']/rect[@name='content']/rect[@visible='{showquest}']/label[@visible='{showrequirements}']" name="max_line_count">1</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestRewards']/rect[@name='header']/headerbg" name="backcolor">[darkGrey]</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestTurnInRewards']/rect[@name='header']/headerbg" name="backcolor">[darkGrey]</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestTurnInRewards']/rect[@name='rectAccept']/rect[@name='btnAccept']/label[@text='{acceptbuttontext}']" name="width">175</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestTurnInRewards']/rect[@name='rectAccept']/rect[@name='btnAccept']/label[@text='{acceptbuttontext}']" name="height">26</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestTurnInRewards']/rect[@name='rectAccept']/rect[@name='btnAccept']/label[@text='{acceptbuttontext}']" name="overflow">shrinkcontent</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestTurnInRewards']/rect[@name='rectAccept']/rect[@name='btnAccept']/label[@text='{acceptbuttontext}']" name="max_line_count">1</setattribute>
+</configs>
+<xml>
+<Name value="IndustrialAgeLedger"/>
+<DisplayName value="Industrial Age • Field journal"/>
+<Version value="0.1.2"/>
+<Description value="Contract progress, equipment previews and reward comparisons for the private city trial."/>
+<Author value="Avolicious"/>
+</xml>

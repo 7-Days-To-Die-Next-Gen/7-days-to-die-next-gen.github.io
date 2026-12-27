@@ -1,0 +1,131 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+zombieNsCourier,entityclasses,Entity,,,,Courier,,Eilbote,,,,,,,,,,,
+zombieNsBulwark,entityclasses,Entity,,,,Plateback,,Panzerrücken,,,,,,,,,,,
+zombieNsBreaker,entityclasses,Entity,,,,Breaker,,Brecher,,,,,,,,,,,
+zombieNsCorroder,entityclasses,Entity,,,,Corroder,,Säurespucker,,,,,,,,,,,
+nsCategory,Challenges,Challenge,,,,Night Siege,,Nachtbelagerung,,,,,,,,,,,
+nsHunts,Challenges,Challenge,,,,Blood Moon hunts,,Blutmondjagd,,,,,,,,,,,
+nsCourierTitle,Challenges,Challenge,,,,Last delivery,,Letzte Lieferung,,,,,,,,,,,
+nsCourierShort,Challenges,Challenge,,,,Kill 12 Couriers.,,Töte 12 Eilboten.,,,,,,,,,,,
+nsCourierDesc,Challenges,Challenge,,,,Blood Moon hordes from game stage 115.\n\nThey turn fast enough to follow you around corners. Watch the flanks and slow them with a leg shot before they reach the firing line.,,Blutmondhorden ab Spielstufe 115.\n\nEilboten kommen schnell um jede Ecke. Sichere die Flanken und bremse sie mit Beinschüssen vor der Feuerlinie.,,,,,,,,,,,
+nsBulwarkTitle,Challenges,Challenge,,,,Crack the line,,Panzerbrecher,,,,,,,,,,,
+nsBulwarkShort,Challenges,Challenge,,,,Kill 8 Platebacks.,,Töte 8 Panzerrücken.,,,,,,,,,,,
+nsBulwarkDesc,Challenges,Challenge,,,,Blood Moon hordes from game stage 153.\n\nThese armored soldiers turn slowly. Step to one side to draw them away from the pack. Save armor-piercing rounds for the ones blocking your lane.,,Blutmondhorden ab Spielstufe 153.\n\nDie gepanzerten Soldaten drehen sich langsam. Locke sie seitlich aus der Horde. Spare panzerbrechende Munition für die Bollwerke auf deiner Schussbahn.,,,,,,,,,,,
+nsBreakerTitle,Challenges,Challenge,,,,Hold the gate,,Haltet das Tor,,,,,,,,,,,
+nsBreakerShort,Challenges,Challenge,,,,Kill 6 Breakers.,,Töte 6 Brecher.,,,,,,,,,,,
+nsBreakerDesc,Challenges,Challenge,,,,Blood Moon hordes from game stage 202.\n\nThe heavy bikers hit in quick succession at night. Keep a second barrier behind the gate and focus fire before they get within reach.,,Blutmondhorden ab Spielstufe 202.\n\nDie schweren Biker schlagen nachts schnell hintereinander zu. Errichte eine zweite Sperre hinter dem Tor und konzentriere das Feuer auf den ersten Angreifer.,,,,,,,,,,,
+nsCorroderTitle,Challenges,Challenge,,,,Out of the spray,,Aus der Schusslinie,,,,,,,,,,,
+nsCorroderShort,Challenges,Challenge,,,,Kill 3 Corroders.,,Töte 3 Säurespucker.,,,,,,,,,,,
+nsCorroderDesc,Challenges,Challenge,,,,Blood Moon hordes from game stage 304.\n\nThe infected officers can spot you from a long way off. Break their line of sight with solid cover and fire from a second opening. Keep your distance.,,Blutmondhorden ab Spielstufe 304.\n\nDie infizierten Polizisten sehen dich schon von Weitem. Geh hinter einer festen Wand in Deckung und feuere aus einer zweiten Öffnung. Halte Abstand.,,,,,,,,,,,
+wiki_NightSiege_title,UI,Wiki,,,,Night siege,,Nachtbelagerung,,,,,,,,,,,
+wiki_NightSiege,UI,Wiki,,,,Four special zombies join later Blood Moons. Each needs a different answer.,,Vier besondere Zombies kommen in späteren Blutmondnächten dazu. Jeder braucht eine andere Antwort.,,,,,,,,,,,
+wiki_NightSiege_text,UI,Wiki,,,,"# Know them\n- Courier, from stage 115: fast and turns quickly. Watch the sides and slow it with a fence or a shot in the leg.\n- Plateback, from stage 153: armored but turns slowly. Use armor-piercing rounds or step aside.\n- Breaker, from stage 202: strikes fast at your gate. Keep a second barrier behind the first.\n- Corroder, from stage 304: spits from far away and explodes when badly hurt. Break its view and finish it from a distance.\n# Bigger waves\nFrom stage 304 the first two waves send about 10% more enemies. Save ammunition for the second one.\nChallenges on the Night Siege page reward you for defeating them.",,"# Lerne sie kennen\n- Eilbote, ab Stadium 115: schnell und wendig. Achte auf die Seiten und bremse ihn mit einem Zaun oder einem Schuss ins Bein.\n- Panzerrücken, ab Stadium 153: gepanzert, dreht sich aber langsam. Nimm panzerbrechende Munition oder geh zur Seite.\n- Brecher, ab Stadium 202: schlägt schnell auf dein Tor ein. Baue eine zweite Barriere hinter der ersten.\n- Säurespucker, ab Stadium 304: spuckt aus der Ferne und explodiert, wenn er schwer verletzt ist. Nimm ihm die Sicht und erledige ihn aus der Distanz.\n# Größere Wellen\nAb Stadium 304 schicken die ersten beiden Wellen etwa 10% mehr Gegner. Hebe dir Munition für die zweite auf.\nHerausforderungen auf der Seite Nachtbelagerung belohnen dich dafür.",,,,,,,,,,,
+wiki_NightSiege_info,UI,Wiki,,,,"section=creatures;order=10;see=BloodMoon,Bulwark,SiegeReport",,,,,,,,,,,,,
+<configs>
+<set xpath="/challenges/challenge[@name='killCop']/objective[@type='Kill' and @entity_names='zombieFatCop,zombieFatCopFeral,zombieFatCopRadiated,zombieFatCopInfernal']/@entity_names">zombieFatCop,zombieFatCopFeral,zombieFatCopRadiated,zombieFatCopInfernal,zombieNsCorroder</set>
+<append xpath="/challenges[count(challenge_category) &lt; 15 and not(challenge[starts-with(translate(@name,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'nshunt')]) and not(challenge_category[translate(@name,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='nssiege']) and not(challenge_group[translate(@name,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='nshunts']) and not(challenge[translate(@group,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='nshunts'])]">
+<challenge_category name="nsSiege" title_key="nsCategory" icon="ui_game_symbol_skull"/>
+<challenge_group name="nsHunts" category="nsSiege" title_key="nsHunts" reward_event="challenge_reward_10000" reward_text_key="challenge_reward_10000xp"/>
+<challenge name="nsHuntCourier" group="nsHunts" title_key="nsCourierTitle" icon="ui_game_symbol_animal_tracker"
+        short_description_key="nsCourierShort" description_key="nsCourierDesc"
+        reward_event="challenge_reward_1000" reward_text_key="challenge_reward_1000xp">
+<objective type="Kill" entity_names="zombieNsCourier" count="12"/>
+</challenge>
+<challenge name="nsHuntBulwark" group="nsHunts" title_key="nsBulwarkTitle" icon="ui_game_symbol_twitch_shield_enemies"
+        short_description_key="nsBulwarkShort" description_key="nsBulwarkDesc"
+        reward_event="challenge_reward_2000" reward_text_key="challenge_reward_2000xp">
+<objective type="Kill" entity_names="zombieNsBulwark" count="8"/>
+</challenge>
+<challenge name="nsHuntBreaker" group="nsHunts" title_key="nsBreakerTitle" icon="ui_game_symbol_zombie"
+        short_description_key="nsBreakerShort" description_key="nsBreakerDesc"
+        reward_event="challenge_reward_2500" reward_text_key="challenge_reward_2500xp">
+<objective type="Kill" entity_names="zombieNsBreaker" count="6"/>
+</challenge>
+<challenge name="nsHuntCorroder" group="nsHunts" title_key="nsCorroderTitle" icon="ui_game_symbol_radiation"
+        short_description_key="nsCorroderShort" description_key="nsCorroderDesc"
+        reward_event="challenge_reward_5000" reward_text_key="challenge_reward_5000xp">
+<objective type="Kill" entity_names="zombieNsCorroder" count="3"/>
+</challenge>
+</append>
+</configs>
+<configs>
+<append xpath="/entity_classes[not(entity_class[starts-with(translate(@name,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'zombiens')])]">
+<entity_class name="zombieNsCourier" extends="zombieSkateboarderFeral">
+<property name="SizeScale" value="0.96"/>
+<property name="MoveSpeedAggro" value="0.76, 1.66"/>
+<property name="MoveSpeedRand" value="-0.04, 0.04"/>
+<property name="MaxTurnSpeed" value="335"/>
+<effect_group name="Base Effects">
+<passive_effect name="HealthMax" operation="base_set" value="960"/>
+</effect_group>
+</entity_class>
+<entity_class name="zombieNsBulwark" extends="zombieSoldierFeral">
+<property name="SizeScale" value="1.03"/>
+<property name="MoveSpeedAggro" value="0.49, 1.28"/>
+<property name="MoveSpeedRand" value="-0.02, 0.04"/>
+<property name="MaxTurnSpeed" value="165"/>
+<effect_group name="Base Effects">
+<passive_effect name="HealthMax" operation="base_set" value="1680"/>
+</effect_group>
+</entity_class>
+<entity_class name="zombieNsBreaker" extends="zombieBikerFeral">
+<property name="SizeScale" value="1.10"/>
+<property name="MoveSpeedAggro" value="0.50, 1.42"/>
+<property name="MoveSpeedRand" value="-0.04, 0.04"/>
+<property name="MaxTurnSpeed" value="185"/>
+<property name="AttackTimeoutNight" value="0.85"/>
+<effect_group name="Base Effects">
+<passive_effect name="HealthMax" operation="base_set" value="1960"/>
+</effect_group>
+</entity_class>
+<entity_class name="zombieNsCorroder" extends="zombieFatCopFeral">
+<property name="SizeScale" value="1.05"/>
+<property name="MoveSpeedAggro" value="0.43, 1.25"/>
+<property name="MoveSpeedRand" value="-0.03, 0.03"/>
+<property name="MaxTurnSpeed" value="210"/>
+<property name="SightRange" value="45"/>
+<effect_group name="Base Effects">
+<passive_effect name="HealthMax" operation="base_set" value="1580"/>
+</effect_group>
+</entity_class>
+</append>
+</configs>
+<configs>
+<append xpath="/entitygroups/entitygroup[starts-with(@name,'feralHordeStageGS') and number(substring-after(@name,'feralHordeStageGS')) &gt;= 115 and number(substring-after(@name,'feralHordeStageGS')) &lt; 153 and e and not(e[starts-with(@n,'zombieNs')])]">
+<e n="zombieNsCourier" p="0.95"/>
+</append>
+<append xpath="/entitygroups/entitygroup[starts-with(@name,'feralHordeStageGS') and number(substring-after(@name,'feralHordeStageGS')) &gt;= 153 and number(substring-after(@name,'feralHordeStageGS')) &lt; 202 and e and not(e[starts-with(@n,'zombieNs')])]">
+<e n="zombieNsCourier" p="0.95"/>
+<e n="zombieNsBulwark" p="0.85"/>
+</append>
+<append xpath="/entitygroups/entitygroup[starts-with(@name,'feralHordeStageGS') and number(substring-after(@name,'feralHordeStageGS')) &gt;= 202 and number(substring-after(@name,'feralHordeStageGS')) &lt; 304 and e and not(e[starts-with(@n,'zombieNs')])]">
+<e n="zombieNsCourier" p="0.95"/>
+<e n="zombieNsBulwark" p="0.85"/>
+<e n="zombieNsBreaker" p="0.70"/>
+</append>
+<append xpath="/entitygroups/entitygroup[starts-with(@name,'feralHordeStageGS') and number(substring-after(@name,'feralHordeStageGS')) &gt;= 304 and number(substring-after(@name,'feralHordeStageGS')) &lt;= 4086 and e and not(e[starts-with(@n,'zombieNs')])]">
+<e n="zombieNsCourier" p="0.95"/>
+<e n="zombieNsBulwark" p="0.85"/>
+<e n="zombieNsBreaker" p="0.70"/>
+<e n="zombieNsCorroder" p="0.25"/>
+</append>
+</configs>
+<configs>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage='304' and count(spawn)=3]/spawn[position() &lt;= 2 and starts-with(@group,'feralHordeStageGS') and @duration='2' and @num='411']/@num">452</set>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage='312' and count(spawn)=3]/spawn[position() &lt;= 2 and starts-with(@group,'feralHordeStageGS') and @duration='2' and @num='422']/@num">464</set>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage='320' and count(spawn)=3]/spawn[position() &lt;= 2 and starts-with(@group,'feralHordeStageGS') and @duration='2' and @num='432']/@num">475</set>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage='329' and count(spawn)=3]/spawn[position() &lt;= 2 and starts-with(@group,'feralHordeStageGS') and @duration='2' and @num='444']/@num">488</set>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage='337' and count(spawn)=3]/spawn[position() &lt;= 2 and starts-with(@group,'feralHordeStageGS') and @duration='2' and @num='454']/@num">499</set>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage='346' and count(spawn)=3]/spawn[position() &lt;= 2 and starts-with(@group,'feralHordeStageGS') and @duration='2' and @num='466']/@num">512</set>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage='354' and count(spawn)=3]/spawn[position() &lt;= 2 and starts-with(@group,'feralHordeStageGS') and @duration='2' and @num='476']/@num">523</set>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage='363' and count(spawn)=3]/spawn[position() &lt;= 2 and starts-with(@group,'feralHordeStageGS') and @duration='2' and @num='488']/@num">536</set>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage='372' and count(spawn)=3]/spawn[position() &lt;= 2 and starts-with(@group,'feralHordeStageGS') and @duration='2' and @num='499']/@num">548</set>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage &gt;= 381 and @stage &lt;= 4086 and count(spawn)=3]/spawn[position() &lt;= 2 and starts-with(@group,'feralHordeStageGS') and @duration='2' and @num='500']/@num">550</set>
+</configs>
+<xml>
+<Name value="NightSiege"/>
+<DisplayName value="Night Siege"/>
+<Version value="0.1.0"/>
+<Description value="Four Blood Moon specialists, a Night Siege challenge tab and larger late waves under the existing simultaneous enemy limits."/>
+<Author value="Avolicious"/>
+</xml>

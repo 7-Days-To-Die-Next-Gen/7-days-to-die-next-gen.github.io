@@ -1,0 +1,22 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+wiki_UnreadBooks_title,UI,Wiki,,,,Unread books,,Ungelesene Bücher,,,,,,,,,,,
+wiki_UnreadBooks,UI,Wiki,,,,A small green book marks books and magazines that still teach you something.,,"Ein kleines grünes Buch markiert Bücher und Magazine, die dir noch etwas beibringen.",,,,,,,,,,,
+wiki_UnreadBooks_text,UI,Wiki,,,,"# Use it\n- Green book in the corner: read it.\n- Any other book symbol: you know it already. Sell it, or give it to a friend. Your friend sees the green book if it is new to them.\nIt works in your backpack, in crates and at the trader.",,"# So hilft es\n- Grünes Buch in der Ecke: Lies es.\n- Anderes Buchsymbol: Du kennst es schon. Verkaufe oder verschenke es. Ist es für den anderen neu, sieht er das grüne Buch.\nDas geht im Rucksack, in Kisten und beim Händler.",,,,,,,,,,,
+wiki_UnreadBooks_info,UI,Wiki,,,,"section=system;order=11;see=Unlocks,FieldUI",,,,,,,,,,,,,
+<configs>
+<set xpath="/templates/*[self::trader_item or self::quest_turnin_entry or self::recipe_entry]/rect/sprite[@name='itemtypeicon' and @sprite='ui_game_symbol_{itemtypeicon}' and @visible='{hasitemtypeicon}' and @color='{itemtypeicontint}']/@color">{% itemtypeicon == 'book' ? '106,248,134,255' : itemtypeicontint }</set>
+<insertAfter xpath="/templates/item_stack/rect/sprite[@name='itemtypeicon' and @sprite='ui_game_symbol_{itemtypeicon}' and @visible='{hasitemtypeicon}' and @color='{itemtypeicontint}']">
+<sprite depth="8" name="unreadBook" width="24" height="24" sprite="ui_game_symbol_book" pos="2,-2" foregroundlayer="true" visible="{% itemtypeicon == 'book' and hasitemtypeicon }" color="106,248,134,255" />
+</insertAfter>
+<set xpath="/templates/item_stack/rect/sprite[@name='itemtypeicon' and @sprite='ui_game_symbol_{itemtypeicon}' and @visible='{hasitemtypeicon}' and @color='{itemtypeicontint}']/@visible">{% itemtypeicon != 'book' and hasitemtypeicon }</set>
+</configs>
+<configs>
+<set xpath="/windows/window[@name='itemInfoPanel' or @name='craftingInfoPanel' or @name='windowCombine']//rect[@name='preview']/sprite[@name='itemtypeicon' and @sprite='ui_game_symbol_{itemtypeicon}' and @visible='{hasitemtypeicon}' and @color='{itemtypeicontint}']/@color">{% itemtypeicon == 'book' ? '106,248,134,255' : itemtypeicontint }</set>
+</configs>
+<xml>
+<Name value="UnreadBooks"/>
+<DisplayName value="Unread Books"/>
+<Version value="0.1.1"/>
+<Description value="A small green book symbol in the corner marks books, magazines and schematics that still teach your character something."/>
+<Author value="Avolicious"/>
+</xml>

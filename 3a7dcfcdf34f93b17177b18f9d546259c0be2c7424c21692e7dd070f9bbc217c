@@ -1,0 +1,347 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+biome_ia_drowned_orchards,biomes,biome,,,x,Drowned Orchards,,Versunkene Obstgärten,,,,,,,,,,,
+biome_Plains,biomes,biome,,,x,Drowned Orchards,,Versunkene Obstgärten,,,,,,,,,,,
+wiki_DrownedOrchards_title,UI,Wiki,,,,Drowned Orchards,,Versunkene Obstgärten,,,,,,,,,,,
+wiki_DrownedOrchards,UI,Wiki,,,,"A flooded orchard land along rivers and lakes, with its own name on the compass.",,"Überflutetes Obstland an Flüssen und Seen, mit eigenem Namen auf dem Kompass.",,,,,,,,,,,
+wiki_DrownedOrchards_text,UI,Wiki,,,,"# How to recognize it\n- Dead orchard: bare trunks and stumps with blueberries and mushrooms between them\n- Silt bars: open soil with driftwood\n- Wet meadow: tall grass, goldenrod and cotton\n# What is different\n- More mist and rain, a little cooler than the pine forest\n- Zombies return sooner at night\n- No lead in the ground\nEnemies, loot and difficulty are those of the pine forest.",,"# So erkennst du sie\n- Toter Obstgarten: kahle Stämme und Stümpfe, dazwischen Blaubeeren und Pilze\n- Schlickbänke: offene Erde mit Treibholz\n- Nasse Wiese: hohes Gras, Goldrute und Baumwolle\n# Was anders ist\n- Mehr Nebel und Regen, etwas kühler als der Kiefernwald\n- Nachts kommen Zombies schneller nach\n- Kein Blei im Boden\nGegner, Beute und Schwierigkeit entsprechen dem Kiefernwald.",,,,,,,,,,,
+wiki_DrownedOrchards_info,UI,Wiki,,,,"section=world;order=11;see=FrontierLands,FrontierBiomes,Orchard",,,,,,,,,,,,,
+<configs>
+<insertAfter xpath="/worldgeneration/biomes[not(biomemap[@id='4' or @id='04' or @name='ia_drowned_orchards'])]/biomemap[@id='03' and @name='pine_forest']">
+<biomemap id="04" name="ia_drowned_orchards"/>
+</insertAfter>
+<append xpath="/worldgeneration/biomes[biomemap[@id='04' and @name='ia_drowned_orchards'] and not(biome[@name='ia_drowned_orchards'])]">
+<biome name="ia_drowned_orchards" biomemapcolor="#205048" lootstage_modifier="0" lootstage_bonus="0"
+        gamestage_modifier="0" gamestage_bonus="0" difficulty="1" buff="buffForest_Hazard">
+<spectrum name="pine_forest"/>
+<weather name="default" prob="70" duration="6">
+<Temperature range="70,76"/>
+<CloudThickness range="10,55"/>
+<Precipitation range="0,0"/>
+<Fog range="2,6"/>
+<Wind range="3,14"/>
+</weather>
+<weather name="fog" prob="16">
+<Temperature range="62,68"/>
+<CloudThickness range="45,75"/>
+<Precipitation range="0,0"/>
+<Fog range="18,28"/>
+<Wind range="1,5"/>
+</weather>
+<weather name="rainlight" prob="9">
+<Temperature range="68,74"/>
+<CloudThickness range="70,90"/>
+<Precipitation range="40,50"/>
+<Fog range="4,8"/>
+<Wind range="8,20"/>
+<spectrum name="Rainy"/>
+</weather>
+<weather name="rainheavy" prob="5">
+<Temperature range="66,72"/>
+<CloudThickness range="90,95"/>
+<Precipitation range="70,85"/>
+<Fog range="6,10"/>
+<Wind range="20,32"/>
+<spectrum name="Rainy"/>
+</weather>
+<weather name="stormbuild" prob="0" duration=".2">
+<Temperature range="68,72"/>
+<CloudThickness range="98,100"/>
+<Precipitation range="40,40"/>
+<Fog range="6,6"/>
+<Wind range="25,25"/>
+<spectrum name="Stormy"/>
+</weather>
+<weather name="storm" prob="0" duration="1.1" delay="26,36">
+<Temperature range="66,71"/>
+<CloudThickness range="98,100"/>
+<Precipitation range="90,95"/>
+<Fog range="12,12"/>
+<Wind range="40,40"/>
+<spectrum name="Stormy"/>
+</weather>
+<weather name="bloodMoon" prob="0">
+<Temperature range="70,76"/>
+<CloudThickness range="50,50"/>
+<Precipitation range="0,0"/>
+<Fog range="7,7"/>
+<Wind range="15,20"/>
+</weather>
+<weather name="twitch_fog" prob="0" buff="twitch_fog">
+<Temperature range="70,76"/>
+<CloudThickness range="35,70"/>
+<Precipitation range="0,0"/>
+<Fog range="35,45"/>
+<Wind range="2,5"/>
+</weather>
+<weather name="twitch_rain" prob="0" buff="twitch_rain">
+<Temperature range="70,76"/>
+<CloudThickness range="70,90"/>
+<Precipitation range="30,80"/>
+<Fog range="1,3"/>
+<Wind range="10,25"/>
+<spectrum name="Rainy"/>
+</weather>
+<weather name="twitch_snow" prob="0" buff="twitch_snow">
+<Temperature range="26,32"/>
+<CloudThickness range="55,75"/>
+<Precipitation range="30,60"/>
+<Fog range="1,5"/>
+<Wind range="18,25"/>
+<spectrum name="Snowy"/>
+</weather>
+<weather name="twitch_storm" prob="0" buff="twitch_storm">
+<Temperature range="70,76"/>
+<CloudThickness range="90,100"/>
+<Precipitation range="90,100"/>
+<Fog range="2,8"/>
+<Wind range="35,40"/>
+<spectrum name="Stormy"/>
+</weather>
+<subbiome noise=".014, 0, .42">
+<layers>
+<layer depth="1" blockname="terrForestGround"/>
+<layer depth="3" blockname="terrDirt"/>
+<layer depth="*" blockname="terrStone"/>
+<layer depth="3" blockname="terrBedrock"/>
+</layers>
+<decorations>
+<decoration type="block" blockname="cntForestRandomLootHelper" prob=".00025"/>
+<decoration type="block" blockname="resourceRock01" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="resourceRock02" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="cntBirdnest" prob=".001"/>
+<decoration type="block" blockname="treeStump" prob=".012" rotatemax="7"/>
+<decoration type="block" blockname="treeDeadTree01" prob=".022" rotatemax="7"/>
+<decoration type="block" blockname="treeDeadTree02" prob=".012" rotatemax="7"/>
+<decoration type="block" blockname="treeDeadPineLeaf" prob=".02" rotatemax="7"/>
+<decoration type="block" blockname="driftwood2" prob=".003" rotatemax="7"/>
+<decoration type="block" blockname="treeAzalea" prob=".006" rotatemax="3"/>
+<decoration type="block" blockname="plantedBlueberry3Harvest" prob=".004" rotatemax="7"/>
+<decoration type="block" blockname="plantedMushroom3Harvest" prob=".004" rotatemax="7"/>
+<decoration type="block" blockname="treeBrownGrassDiagonal" prob=".3"/>
+<decoration type="block" blockname="treeTallGrassDiagonal" prob=".35"/>
+</decorations>
+</subbiome>
+<subbiome noise=".05, 0, .22" noiseoffset="500, 900">
+<layers>
+<layer depth="1" blockname="terrTopSoil"/>
+<layer depth="3" blockname="terrDirt"/>
+<layer depth="*" blockname="terrStone"/>
+<layer depth="3" blockname="terrBedrock"/>
+</layers>
+<decorations>
+<decoration type="block" blockname="cntForestRandomLootHelper" prob=".00025"/>
+<decoration type="block" blockname="resourceRock01" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="resourceRock02" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="cntBirdnest" prob=".001"/>
+<decoration type="block" blockname="driftwood" prob=".012" rotatemax="7"/>
+<decoration type="block" blockname="driftwood2" prob=".012" rotatemax="7"/>
+<decoration type="block" blockname="driftwood3" prob=".009" rotatemax="7"/>
+<decoration type="block" blockname="rock01" prob=".002"/>
+<decoration type="block" blockname="plantShrubDead" prob=".012" rotatemax="7"/>
+<decoration type="block" blockname="treeBrownGrassDiagonal" prob=".12"/>
+</decorations>
+</subbiome>
+<subbiome noise=".041, 0, .18" noiseoffset="1000, 111">
+<layers>
+<layer depth="1" blockname="terrForestGround"/>
+<layer depth="3" blockname="terrDirt"/>
+<layer depth="*" blockname="terrStone">
+<resource blockname="terrOreIron" prob="0.7" rwgGenerationType="all"/>
+<resource blockname="terrGravel" prob="1" rwgGenerationType="all"/>
+</layer>
+<layer depth="3" blockname="terrBedrock"/>
+</layers>
+<decorations>
+<decoration type="block" blockname="cntForestRandomLootHelper" prob=".00025"/>
+<decoration type="block" blockname="resourceRock01" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="resourceRock02" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="cntBirdnest" prob=".001"/>
+<decoration type="prefab" name="deco_iron_vein" checkresource="-7" onslopes="true" prob=".01" rotatemax="3"/>
+<decoration type="block" blockname="rock01" prob=".004"/>
+<decoration type="block" blockname="treeStump" prob=".002" rotatemax="7"/>
+<decoration type="block" blockname="treeTallGrassDiagonal" prob=".2"/>
+<decoration type="block" blockname="treeBrownGrassDiagonal" prob=".3"/>
+</decorations>
+</subbiome>
+<subbiome noise=".041, 0, .18" noiseoffset="2000, 222">
+<layers>
+<layer depth="1" blockname="terrForestGround"/>
+<layer depth="3" blockname="terrDirt"/>
+<layer depth="*" blockname="terrStone">
+<resource blockname="terrOreCoal" prob="0.7" rwgGenerationType="all"/>
+<resource blockname="terrGravel" prob="1" rwgGenerationType="all"/>
+</layer>
+<layer depth="3" blockname="terrBedrock"/>
+</layers>
+<decorations>
+<decoration type="block" blockname="cntForestRandomLootHelper" prob=".00025"/>
+<decoration type="block" blockname="resourceRock01" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="resourceRock02" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="cntBirdnest" prob=".001"/>
+<decoration type="prefab" name="deco_coal_vein" checkresource="-7" onslopes="true" prob=".007" rotatemax="3"/>
+<decoration type="block" blockname="rock02" prob=".003"/>
+<decoration type="block" blockname="treeStump" prob=".002" rotatemax="7"/>
+<decoration type="block" blockname="treeTallGrassDiagonal" prob=".35"/>
+<decoration type="block" blockname="treeBrownGrassDiagonal" prob=".2"/>
+</decorations>
+</subbiome>
+<subbiome noise=".041, 0, .18" noiseoffset="4000, 444">
+<layers>
+<layer depth="1" blockname="terrForestGround"/>
+<layer depth="3" blockname="terrDirt"/>
+<layer depth="*" blockname="terrStone">
+<resource blockname="terrOrePotassiumNitrate" prob="0.7" rwgGenerationType="all"/>
+<resource blockname="terrGravel" prob="1" rwgGenerationType="all"/>
+</layer>
+<layer depth="3" blockname="terrBedrock"/>
+</layers>
+<decorations>
+<decoration type="block" blockname="cntForestRandomLootHelper" prob=".00025"/>
+<decoration type="block" blockname="resourceRock01" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="resourceRock02" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="cntBirdnest" prob=".001"/>
+<decoration type="prefab" name="deco_nitrate_vein" checkresource="-7" onslopes="true" prob=".007" rotatemax="3"/>
+<decoration type="block" blockname="rock01" prob=".003"/>
+<decoration type="block" blockname="treeStump" prob=".002" rotatemax="7"/>
+<decoration type="block" blockname="treeTallGrassDiagonal" prob=".28"/>
+<decoration type="block" blockname="treeBrownGrassDiagonal" prob=".25"/>
+</decorations>
+</subbiome>
+<layers>
+<layer depth="1" blockname="terrForestGround"/>
+<layer depth="3" blockname="terrDirt"/>
+<layer depth="*" blockname="terrStone"/>
+<layer depth="3" blockname="terrBedrock"/>
+</layers>
+<decorations>
+<decoration type="block" blockname="cntForestRandomLootHelper" prob=".00025"/>
+<decoration type="block" blockname="resourceRock01" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="resourceRock02" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="cntBirdnest" prob=".001"/>
+<decoration type="block" blockname="treeStump" prob=".0012" rotatemax="7"/>
+<decoration type="block" blockname="treeDeadTree01" prob=".0025" rotatemax="7"/>
+<decoration type="block" blockname="treeDeadPineLeaf" prob=".004" rotatemax="7"/>
+<decoration type="block" blockname="treeJuniper4m" prob=".0015" rotatemax="7"/>
+<decoration type="block" blockname="treeAzalea" prob=".003" rotatemax="3"/>
+<decoration type="block" blockname="plantShrub" prob=".006" rotatemax="7"/>
+<decoration type="block" blockname="plantedGoldenrod3Harvest" prob=".002" rotatemax="7"/>
+<decoration type="block" blockname="plantedCotton3Harvest" prob=".002" rotatemax="7"/>
+<decoration type="block" blockname="plantedChrysanthemum3Harvest" prob=".001" rotatemax="7"/>
+<decoration type="block" blockname="plantedBlueberry3Harvest" prob=".001" rotatemax="7"/>
+<decoration type="block" blockname="treeTallGrassDiagonal" prob=".6"/>
+<decoration type="block" blockname="treeBrownGrassDiagonal" prob=".25"/>
+</decorations>
+</biome>
+</append>
+</configs>
+<configs>
+<append xpath="/blockplaceholders/placeholder[@name='terrStoneHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="terrStone" biome="ia_drowned_orchards"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='terrOreStoneIronRandom' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="terrStone" prob=".6" biome="ia_drowned_orchards"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='terrOreStoneLeadRandom' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="terrStone" prob=".6" biome="ia_drowned_orchards"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='terrOreStoneCoalRandom' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="terrStone" prob=".6" biome="ia_drowned_orchards"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='terrOreStonePotassiumRandom' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="terrStone" prob=".6" biome="ia_drowned_orchards"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='terrOreStoneOilRandom' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="terrStone" prob=".6" biome="ia_drowned_orchards"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantHedgeRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="plantHedge" biome="ia_drowned_orchards"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantShrubRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="plantShrub" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='treeSmallRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeMountainPine19m" biome="ia_drowned_orchards" randomrotation="true"/>
+<block name="treeOakSml01" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='treeSmallThinRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeJuniper4m" prob="1" biome="ia_drowned_orchards" randomrotation="false"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='treeMediumRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeMountainPine27m" prob="1" biome="ia_drowned_orchards" randomrotation="true"/>
+<block name="treeMountainPineDry21m" prob="1" biome="ia_drowned_orchards" randomrotation="true"/>
+<block name="treeOakMed01" prob="1" biome="ia_drowned_orchards" randomrotation="false"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='treeLargeRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeMountainPine31m" prob="1" biome="ia_drowned_orchards" randomrotation="true"/>
+<block name="treeOakMed01" prob="1" biome="ia_drowned_orchards" randomrotation="false"/>
+<block name="treeFirLrg01" prob="1" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='treeTraderRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treePlantedOak27m" biome="ia_drowned_orchards" randomrotation="false"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantedtreeGrassSeedRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeBrownGrassDiagonal" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantedtreeGrassAirRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeBrownGrassDiagonal" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantedCornHarvestRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeBrownGrassDiagonal" prob=".321" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantedYucca3HarvestRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeBrownGrassDiagonal" prob=".431" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantedCottonHarvestRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeBrownGrassDiagonal" prob=".431" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantedCoffeeHarvestRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeBrownGrassDiagonal" prob=".431" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantedGoldenrodHarvestRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeBrownGrassDiagonal" prob=".431" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantedAloeHarvestRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeBrownGrassDiagonal" prob=".431" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantedBlueberryHarvestRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeBrownGrassDiagonal" prob=".431" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantedPotatoHarvestRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeBrownGrassDiagonal" prob=".431" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantedChrysanthemumHarvestRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeBrownGrassDiagonal" prob=".431" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantedGraceCornHarvestRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeBrownGrassDiagonal" prob=".431" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantedHopHarvestRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeBrownGrassDiagonal" prob=".431" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='plantedPumpkin3HarvestRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="treeBrownGrassDiagonal" prob=".431" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+<append xpath="/blockplaceholders/placeholder[@name='biomeHarvestRandomHelper' and not(block[@biome='ia_drowned_orchards'])]">
+<block name="plantedBlueberry3Harvest" prob=".35" biome="ia_drowned_orchards" randomrotation="true"/>
+<block name="plantedMushroom3Harvest" prob=".35" biome="ia_drowned_orchards" randomrotation="true"/>
+<block name="plantedAloe3Harvest" prob=".3" biome="ia_drowned_orchards" randomrotation="true"/>
+</append>
+</configs>
+<configs>
+<append xpath="/spawning[biome[@name='pine_forest'] and not(biome[@name='ia_drowned_orchards'])]">
+<biome name="ia_drowned_orchards">
+<spawn id="dz01" maxcount="1" respawndelay="2.9,5.075,3.915,2.9,1.885,1.015" time="Day" entitygroup="ZombiesAll" notags="commercial,industrial,downtown"/>
+<spawn id="nz01" maxcount="1" respawndelay="2,3.5,2.7,2,1.3,.7" time="Night" entitygroup="ZombiesNight" notags="commercial,industrial,downtown"/>
+<spawn id="aa01" maxcount="1" respawndelay="1.5,2.625,2.025,1.5,0.975,0.525" time="Any" entitygroup="WildGameForest" type="animal"/>
+<spawn id="na01" maxcount="1" respawndelay="1.3,2.275,1.755,1.3,0.845,0.455" time="Night" entitygroup="WildGameForestNight" type="animal"/>
+<spawn id="ne01" maxcount="1" respawndelay="2,3.5,2.7,2,1.3,.7" time="Night" entitygroup="EnemyAnimalsForest" type="animal"/>
+</biome>
+</append>
+</configs>
+<xml>
+<Name value="DrownedOrchards"/>
+<DisplayName value="Drowned Orchards"/>
+<Version value="0.1.0"/>
+<Description value="A sixth land biome. Flooded orchard lowlands along pine forest water, for freshly staged worlds."/>
+<Author value="Avolicious"/>
+</xml>

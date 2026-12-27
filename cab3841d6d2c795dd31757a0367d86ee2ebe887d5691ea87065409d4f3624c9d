@@ -1,0 +1,599 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+wiki_RoadMeals_title,UI,Wiki,,,,"Eating in vehicles",,"Essen im Fahrzeug",,,,,,,,,,,
+wiki_RoadMeals,UI,Wiki,,,,"Drivers and passengers can eat and drink while the vehicle moves.",,"Fahrer und Mitfahrer k√∂nnen w√§hrend der Fahrt essen und trinken.",,,,,,,,,,,
+wiki_RoadMeals_text,UI,Wiki,,,,"# How to eat\n- Put food and drinks into your toolbelt. In a vehicle they appear at the bottom, each with its key.\n- Press that key. You eat or drink right away and keep driving.\n- Or open the backpack, pick the food and use it as on foot. The vehicle rolls on without steering while a window is open.\n- It is the same for the driver and every passenger.\n# Good to know\n- Time, sound, effect, smell and the empty jar are the same as on foot.\n- One thing at a time. The hand goes back to the wheel afterwards.\n- Taking the food out of the toolbelt or getting out does not waste it.\n- Bandages and medicine still need you to get out.\n- With a controller, use the backpack.",,"# So isst du\n- Lege Essen und Getr√§nke in den Werkzeugg√ºrtel. Im Fahrzeug erscheinen sie unten, jedes mit seiner Taste.\n- Dr√ºcke diese Taste. Du isst oder trinkst sofort und f√§hrst weiter.\n- Oder √∂ffne den Rucksack, w√§hle das Essen und benutze es wie zu Fu√ü. Solange ein Fenster offen ist, rollt das Fahrzeug ohne Lenkung weiter.\n- F√ºr den Fahrer und alle Mitfahrer gilt dasselbe.\n# Gut zu wissen\n- Dauer, Ger√§usch, Wirkung, Geruch und das leere Glas sind wie zu Fu√ü.\n- Immer nur eins nach dem anderen. Danach geht die Hand zur√ºck ans Lenkrad.\n- Nimmst du das Essen aus dem G√ºrtel oder steigst du aus, geht es nicht verloren.\n- F√ºr Verb√§nde und Medizin musst du weiter aussteigen.\n- Mit einem Controller nimmst du den Rucksack.",,,,,,,,,,,
+wiki_RoadMeals_info,UI,Wiki,,,,"section=vehicles;order=45;see=GateHorn,SteadySync",,,,,,,,,,,,,
+hint_vehicleMotorcycle_ride,UI,Wiki,,,,You can eat and drink while you drive. Put food in your toolbelt and press its key.,,Du kannst beim Fahren essen und trinken. Lege Essen in den Werkzeugg√ºrtel und dr√ºcke seine Taste.,,,,,,,,,,,
+hint_vehicleGyrocopter_ride,UI,Wiki,,,,You can eat and drink while you drive. Put food in your toolbelt and press its key.,,Du kannst beim Fahren essen und trinken. Lege Essen in den Werkzeugg√ºrtel und dr√ºcke seine Taste.,,,,,,,,,,,
+<configs>
+<append xpath="/windows">
+<window name="windowRoadMeals" anchor="Bottom" pos="-375,84" width="747" height="72" controller="RoadMeals.Strip, RoadMeals">
+<rect name="meal0" pos="0,0" width="72" height="72" visible="{rmshow0}">
+<sprite depth="1" pos="0,0" width="72" height="72" sprite="menu_empty" type="sliced" color="[darkGrey]"/>
+<sprite depth="2" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[black]"/>
+<sprite depth="3" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[selectedColor]" visible="{rmactive0}"/>
+<sprite depth="4" pos="36,-36" width="60" height="60" pivot="center" atlas="ItemIconAtlas" sprite="{rmicon0}" color="{rmtint0}" foregroundlayer="true"/>
+<label depth="5" pos="5,-3" width="40" height="24" font_size="22" effect="outline" justify="left" color="[beige]" text="{rmkey0}"/>
+<label depth="5" pos="4,-44" width="64" height="26" font_size="24" effect="outline" justify="right" text="{rmcount0}"/>
+</rect>
+<rect name="meal1" pos="75,0" width="72" height="72" visible="{rmshow1}">
+<sprite depth="1" pos="0,0" width="72" height="72" sprite="menu_empty" type="sliced" color="[darkGrey]"/>
+<sprite depth="2" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[black]"/>
+<sprite depth="3" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[selectedColor]" visible="{rmactive1}"/>
+<sprite depth="4" pos="36,-36" width="60" height="60" pivot="center" atlas="ItemIconAtlas" sprite="{rmicon1}" color="{rmtint1}" foregroundlayer="true"/>
+<label depth="5" pos="5,-3" width="40" height="24" font_size="22" effect="outline" justify="left" color="[beige]" text="{rmkey1}"/>
+<label depth="5" pos="4,-44" width="64" height="26" font_size="24" effect="outline" justify="right" text="{rmcount1}"/>
+</rect>
+<rect name="meal2" pos="150,0" width="72" height="72" visible="{rmshow2}">
+<sprite depth="1" pos="0,0" width="72" height="72" sprite="menu_empty" type="sliced" color="[darkGrey]"/>
+<sprite depth="2" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[black]"/>
+<sprite depth="3" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[selectedColor]" visible="{rmactive2}"/>
+<sprite depth="4" pos="36,-36" width="60" height="60" pivot="center" atlas="ItemIconAtlas" sprite="{rmicon2}" color="{rmtint2}" foregroundlayer="true"/>
+<label depth="5" pos="5,-3" width="40" height="24" font_size="22" effect="outline" justify="left" color="[beige]" text="{rmkey2}"/>
+<label depth="5" pos="4,-44" width="64" height="26" font_size="24" effect="outline" justify="right" text="{rmcount2}"/>
+</rect>
+<rect name="meal3" pos="225,0" width="72" height="72" visible="{rmshow3}">
+<sprite depth="1" pos="0,0" width="72" height="72" sprite="menu_empty" type="sliced" color="[darkGrey]"/>
+<sprite depth="2" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[black]"/>
+<sprite depth="3" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[selectedColor]" visible="{rmactive3}"/>
+<sprite depth="4" pos="36,-36" width="60" height="60" pivot="center" atlas="ItemIconAtlas" sprite="{rmicon3}" color="{rmtint3}" foregroundlayer="true"/>
+<label depth="5" pos="5,-3" width="40" height="24" font_size="22" effect="outline" justify="left" color="[beige]" text="{rmkey3}"/>
+<label depth="5" pos="4,-44" width="64" height="26" font_size="24" effect="outline" justify="right" text="{rmcount3}"/>
+</rect>
+<rect name="meal4" pos="300,0" width="72" height="72" visible="{rmshow4}">
+<sprite depth="1" pos="0,0" width="72" height="72" sprite="menu_empty" type="sliced" color="[darkGrey]"/>
+<sprite depth="2" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[black]"/>
+<sprite depth="3" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[selectedColor]" visible="{rmactive4}"/>
+<sprite depth="4" pos="36,-36" width="60" height="60" pivot="center" atlas="ItemIconAtlas" sprite="{rmicon4}" color="{rmtint4}" foregroundlayer="true"/>
+<label depth="5" pos="5,-3" width="40" height="24" font_size="22" effect="outline" justify="left" color="[beige]" text="{rmkey4}"/>
+<label depth="5" pos="4,-44" width="64" height="26" font_size="24" effect="outline" justify="right" text="{rmcount4}"/>
+</rect>
+<rect name="meal5" pos="375,0" width="72" height="72" visible="{rmshow5}">
+<sprite depth="1" pos="0,0" width="72" height="72" sprite="menu_empty" type="sliced" color="[darkGrey]"/>
+<sprite depth="2" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[black]"/>
+<sprite depth="3" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[selectedColor]" visible="{rmactive5}"/>
+<sprite depth="4" pos="36,-36" width="60" height="60" pivot="center" atlas="ItemIconAtlas" sprite="{rmicon5}" color="{rmtint5}" foregroundlayer="true"/>
+<label depth="5" pos="5,-3" width="40" height="24" font_size="22" effect="outline" justify="left" color="[beige]" text="{rmkey5}"/>
+<label depth="5" pos="4,-44" width="64" height="26" font_size="24" effect="outline" justify="right" text="{rmcount5}"/>
+</rect>
+<rect name="meal6" pos="450,0" width="72" height="72" visible="{rmshow6}">
+<sprite depth="1" pos="0,0" width="72" height="72" sprite="menu_empty" type="sliced" color="[darkGrey]"/>
+<sprite depth="2" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[black]"/>
+<sprite depth="3" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[selectedColor]" visible="{rmactive6}"/>
+<sprite depth="4" pos="36,-36" width="60" height="60" pivot="center" atlas="ItemIconAtlas" sprite="{rmicon6}" color="{rmtint6}" foregroundlayer="true"/>
+<label depth="5" pos="5,-3" width="40" height="24" font_size="22" effect="outline" justify="left" color="[beige]" text="{rmkey6}"/>
+<label depth="5" pos="4,-44" width="64" height="26" font_size="24" effect="outline" justify="right" text="{rmcount6}"/>
+</rect>
+<rect name="meal7" pos="525,0" width="72" height="72" visible="{rmshow7}">
+<sprite depth="1" pos="0,0" width="72" height="72" sprite="menu_empty" type="sliced" color="[darkGrey]"/>
+<sprite depth="2" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[black]"/>
+<sprite depth="3" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[selectedColor]" visible="{rmactive7}"/>
+<sprite depth="4" pos="36,-36" width="60" height="60" pivot="center" atlas="ItemIconAtlas" sprite="{rmicon7}" color="{rmtint7}" foregroundlayer="true"/>
+<label depth="5" pos="5,-3" width="40" height="24" font_size="22" effect="outline" justify="left" color="[beige]" text="{rmkey7}"/>
+<label depth="5" pos="4,-44" width="64" height="26" font_size="24" effect="outline" justify="right" text="{rmcount7}"/>
+</rect>
+<rect name="meal8" pos="600,0" width="72" height="72" visible="{rmshow8}">
+<sprite depth="1" pos="0,0" width="72" height="72" sprite="menu_empty" type="sliced" color="[darkGrey]"/>
+<sprite depth="2" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[black]"/>
+<sprite depth="3" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[selectedColor]" visible="{rmactive8}"/>
+<sprite depth="4" pos="36,-36" width="60" height="60" pivot="center" atlas="ItemIconAtlas" sprite="{rmicon8}" color="{rmtint8}" foregroundlayer="true"/>
+<label depth="5" pos="5,-3" width="40" height="24" font_size="22" effect="outline" justify="left" color="[beige]" text="{rmkey8}"/>
+<label depth="5" pos="4,-44" width="64" height="26" font_size="24" effect="outline" justify="right" text="{rmcount8}"/>
+</rect>
+<rect name="meal9" pos="675,0" width="72" height="72" visible="{rmshow9}">
+<sprite depth="1" pos="0,0" width="72" height="72" sprite="menu_empty" type="sliced" color="[darkGrey]"/>
+<sprite depth="2" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[black]"/>
+<sprite depth="3" pos="0,0" width="72" height="72" sprite="menu_empty3px" type="sliced" fillcenter="false" color="[selectedColor]" visible="{rmactive9}"/>
+<sprite depth="4" pos="36,-36" width="60" height="60" pivot="center" atlas="ItemIconAtlas" sprite="{rmicon9}" color="{rmtint9}" foregroundlayer="true"/>
+<label depth="5" pos="5,-3" width="40" height="24" font_size="22" effect="outline" justify="left" color="[beige]" text="{rmkey9}"/>
+<label depth="5" pos="4,-44" width="64" height="26" font_size="24" effect="outline" justify="right" text="{rmcount9}"/>
+</rect>
+</window>
+</append>
+<conditional>
+<if cond="mod_loaded('FieldUI')">
+<setattribute xpath="/windows/window[@name='windowRoadMeals']" name="pos">-418,97</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']" name="width">836</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']" name="height">80</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect[@name='meal1']" name="pos">84,0</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect[@name='meal2']" name="pos">168,0</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect[@name='meal3']" name="pos">252,0</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect[@name='meal4']" name="pos">336,0</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect[@name='meal5']" name="pos">420,0</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect[@name='meal6']" name="pos">504,0</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect[@name='meal7']" name="pos">588,0</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect[@name='meal8']" name="pos">672,0</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect[@name='meal9']" name="pos">756,0</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect" name="width">80</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect" name="height">80</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect/sprite[not(@pivot)]" name="width">80</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect/sprite[not(@pivot)]" name="height">80</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect/sprite[@depth='1']" name="sprite">ui_game_header_fill</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect/sprite[@depth='1']" name="color">[uiGlass]</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect/sprite[@depth='2']" name="color">[transparent]</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect/sprite[@pivot='center']" name="pos">40,-40</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect/sprite[@pivot='center']" name="width">66</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect/sprite[@pivot='center']" name="height">66</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect/label[@justify='right']" name="pos">4,-52</setattribute>
+<setattribute xpath="/windows/window[@name='windowRoadMeals']/rect/label[@justify='right']" name="width">72</setattribute>
+</if>
+</conditional>
+</configs>
+<configs>
+<append xpath="/xui/window_group[@name='toolbelt']">
+<window name="windowRoadMeals"/>
+</append>
+</configs>
+<xml>
+<Name value="RoadMeals"/>
+<DisplayName value="Road Meals"/>
+<Version value="0.1.2"/>
+<Description value="Drivers and passengers can eat and drink from the toolbelt or backpack while the vehicle moves."/>
+<Author value="Avolicious"/>
+<SkipWithAntiCheat value="true"/>
+</xml>
+MZê       ˇˇ  ∏       @                                   Ä   ∫ ¥	Õ!∏LÕ!This program cannot be run in DOS mode.
+$       PE  L 9È+·        ‡ " 0  @         ∆^       `                           †          `Ö                           t^  O    `                     Ä     X^                                                               H           .text   Ã>       @                    `.rsrc      `      B              @  @.reloc      Ä      F              @  B                ®^      H     Ï3  l*                                                         (  
+*^(  
+çD  %ú}  *:(  
+}  *:(  
+}  *:(  
+}  *   0 h    (  
+}  }  {  
+}  {  
+èE  {  
+
+o  
+(  
+}  o  
+(  
+s  
+}	  {  ,l{  o  
++E(  
+{  
+.{	  o  
++#{  
+(  
+-o  
++{  
+}  (  
+-≤ﬁ˛  o  
+‹o  
+o   
+o!  
+}  o"  
+(#  
+o"  
+($  
+}  r  ps%  
+(&  
+}
+  {
+  o'  
+{	  ˛  }  
+{
+  }  
+o  
+(	  {	  o(  
+o)  
+*   n R¿     0 {     {*  
+(  
+,${*  
+o+  
+
+,(  
+,{,  
+(  
+-*{  
+èE  {  
+(  
+,$o  
+(  
+(  
+,o  
+(  
+(  
+-*s  * 0 ö       {  (  
+,-{
+  (  
+, {  (  
+,{  {  
+{	  .(
+  *{  -e+"ÕÃÃ>[X"    "  Ä?(-  
+}  {  X}  -{  "    5(
+  *(	  *  0 i    {  o  
+
+{  (  
+-{  o.  
++{  o   
+{  (  
+-o"  
+{  ($  
++{  o"  
+{  {  Z"  @@"   @{  ZYZ{  {*  
+o/  
+o   
+o0  
+"ÕÃL>"è¬ı<{  "  †@Z(1  
+ZY(2  
+(3  
+o4  
+")\è=(2  
+(3  
+o5  
+"ÕÃL=(2  
+(6  
+{  o   
+(6  
+{  o   
+(6  
+(7  
+($  
+{
+  	(8  
+o0  
+"
+◊£=	"€I@Z(1  
+Z(2  
+(3  
+o9  
+{
+  	(:  
+o;  
+*   0 Ü       {  (  
+,[{  {  
+{	  3H{  (  
+-{  o(  
+{  o)  
+{  {  o(  
+{  ,{  o)  
+{
+  (  
+,{
+  o<  
+(=  
+*  0 "    {>  
+{?  
+o@  
+
+8.   (A  
+(  
+9  {B  
+u  9	  (  
+9˛   oC  
+:Û   {  {D  
+oE  
+-{  {D  
+s.  %oF  
+	},  	{)  .&	{+  %-&+(
+  	}+  	})  	}*  3+J{G  
+oH  
+(  %-	}*  ,+	{*  ,#{I  
+{I  
+(6  
+(J  
+"  »D˛+,	{+  -(  }+  	{+  ,	{+  o  -	}+   (K  
+:∆˛ˇˇﬁ ˛  o  
+‹{  oL  
++O(M  
+(N  
+{,  ,(N  
+},  +)(N  
+{+  %-&+(
+  {  (O  
+oP  
+(Q  
+-®ﬁ˛  o  
+‹{  oR  
+	+	(S  
+
+{  
+oT  
+&	(U  
+-‡ﬁ	˛  o  
+‹{  oV  
+*  AL        A  R            m  \   …            ‰  $            0 O     {  oW  
+oX  
+
++ (Y  
+{+  %-&+(
+   (Z  
+-‡ﬁ ˛  o  
+‹{  o[  
+*     $5     vs\  
+}  s]  
+}  (  
+*  0 x       (^  
+,*~_  
+~-  %-&˛  s`  
+%Ä-  oa  
+~b  
+~.  %-&˛  sc  
+%Ä.  od  
+~e  
+~/  %-&˛  sf  
+%Ä/  og  
+*0 $     {h  
+,~i  
+%-&+(j  
+
+,Ä  *0 í     ~  
+-*~i  
+%-&+(j  
+.(  *ok  
+,(  
+-* ~  o  ~  ~  o  (l  
+"    "ÕÃÃ=(-  
+o  ﬁ"(  r  pom  
+on  
+(o  
+(p  
+ﬁ *      8 7o ")  (  *nÄ  ~  o(  ~  o  *(  
+*Vs)  Ä  s  Ä  *   0 @     -+{q  
+
+,.éi1(öu1  ,{r  
+-{s  
+-~  ot  
+**z,ou  
+-ov  
+ow  
+(  **Bru  p(x  
+Ä  *{  *"}  *2{  (  
+*{  *"}  * 0 ±   	  {B  
+u  
+(  
+,oC  
+-oy  
+,oz  
+(  
+-('  *{  ˛}  ("  oz  
+(%  o{  
+(&  	2 o{  
+o|  
+o}  
+,(~  
+-(  
+,*oz  
+oz  
+(  	(  (   *^rç  poÄ  
+%-&*(  +*:-*(Ç  
+*0 ß   
+  {G  
+
+2%oÉ  
+/(!  ,oÑ  
+oÖ  
+(  -*oÑ  
+oÖ  
+ov  
+ow  
+oÜ  
+-%rü  p(á  
+~à  
+rÀ  p"    (â  
+*(  }  }  ~i  
+oÑ  
+oä  
+oã  
+&*öoå  
+-{G  
+oç  
+-(é  
+oè  
+˛**  0 ’     oê  
+
+(  {ë  
+@å   {  -{í  
+oì  
+(  ,r}  (  22{í  
+oî  
+,%{G  
+oÑ  
+(  oÖ  
+ou  
+,(#  *oï  
+,*oñ  
+,}  (  *{  ,6(#  *{  ,{ë  
+-(#  *{  ,oï  
+-($  *N"ÕÃL>oó  
+($  *   0 !     %
+(  %
+}  }  (  *   0 À     {  .}  o  +}  {  oô  
+
+8Å    (ö  
+oè  
+,q{õ  
+,g{ú  
+où  
++@(û  
+uj  ,.oü  
+u<  ,o†  
+(  ,(!  o°  
+(¢  
+-∑ﬁ˛  o  
+‹ (£  
+:sˇˇˇﬁ ˛  o  
+‹*    S M†      ( îº     0 ∫     
+8û   {  o§  
+0{  o•  
+{¶  
+oß  
+o®  
+o©  
++%	o™  
+u@  ,o´  
+(¨  
+,	o≠  
+-”ﬁ
+	,	o  
+‹,{  oÆ  
+˛+_,/
+{  oØ  
+X{¶  
+o∞  
+?Qˇˇˇ*     < 1m 
+    :}  ($  *f('  }  s±  
+}  *ís≤  
+}  s±  
+}  }  (  
+*  0 M       (≥  
+{(  Y}(  {(  "    6{'  ~  o  3*"öô>}(  (+  (¥  
+*   0	 ‚    ~  o  }'  {µ  
+o∂  
+
+o∑  
+(  
+,+~  o  ,o∏  
+oπ  
+,o{  
+o|  
+o}  
++-+{µ  
+(  8f  {%  ú9P  o{  
+{¶  
+o∞  
+<9  {&  	(  %	û	?  {G  
+oÉ  
+<  {G  
+oÑ  
+oÖ  
+9Ï   (  9‡   ov  
+ow  
+ov  
+o∫  
+(ª  
+{%  ú{!  oº  
+¢{"  rﬂ  pç  %{Ω  
+åD  ¢%{æ  
+åD  ¢%{ø  
+åD  ¢%{'  . ‹   + ˇ   åo  ¢(¿  
+¢{#  o¡  
+		(¬  
+¢{$  o{  
+{¶  
+oß  
+(√  
+¢X
+?ë˛ˇˇ*  0 d    oƒ  
+Y
+2rˇ  po≈  
+˛+-o∆  
+	02	91+,	(«  
+*o∆  
+0Yo»  
+r p(…  
+-Kr p(…  
+-Wr! p(…  
+-^r/ p(…  
+-er? p(…  
+-lrK p(…  
+-s8°   {%  ë-r] p+ri pQ*{!  ö%-&rs pQ*{"  ö%-&ru pQ*{#  ö%-&rs pQ*{$  ö%-&rs pQ*{%  ë,{'  2{'  {&  î.r] p+ri pQ*(«  
+*0 \       
+ç[  }!  
+ç[  }"  
+ç[  }#  
+ç[  }$  
+çw  }%  
+ço  }&  }'  (   
+*(  
+*BSJB         v4.0.30319     l   Ù  #~  `  ¥  #Strings    !  ò  #US ¨"     #GUID   º"  ∞  #Blob         W¢		
+   ˙3      w      /   .   %             :                                Ï      "ù çù @É Ω   èÜ t 
+ Î 
+ ® 
+ ≈ 
+ B 
+ f 
+ ù °G	 ˜G	 (G	 sG	
+ Î  
+ ƒ   ã ΩK í   Y	. › . ü	. GO Z   ¿ Ω
+ Œ  
+ f  
+ '  
+ r  k Z   † Ωk 2
+  á Z   }‡
+ ,  
+ Ï  
+   õ   õ 4   h
+G	õ E  õ    
+ k   
+ $  ∑ _  
+ ﬁ  
+ ˘	  
+ :  
+ O  
+ (  
+ Ò  
+ ˚   
+ ∆  
+ Z  
+ ∫  
+ ﬁ  
+ ¥  
+ n  
+ <  
+ x   O Ω 	 	 ¿
+	
+ —   í . ´G	K #   Õ G ¶G jG 0 G £. s. ‘. QG	 `.
+ £  
+ º   'G .
+ Ø   
+ o  õ Ä   õ ]   
+ ≤   . |G	 …
+ 
+ ªG	 ˆ  " v Ω
+ ]   Ç	
+ l  
+ k  
+ €	  
+ Ù   KØ r. D.
+ -  Á *  
+ Ç  
+ ü   
+	  ¿
+ é   E. ö G	
+ w  
+ {q	«≈  
+ c  œ≥  œ–   ä
+G	 z	G	    Â         ˚B5     Tù5     [ù5     
+ù5     N	YA     7YA    |YA   Ä YA     ]YA    ÿ
+Y	  *  O  A ) . É   A - / & B& ﬂ& ™	ïQÄûïQÄôF! I! +M! ç. ! :. ! ªÜ ! `Ü ! ÊÜ ! ‘
+º! õ
+Q §F #FQÄUF! ÒU! S^3 ]e1 ?i (m1 q! µ
+{ TÇ 9¬ ¬Ü Ÿ™ Ç	™ üï Ü™QÄñï! ö	è! Dè! Wè! 'è! ∫
+ì! 4ó ˜ï ÏF xÇ ™ N	õ Ü	™ ü „© Ã≥P     Üe  X     Üe√ p     Üe»      Üe√ é     Üe  †     ÅeŒ $"    ì «÷ ¨"    É ˛› T#    Å   Ã$    É ¯
+  `%    É Ù„ ‹'    É Z  H(    Üe  h(    ÊËÌ Ï(    ë #Ù )    ë Ù¸ Ã)    ë — ”)    ë ˝
+ Ô)    Üe  ˜)    ëk *    ì Ä \*    ì Ä {*    ëk å*    É]a î*    Åf  ù*    É`ë  ™*    Éë  ≤*    Å; º*    É Ù y+    ì ¡$ ë+    ì 
+- †+    Å õ5 S,    ë L? |,    Å  ]-    Å H t-    Å N  §-    Å iO ò.    Å XX! p/    É Z # /    É Â # ô/    Üe # ¿/    ∆ Ù•# 0    Å Ë $ 2    ∆ ã$ |3    Üe & ‰3    Üe &       +            R   {   ‘      Ë   {      ò   ò   ò   B	   Y   ﬂ   ﬂ            8   œ   '      8   É      8      „      8   ›      z   ﬁ   Ê ë 	 e  e  e
+ ) e 1 e 9 e A e I e Q e Y e a e y e e i e Å e ë . ë %6 )!<  îT AàZ Aﬁ
+Z  e  Wf  Ëv ° ∞{  ÌÄ ° g	Ü Yµä ac	Z  „ë iÕ © N
+ï © .ö © ¡	° π €¶ π +≠ qe qc	Z © ﬁ∂ ë Ω ë ! yﬂŒ Å¡” ë +ÿ ëÚ
+› © 5ö ÅR	Z © ıï ëñ	Ú ± +˜ ± B
+ˇ © ´ï © ï ± 
+ˇ π ≤	± © [
+π !© Œ	+ak1YG7Ÿ “g$ »z, Wf 4 Ëv yôêy·ë yÿï< “†< 	©â d±π"	∂y_
+º± ;¿4 „ë < WƒD Ë◊L ∞ÏL v T ÌÄ D „ë T Wf \ Ëv < ˝\ „ë T Z < Úd W#l ËÏl „ë < Z < e T e °Ú81ø<t eO| ±Ä 1ÔcÑ eOå ±Ä 1£
+Ñî eOú ±Ä 9™°
+≠°µ≤π¡¡∆IX —›–ŸH‘·†⁄yßÈâë™âﬁÔy˝˜ë™ë ëƒ¡⁄∂§ ’· Ó '©4-©Õ3Èã9˘˛ë N888ôˇ?`F±oRπ˙aπye		kyË	r~|Ÿ¨É°Ê
+Üπr
+ï)?†ôîë πÇë 9F©ã	ë â ⁄∏…6æ…\√I>	∂I2	ë …fë …vë …$»ôoÒ¨ Wf ¥ Ëv °°—Ãº Wf ƒ Ëv Ÿﬂ/·K5Ÿ
+;ƒ „ë ¥ „ë Ã IaÃ ÌÄ ÈûZ‘ 	kYq‹ WÖ‰ Ëv ˙ò	*ë !„ë Ã 	kÃ 	û‘ Ia¨ e Ã e Ù•2 8¬ô	'©4¡©ü«iÒë yÕµ÷yÛ–~ﬂ¯ﬂªﬂŸY‚ëSayπ–Å®ÈŸ˙aŸŸ»ãŸ¬Ÿçe   .  3 D 8 Ä =%  Ω' * ¶.  h.  q.  ê. # ô. + ·. 3 . ; ˝. C 
+. K ·. S ·C [ C 
+ c [ c 
+ c c +d  É [ É 
+ É c R£ [ £ 
+ £ c y√ " †√  Ω„ " †„  Ω " † Ωk #" # ΩC" †C Ωc" †c Ωck Å É" É Ω£[ Ñ ¡ ·   [  [ ! A `[ Ä[ ¡[ ‡" ·[ ° Ω¡ Ω· Ω « ‰ >•∑ﬂX≤–‘@™¸
+    ~`  dd   d               @ _ o qÇâòœ„Ò˜/FUmvéó		'Tc|èÄ               Y             %ù                                    Ä                  /                  	                  ó                  O               %Å        L1˚     ModEventHandlerDelegate`1 ReadOnlyCollection`1 TwoBoneIKConstraintJobBinder`1 IEnumerator`1 ModEventAbs`1 FastTags`1 HashSet`1 ModEvent`1 List`1 Color32 Int32 KeyValuePair`2 DictionaryList`2 Dictionary`2 RigConstraint`3 Vector3 <Module> get_PlayerUI LocalPlayerUI get_playerUI <>O SPlayerSpawnedInWorldData SUnityUpdateData SWorldShuttingDownData transientData TwoBoneIKConstraintData ItemInventoryData get_data mscorlib TwoBoneIKConstraintJob System.Collections.Generic entityId IsDead Read Add IsHUDEnabled get_Enabled set_Enabled settled <0>__Joined get_IsPressed get_ControlKeyPressed get_AltKeyPressed get_Seated ItemStackGrid get_ItemGrid <AtMouth>k__BackingField <Slot>k__BackingField get_World PlayerSpawnedInWorld world get_Hand hand InitMod Food get_forward Place modInstance KeyBindingSource SelectHoldingMode mode get_sqrMagnitude Free IDisposable PlayerActionsVehicle EntityVehicle UnityEngine.CoreModule UnityEngine.AnimationModule EmptyBindingStyle InputStyle DisplayStyle get_Name _bindingName GetIconName FindWindowGroupByName get_deltaTime time scene UnityEngine mine StartCoroutine Done gone GetType GetChildByType GetChildrenByType System.Core before get_IsUsingItemActionEntryUse WorldBase EModelBase Raise Dispose Parse Inverse <1>__Update UnityUpdate EmbeddedAttribute CompilerGeneratedAttribute AttributeUsageAttribute DebuggableAttribute NullableAttribute AssemblyTitleAttribute PreserveAttribute TargetFrameworkAttribute AssemblyFileVersionAttribute AssemblyInformationalVersionAttribute AssemblyConfigurationAttribute RefSafetyRulesAttribute CompilationRelaxationsAttribute AssemblyProductAttribute NullableContextAttribute AssemblyCompanyAttribute RuntimeCompatibilityAttribute Byte get_Value ItemValue get_itemValue TryGetValue _value Leave EntityAlive active Move Remove SlotOf Mathf self Flag ModifyRig rig Unity.Animation.Rigging UnityEngine.Animations.Rigging get_IsSwitching IsActionRunning System.Runtime.Versioning Warning GetBindingString ToString Substring <2>__Closing eating UnityEngine.Scripting Log get_Length StartsWith get_AtMouth set_AtMouth XUi IModApi get_xui XUiC_ItemStack get_ItemStack stack Global EntityPlayerLocal PlayerActionsLocal GetBindingValueInternal AvatarIKGoal avatarGoal goal System.Collections.ObjectModel emodel wheel RoadMeals.dll get_Control InControl get_Item set_Item get_holdingItem get_HasItem get_item System Arm GetHeadTransform get_transform Platform Boolean ran Seen get_IsOpen Sin icon Quaternion Version FromToRotation get_rotation set_rotation Localization CanExecuteAction ItemAction PlayerAction op_Subtraction System.Reflection ValueCollection op_Addition get_position set_position Exception SimulateActionExecution StringComparison lapTurn WorldShuttingDown down shown KeyCombo MemberInfo lap Strip get_tip ShowTooltip Clamp Drop Stop Assembly-CSharp Lerp Slerp get_up TagGroup XUiC_AssembleWindowGroup GetWindowGroup Near Clear shoulder Offer GameManager PlayerInputManager GUIWindowManager get_windowManager RegisterHandler AddIKController XUiController get_ItemController get_IsDedicatedServer IsLocalPlayer GetPrimaryPlayer EntityPlayer get_entityPlayer Color IEnumerator GetEnumerator .ctor .cctor MonoBehaviour Is System.Diagnostics Places System.Runtime.CompilerServices DebuggingModes itemActionEntries ConditionBlockTypes get_Values HasAnyTags NullableFlags tags get_UnfilteredBindings RefreshBindings Microsoft.CodeAnalysis RoadMeals XUiUtils InputUtils InControlExtensions get_VehicleActions InventoryActions System.Collections infos get_Chars Players get_ItemClass selfEats seats AttributeTargets SetTargets targets ModEvents rigConstraints slots ItemActionEat Concat Seat seat Format GameObject get_gameObject _dt Get PlayerActionSet Target Lift Right height get_right op_Implicit Belt XUiC_Toolbelt Component SetParent get_Current ToolTipEvent GetIconTint TwoBoneIKConstraint tbConstraint InverseTransformPoint tint get_Count get_count get_Slot set_Slot ResolveShortcutSlot slot get_root UsePrompt Start mainActionItemList XUiC_ItemActionList list get_playerInput input MoveNext next XUiC_ItemInfoWindow Follow PutAway Ready body get_Key key op_Multiply Company company Destroy LogLibrary Inventory inventory BaseItemActionEntry IsHandBusy op_Equality AttachedToEntity IsEmpty    R o a d M e a l s H a n d  W[ R o a d M e a l s ]   O f f   u n t i l   t h e   n e x t   j o i n .   c a u s e =  f o o d , d r i n k s  t o o l b e l t  +t t C a n n o t U s e A t T h i s T i m e  u i _ d e n i e d  { 0 } , { 1 } , { 2 } , { 3 }  r m  r m s h o w  r m i c o n  r m t i n t  r m c o u n t  r m k e y  r m a c t i v e  f a l s e  	t r u e   2 5 5 , 2 5 5 , 2 5 5 , 2 5 5     §‰ÙëKèµß/£>∞Œ       9aUUeQQQMQÅaÅÅÅ!Å%Å!    UMQ  e eQ   Å)  U Å-    Y YY  ] ]] ]]] U	 MQIaÅA  IÅE UY]Y]  YY YYY ]YY	 YYY Y	 ]]] ]  Å9 Å-(euuy0Y0}0ÄÅ0e	ÅMuÅMuMMueuÅ=i0    Ä›  ÄΩY  
+  } }0  ÄÅ ÄÅ0  Me  
+Äâ0  ÄÖ ÄÖ0  Äâ Äâ0  	ÅUÄùÄ≠Äù ÅYÄ≠Äù	ÅUÄ°Ä≠Ä°ÅYÄ≠Ä°	ÅUÄ©Ä≠Ä©ÅYÄ≠Ä©mÅQ  m	mqÄ•  q    Åe    	Ä¡Ä≈Ä¡Åu Ä±Äπ  Ä·Ä±Äπ
+ Ä± 	yÄ’  Ä’  ÄÕ  Äı  Åy Å	0  
+ÄŸ Ä›Ä·    ÅÖ Ä…	 EÄ·  qÅç
+ ÅëÅÖ ÅôÅë ÅùÄÕÄÂ  ÄÂÅ°Å• Å°eÄ—Ä—ÄÈeÄÌÄÌÄÒ	0 M 
+Ä—MÄ—eÄ—ÄÈMÄÌMÄÌeÄÌ  Å	  Ä… Ä˘Ä˝ÅÅMMÅ≠MÅ≠  
+  Å±Ä˝Å±Ä˝	  Ä˘ Ä˘Ä˝  Å   
+Ä’qÄŸÄ…ÄΩÅÄÕ  Åµ ÅπÄ· ÅÅπ  Å≠Å…Å—Å’ ÅŸ    ∑z\V4‡â   ÕÃÃ>   B
+   EI]i0M(m	Ä±ÄπMyMÄ—	Ä≠Äù	Ä≠Ä°	Ä≠Ä©       EI E 	 mq Äï Äù Ä° Ä©   ÄΩ Ä… q ÄŸÄÕ ÄŸ	 qÄÕ qÄÕ ÄÂ qÄÕ Äı( (         TWrapNonExceptionThrows      G .NETStandard,Version=v2.1 TFrameworkDisplayName.NET Standard 2.1 	RoadMeals   Release   1.0.0.0  
+ 1.0.0        
+       & Ñk   TAllowMultiple T	Inherited & L   TAllowMultiple T	Inherited &     TAllowMultiple T	Inherited                                      ú^          ∂^                          ®^            _CorDllMain mscoree.dll     ˇ%                                                                                                                                                                                                                                                                                                                                           Ä                  0  Ä                   H   X`  ¿          ¿4   V S _ V E R S I O N _ I N F O     ΩÔ˛                 ?                         D    V a r F i l e I n f o     $    T r a n s l a t i o n       ∞    S t r i n g F i l e I n f o   ¸   0 0 0 0 0 4 b 0   4 
+  C o m p a n y N a m e     R o a d M e a l s   < 
+  F i l e D e s c r i p t i o n     R o a d M e a l s   0   F i l e V e r s i o n     1 . 0 . 0 . 0   <   I n t e r n a l N a m e   R o a d M e a l s . d l l   (   L e g a l C o p y r i g h t       D   O r i g i n a l F i l e n a m e   R o a d M e a l s . d l l   4 
+  P r o d u c t N a m e     R o a d M e a l s   0   P r o d u c t V e r s i o n   1 . 0 . 0   8   A s s e m b l y   V e r s i o n   1 . 0 . 0 . 0                                                                                                                                                                                                                                            P     »>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
