@@ -45,7 +45,7 @@ if (!user) return;
 const { home, folder: fixed, shell, check } = systems[system];
 const folder = home ? home + (user.value.trim().replace(/["'/]/g, '') || '<name>') + '/7DTD-Friends' : fixed;
 const lines = { folder, check, options: `-UserDataFolder="${folder}" -PlayerPrefsFile=true`,
-rights: `sudo chown -R "$USER": '${folder}' && chmod -R u+rwX '${folder}'` };
+terminal: `cd "$HOME/.steam/steam/steamapps/common/7 Days To Die" && SteamAppId=251570 SteamGameId=251570 ./7DaysToDie.x86_64 -UserDataFolder="${folder}" -PlayerPrefsFile=true -noeac` };
 for (const [name, line] of Object.entries(lines)) document.querySelector(`[data-v=${name}]`).textContent = line;
 document.querySelector('.user').hidden = !home;
 for (const part of document.querySelectorAll('[data-on]')) part.hidden = !part.dataset.on.split(' ').includes(system);
