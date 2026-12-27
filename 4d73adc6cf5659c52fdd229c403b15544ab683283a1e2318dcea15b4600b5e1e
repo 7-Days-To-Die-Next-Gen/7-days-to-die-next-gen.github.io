@@ -1,0 +1,100 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+wiki_Quality_title,UI,Wiki,,,,Quality 7 to 12,,Qualität 7 bis 12,,,,,,,,,,,
+wiki_Quality,UI,Wiki,,,,Gear better than the game's normal limit. You earn it by finishing contract tiers or craft it yourself.,,"Ausrüstung, die besser ist als die normale Grenze des Spiels. Du verdienst sie mit abgeschlossenen Auftragsstufen oder stellst sie selbst her.",,,,,,,,,,,
+wiki_Quality_text,UI,Wiki,,,,"# Earn it\n- Finishing tier VII gives quality 7, tier VIII quality 8 and so on up to 12.\n- One piece is always yours. A second one you choose from two, beside the usual supplies.\n# Good to know\nEach tier rewards other pieces, from guns and tools to parts of the scavenger and miner outfits. You can also learn to craft it, through magazines or from level 200 with Mastery.",,"# So verdienst du sie\n- Der Abschluss von Stufe VII bringt Qualität 7, Stufe VIII Qualität 8 und so weiter bis 12.\n- Ein Stück bekommst du immer. Ein zweites wählst du aus zwei Stücken, neben den üblichen Vorräten.\n# Gut zu wissen\nJede Stufe belohnt andere Stücke, von Waffen und Werkzeug bis zu Teilen der Plünderer- und Bergbaukleidung. Du kannst auch lernen, sie herzustellen, durch Magazine oder ab Stufe 200 mit der Meisterschaft.",,,,,,,,,,,
+wiki_Quality_info,UI,Wiki,,,,"section=industry;order=33;see=Workmanship,Mastery,Contracts,Ledger;help=Modify",,,,,,,,,,,,,
+<configs>
+<append xpath="/items/item[@name='meleeToolPickT2SteelPickaxe' or @name='meleeToolAxeT2SteelAxe' or @name='meleeToolShovelT2SteelShovel' or @name='meleeToolSalvageT3ImpactDriver' or @name='gunHandgunT3SMG5' or @name='gunHandgunT3DesertVulture' or @name='gunBowT3CompoundCrossbow']/effect_group/passive_effect[@name='ModSlots' and @tier='1,2,3,4,5,6' and @value='3,3,3,4,4,4']/@value">,4</append>
+<append xpath="/items/item[@name='meleeToolPickT2SteelPickaxe' or @name='meleeToolAxeT2SteelAxe' or @name='meleeToolShovelT2SteelShovel' or @name='meleeToolSalvageT3ImpactDriver' or @name='gunHandgunT3SMG5' or @name='gunHandgunT3DesertVulture' or @name='gunBowT3CompoundCrossbow']/effect_group/passive_effect[@name='ModSlots' and @tier='1,2,3,4,5,6' and @value='3,3,3,4,4,4,4']/@tier">,12</append>
+<append xpath="/items/item[@name='meleeToolPickT3Auger' or @name='meleeToolAxeT3Chainsaw' or @name='gunShotgunT3AutoShotgun' or @name='gunRifleT3SniperRifle' or @name='gunMGT3M60']/effect_group/passive_effect[@name='ModSlots' and @tier='1,2,3,4,5,6' and @value='4,4,4,4,4,4']/@value">,4</append>
+<append xpath="/items/item[@name='meleeToolPickT3Auger' or @name='meleeToolAxeT3Chainsaw' or @name='gunShotgunT3AutoShotgun' or @name='gunRifleT3SniperRifle' or @name='gunMGT3M60']/effect_group/passive_effect[@name='ModSlots' and @tier='1,2,3,4,5,6' and @value='4,4,4,4,4,4,4']/@tier">,12</append>
+<append xpath="/items/item[@name='armorMinerHelmet' or @name='armorMinerGloves' or @name='armorRaiderGloves' or @name='armorScavengerHelmet' or @name='armorCommandoGloves' or @name='armorLumberjackHelmet']/effect_group/passive_effect[@name='ModSlots' and @tier='1,2,3,4,5,6' and @value='2,2,3,3,4,5']/@value">,5</append>
+<append xpath="/items/item[@name='armorMinerHelmet' or @name='armorMinerGloves' or @name='armorRaiderGloves' or @name='armorScavengerHelmet' or @name='armorCommandoGloves' or @name='armorLumberjackHelmet']/effect_group/passive_effect[@name='ModSlots' and @tier='1,2,3,4,5,6' and @value='2,2,3,3,4,5,5']/@tier">,12</append>
+<append xpath="/items/item[@name='meleeToolPickT2SteelPickaxe' or @name='meleeToolAxeT2SteelAxe' or @name='meleeToolShovelT2SteelShovel']/effect_group/passive_effect[@name='DegradationMax' and @tier='1,6' and @value='1000,2000']/@value">,2600</append>
+<append xpath="/items/item[@name='meleeToolPickT2SteelPickaxe' or @name='meleeToolAxeT2SteelAxe' or @name='meleeToolShovelT2SteelShovel']/effect_group/passive_effect[@name='DegradationMax' and @tier='1,6' and @value='1000,2000,2600']/@tier">,12</append>
+<append xpath="/items/item[@name='meleeToolPickT3Auger' or @name='meleeToolAxeT3Chainsaw']/effect_group/passive_effect[@name='DegradationMax' and @tier='1,6' and @value='2000,5000']/@value">,6500</append>
+<append xpath="/items/item[@name='meleeToolPickT3Auger' or @name='meleeToolAxeT3Chainsaw']/effect_group/passive_effect[@name='DegradationMax' and @tier='1,6' and @value='2000,5000,6500']/@tier">,12</append>
+<append xpath="/items/item[@name='meleeToolSalvageT3ImpactDriver']/effect_group/passive_effect[@name='DegradationMax' and @tier='1,6' and @value='1450,2450']/@value">,3185</append>
+<append xpath="/items/item[@name='meleeToolSalvageT3ImpactDriver']/effect_group/passive_effect[@name='DegradationMax' and @tier='1,6' and @value='1450,2450,3185']/@tier">,12</append>
+<append xpath="/items/item[@name='gunHandgunT3SMG5' or @name='gunHandgunT3DesertVulture']/effect_group/passive_effect[@name='DegradationMax' and @tier='1,6' and @value='500,700']/@value">,910</append>
+<append xpath="/items/item[@name='gunHandgunT3SMG5' or @name='gunHandgunT3DesertVulture']/effect_group/passive_effect[@name='DegradationMax' and @tier='1,6' and @value='500,700,910']/@tier">,12</append>
+<append xpath="/items/item[@name='gunShotgunT3AutoShotgun' or @name='gunRifleT3SniperRifle' or @name='gunMGT3M60']/effect_group/passive_effect[@name='DegradationMax' and @tier='1,6' and @value='700,1100']/@value">,1430</append>
+<append xpath="/items/item[@name='gunShotgunT3AutoShotgun' or @name='gunRifleT3SniperRifle' or @name='gunMGT3M60']/effect_group/passive_effect[@name='DegradationMax' and @tier='1,6' and @value='700,1100,1430']/@tier">,12</append>
+<append xpath="/items/item[@name='gunBowT3CompoundCrossbow']/effect_group/passive_effect[@name='DegradationMax' and @tier='1,6' and @value='350,600']/@value">,780</append>
+<append xpath="/items/item[@name='gunBowT3CompoundCrossbow']/effect_group/passive_effect[@name='DegradationMax' and @tier='1,6' and @value='350,600,780']/@tier">,12</append>
+<append xpath="/items/item[@name='armorMinerHelmet' or @name='armorMinerGloves' or @name='armorRaiderGloves' or @name='armorScavengerHelmet' or @name='armorCommandoGloves' or @name='armorLumberjackHelmet']/effect_group/passive_effect[@name='DegradationMax' and @tier='1,6' and @value='250,500']/@value">,650</append>
+<append xpath="/items/item[@name='armorMinerHelmet' or @name='armorMinerGloves' or @name='armorRaiderGloves' or @name='armorScavengerHelmet' or @name='armorCommandoGloves' or @name='armorLumberjackHelmet']/effect_group/passive_effect[@name='DegradationMax' and @tier='1,6' and @value='250,500,650']/@tier">,12</append>
+<append xpath="/items/item[@name='gunHandgunT3SMG5' or @name='gunHandgunT3DesertVulture' or @name='gunShotgunT3AutoShotgun' or @name='gunRifleT3SniperRifle' or @name='gunMGT3M60']/effect_group/passive_effect[@name='EntityDamage' and @tier='2,6' and @value='.05,.25']/@value">,.37</append>
+<append xpath="/items/item[@name='gunHandgunT3SMG5' or @name='gunHandgunT3DesertVulture' or @name='gunShotgunT3AutoShotgun' or @name='gunRifleT3SniperRifle' or @name='gunMGT3M60']/effect_group/passive_effect[@name='EntityDamage' and @tier='2,6' and @value='.05,.25,.37']/@tier">,12</append>
+<append xpath="/items/item[@name='gunBowT3CompoundCrossbow']/effect_group/passive_effect[@name='EntityDamage' and @tier='2,6' and @value='.08,.4']/@value">,.52</append>
+<append xpath="/items/item[@name='gunBowT3CompoundCrossbow']/effect_group/passive_effect[@name='EntityDamage' and @tier='2,6' and @value='.08,.4,.52']/@tier">,12</append>
+<append xpath="/items/item[@name='meleeToolSalvageT3ImpactDriver' or @name='meleeToolPickT2SteelPickaxe' or @name='meleeToolAxeT2SteelAxe' or @name='meleeToolShovelT2SteelShovel' or @name='meleeToolPickT3Auger' or @name='meleeToolAxeT3Chainsaw']/effect_group/passive_effect[@name='EntityDamage' and @tier='2,6' and @value='.1,.5']/@value">,.62</append>
+<append xpath="/items/item[@name='meleeToolSalvageT3ImpactDriver' or @name='meleeToolPickT2SteelPickaxe' or @name='meleeToolAxeT2SteelAxe' or @name='meleeToolShovelT2SteelShovel' or @name='meleeToolPickT3Auger' or @name='meleeToolAxeT3Chainsaw']/effect_group/passive_effect[@name='EntityDamage' and @tier='2,6' and @value='.1,.5,.62']/@tier">,12</append>
+<append xpath="/items/item[@name='meleeToolSalvageT3ImpactDriver' or @name='meleeToolShovelT2SteelShovel']/effect_group/passive_effect[@name='BlockDamage' and @tier='2,6' and @value='.1,.5']/@value">,.62</append>
+<append xpath="/items/item[@name='meleeToolSalvageT3ImpactDriver' or @name='meleeToolShovelT2SteelShovel']/effect_group/passive_effect[@name='BlockDamage' and @tier='2,6' and @value='.1,.5,.62']/@tier">,12</append>
+<append xpath="/items/item[@name='meleeToolPickT2SteelPickaxe' or @name='meleeToolAxeT2SteelAxe' or @name='meleeToolPickT3Auger' or @name='meleeToolAxeT3Chainsaw' or @name='gunHandgunT3SMG5' or @name='gunHandgunT3DesertVulture' or @name='gunShotgunT3AutoShotgun' or @name='gunRifleT3SniperRifle' or @name='gunMGT3M60' or @name='gunBowT3CompoundCrossbow']/effect_group/passive_effect[@name='BlockDamage' and @tier='2,6' and @value='.15,.75']/@value">,.87</append>
+<append xpath="/items/item[@name='meleeToolPickT2SteelPickaxe' or @name='meleeToolAxeT2SteelAxe' or @name='meleeToolPickT3Auger' or @name='meleeToolAxeT3Chainsaw' or @name='gunHandgunT3SMG5' or @name='gunHandgunT3DesertVulture' or @name='gunShotgunT3AutoShotgun' or @name='gunRifleT3SniperRifle' or @name='gunMGT3M60' or @name='gunBowT3CompoundCrossbow']/effect_group/passive_effect[@name='BlockDamage' and @tier='2,6' and @value='.15,.75,.87']/@tier">,12</append>
+<append xpath="/items/item[@name='meleeToolPickT3Auger' or @name='meleeToolAxeT3Chainsaw' or @name='gunHandgunT3SMG5' or @name='gunHandgunT3DesertVulture']/effect_group/passive_effect[@name='DamageFalloffRange' and @tier='1,6' and @value='-.2,.2']/@value">,.23</append>
+<append xpath="/items/item[@name='meleeToolPickT3Auger' or @name='meleeToolAxeT3Chainsaw' or @name='gunHandgunT3SMG5' or @name='gunHandgunT3DesertVulture']/effect_group/passive_effect[@name='DamageFalloffRange' and @tier='1,6' and @value='-.2,.2,.23']/@tier">,12</append>
+<append xpath="/items/item[@name='gunRifleT3SniperRifle' or @name='gunMGT3M60']/effect_group/passive_effect[@name='DamageFalloffRange' and @tier='1,6' and @value='-.1,.05']/@value">,.08</append>
+<append xpath="/items/item[@name='gunRifleT3SniperRifle' or @name='gunMGT3M60']/effect_group/passive_effect[@name='DamageFalloffRange' and @tier='1,6' and @value='-.1,.05,.08']/@tier">,12</append>
+<append xpath="/items/item[@name='gunBowT3CompoundCrossbow']/effect_group/passive_effect[@name='DamageFalloffRange' and @tier='1,6' and @value='-.1,.08']/@value">,.11</append>
+<append xpath="/items/item[@name='gunBowT3CompoundCrossbow']/effect_group/passive_effect[@name='DamageFalloffRange' and @tier='1,6' and @value='-.1,.08,.11']/@tier">,12</append>
+<append xpath="/items/item[@name='armorMinerHelmet' or @name='armorMinerGloves' or @name='armorRaiderGloves']/effect_group/passive_effect[(@name='PhysicalDamageResist' or @name='ElementalDamageResist') and @tier='1,6' and @value='18,21']/@value">,22.2</append>
+<append xpath="/items/item[@name='armorMinerHelmet' or @name='armorMinerGloves' or @name='armorRaiderGloves']/effect_group/passive_effect[(@name='PhysicalDamageResist' or @name='ElementalDamageResist') and @tier='1,6' and @value='18,21,22.2']/@tier">,12</append>
+<append xpath="/items/item[@name='armorScavengerHelmet' or @name='armorCommandoGloves']/effect_group/passive_effect[(@name='PhysicalDamageResist' or @name='ElementalDamageResist') and @tier='1,6' and @value='13,17.3']/@value">,18.5</append>
+<append xpath="/items/item[@name='armorScavengerHelmet' or @name='armorCommandoGloves']/effect_group/passive_effect[(@name='PhysicalDamageResist' or @name='ElementalDamageResist') and @tier='1,6' and @value='13,17.3,18.5']/@tier">,12</append>
+<append xpath="/items/item[@name='armorLumberjackHelmet']/effect_group/passive_effect[(@name='PhysicalDamageResist' or @name='ElementalDamageResist') and @tier='1,6' and @value='8,12.3']/@value">,13.5</append>
+<append xpath="/items/item[@name='armorLumberjackHelmet']/effect_group/passive_effect[(@name='PhysicalDamageResist' or @name='ElementalDamageResist') and @tier='1,6' and @value='8,12.3,13.5']/@tier">,12</append>
+<append xpath="/items/item[@name='armorMinerHelmet']/effect_group/*[(@name='HarvestCount' or @name='dHarvestCount') and @tier='1,2,3,4,5,6' and @value='.05,.1,.15,.20,.25,.30']/@value">,.36</append>
+<append xpath="/items/item[@name='armorMinerHelmet']/effect_group/*[(@name='HarvestCount' or @name='dHarvestCount') and @tier='1,2,3,4,5,6' and @value='.05,.1,.15,.20,.25,.30,.36']/@tier">,12</append>
+<append xpath="/items/item[@name='armorLumberjackHelmet']/effect_group/*[(@name='HarvestCount' or @name='dHarvestCount') and @tier='1,2,3,4,5,6' and @value='.05,.1,.15,.2,.25,.5']/@value">,.56</append>
+<append xpath="/items/item[@name='armorLumberjackHelmet']/effect_group/*[(@name='HarvestCount' or @name='dHarvestCount') and @tier='1,2,3,4,5,6' and @value='.05,.1,.15,.2,.25,.5,.56']/@tier">,12</append>
+<append xpath="/items/item[@name='armorMinerGloves']/effect_group/*[(@name='BlockDamage' or @name='dBlockDamage') and @tier='1,2,3,4,5,6' and @value='.05,.1,.15,.20,.25,.5']/@value">,.56</append>
+<append xpath="/items/item[@name='armorMinerGloves']/effect_group/*[(@name='BlockDamage' or @name='dBlockDamage') and @tier='1,2,3,4,5,6' and @value='.05,.1,.15,.20,.25,.5,.56']/@tier">,12</append>
+<append xpath="/items/item[@name='armorScavengerHelmet']/effect_group/*[(@name='PlayerExpGain' or @name='dPlayerExpGain') and @tier='1,2,3,4,5,6' and @value='.1,.2,.3,.4,.5,.6']/@value">,.66</append>
+<append xpath="/items/item[@name='armorScavengerHelmet']/effect_group/*[(@name='PlayerExpGain' or @name='dPlayerExpGain') and @tier='1,2,3,4,5,6' and @value='.1,.2,.3,.4,.5,.6,.66']/@tier">,12</append>
+<append xpath="/items/item[@name='armorRaiderGloves']/effect_group/*[(@name='EntityDamage' or @name='dEntityDamage') and @tier='1,2,3,4,5,6' and @value='.1,.2,.3,.4,.5,.6']/@value">,.66</append>
+<append xpath="/items/item[@name='armorRaiderGloves']/effect_group/*[(@name='EntityDamage' or @name='dEntityDamage') and @tier='1,2,3,4,5,6' and @value='.1,.2,.3,.4,.5,.6,.66']/@tier">,12</append>
+<append xpath="/items/item[@name='armorCommandoGloves']/effect_group/*[(@name='EntityDamage' or @name='dEntityDamage') and @tier='1,2,3,4,5,6' and @value='.05,.1,.15,.2,.25,.5']/@value">,.56</append>
+<append xpath="/items/item[@name='armorCommandoGloves']/effect_group/*[(@name='EntityDamage' or @name='dEntityDamage') and @tier='1,2,3,4,5,6' and @value='.05,.1,.15,.2,.25,.5,.56']/@tier">,12</append>
+</configs>
+<configs>
+<append xpath="/quests/quest[@id='ia_contract_7_complete' and property[@name='reward_choices_count' and @value='5'] and count(reward[@ischosen='true'])=3 and not(reward[@id='gunHandgunT3SMG5'])]">
+<reward type="Item" id="gunHandgunT3SMG5" value="7"/>
+<reward type="Item" id="meleeToolShovelT2SteelShovel" value="7" ischosen="true" isfixed="true"/>
+<reward type="Item" id="armorScavengerHelmet" value="7" ischosen="true" isfixed="true"/>
+</append>
+<append xpath="/quests/quest[@id='ia_contract_8_complete' and property[@name='reward_choices_count' and @value='5'] and count(reward[@ischosen='true'])=3 and not(reward[@id='meleeToolSalvageT3ImpactDriver'])]">
+<reward type="Item" id="meleeToolSalvageT3ImpactDriver" value="8"/>
+<reward type="Item" id="gunHandgunT3DesertVulture" value="8" ischosen="true" isfixed="true"/>
+<reward type="Item" id="armorMinerHelmet" value="8" ischosen="true" isfixed="true"/>
+</append>
+<append xpath="/quests/quest[@id='ia_contract_9_complete' and property[@name='reward_choices_count' and @value='5'] and count(reward[@ischosen='true'])=3 and not(reward[@id='armorMinerGloves'])]">
+<reward type="Item" id="armorMinerGloves" value="9"/>
+<reward type="Item" id="meleeToolPickT2SteelPickaxe" value="9" ischosen="true" isfixed="true"/>
+<reward type="Item" id="gunShotgunT3AutoShotgun" value="9" ischosen="true" isfixed="true"/>
+</append>
+<append xpath="/quests/quest[@id='ia_contract_10_complete' and property[@name='reward_choices_count' and @value='5'] and count(reward[@ischosen='true'])=3 and not(reward[@id='meleeToolAxeT3Chainsaw'])]">
+<reward type="Item" id="meleeToolAxeT3Chainsaw" value="10"/>
+<reward type="Item" id="gunBowT3CompoundCrossbow" value="10" ischosen="true" isfixed="true"/>
+<reward type="Item" id="armorLumberjackHelmet" value="10" ischosen="true" isfixed="true"/>
+</append>
+<append xpath="/quests/quest[@id='ia_contract_11_complete' and property[@name='reward_choices_count' and @value='5'] and count(reward[@ischosen='true'])=3 and not(reward[@id='gunRifleT3SniperRifle'])]">
+<reward type="Item" id="gunRifleT3SniperRifle" value="11"/>
+<reward type="Item" id="meleeToolAxeT2SteelAxe" value="11" ischosen="true" isfixed="true"/>
+<reward type="Item" id="armorRaiderGloves" value="11" ischosen="true" isfixed="true"/>
+</append>
+<append xpath="/quests/quest[@id='ia_contract_12_complete' and property[@name='reward_choices_count' and @value='5'] and count(reward[@ischosen='true'])=3 and not(reward[@id='gunMGT3M60'])]">
+<reward type="Item" id="gunMGT3M60" value="12"/>
+<reward type="Item" id="meleeToolPickT3Auger" value="12" ischosen="true" isfixed="true"/>
+<reward type="Item" id="armorCommandoGloves" value="12" ischosen="true" isfixed="true"/>
+</append>
+</configs>
+<xml>
+<Name value="IndustrialAgeQuality"/>
+<DisplayName value="Industrial Age • Contract Gear"/>
+<Version value="0.1.1"/>
+<Description value="Earn quality 7–12 gear from Industrial Age Contracts. Includes one guaranteed upgrade per tier plus two gear choices."/>
+<Author value="Avolicious"/>
+</xml>

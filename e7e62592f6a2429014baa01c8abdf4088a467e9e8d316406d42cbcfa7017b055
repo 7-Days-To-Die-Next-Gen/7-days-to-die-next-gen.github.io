@@ -1,0 +1,19 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+wiki_BloodMoon_title,UI,Wiki,,,,Blood Moon waves,,Blutmondwellen,,,,,,,,,,,
+wiki_BloodMoon,UI,Wiki,,,,"After the first weeks, Blood Moons bring somewhat more zombies at once. Late ones are not harder because of it.",,Nach den ersten Wochen bringen Blutmonde etwas mehr Zombies auf einmal. Späte werden dadurch nicht schwerer.,,,,,,,,,,,
+wiki_BloodMoon_text,UI,Wiki,,,,"# What changes\nThe first Blood Moon has the usual numbers of the game. From game stage 40 on, smaller waves grow by up to six zombies at the same time, for example from 16 to 20 or from 24 to 30. Waves of 30 or more stay the same.\n# Prepare\n- Repair your defenses the day before.\n- Keep one way in open, so that zombies come where you want them.\n- Set aside ammunition for the second wave.",,"# Was sich ändert\nDer erste Blutmond hat die üblichen Zahlen des Spiels. Ab Spielstadium 40 wachsen kleinere Wellen um bis zu sechs Zombies zur gleichen Zeit, zum Beispiel von 16 auf 20 oder von 24 auf 30. Wellen ab 30 bleiben gleich.\n# Vorbereiten\n- Repariere deine Verteidigung am Tag davor.\n- Lass einen Zugang offen, damit die Zombies dort kommen, wo du sie haben willst.\n- Lege Munition für die zweite Welle zurück.",,,,,,,,,,,
+wiki_BloodMoon_info,UI,Wiki,,,,"section=creatures;order=11;see=NightSiege,HordeSense,Bulwark,SiegeReport",,,,,,,,,,,,,
+<configs>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage &gt;= 40]/spawn[@maxAlive &gt;= 24 and @maxAlive &lt; 30]/@maxAlive">30</set>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage &gt;= 40]/spawn[@maxAlive &gt;= 20 and @maxAlive &lt; 24]/@maxAlive">24</set>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage &gt;= 40]/spawn[@maxAlive &gt;= 16 and @maxAlive &lt; 20]/@maxAlive">20</set>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage &gt;= 40]/spawn[@maxAlive &gt;= 12 and @maxAlive &lt; 16]/@maxAlive">16</set>
+<set xpath="/gamestages/spawner[@name='BloodMoonHorde']/gamestage[@stage &gt;= 40]/spawn[@maxAlive &gt;= 8 and @maxAlive &lt; 12]/@maxAlive">12</set>
+</configs>
+<xml>
+<Name value="MoonWaves"/>
+<DisplayName value="Moon Waves"/>
+<Version value="0.1.1"/>
+<Description value="Modest Blood Moon wave increases within the vanilla 30-enemy group limit"/>
+<Author value="Avolicious"/>
+</xml>

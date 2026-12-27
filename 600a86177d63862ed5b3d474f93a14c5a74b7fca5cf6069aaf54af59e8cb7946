@@ -1,0 +1,149 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+EntityLootContainerRegular,entityclasses,Entity Info,,,,[E6CA7F]Field supplies[-],,[E6CA7F]Feldvorräte[-],,,,,,,,,,,
+EntityLootContainerNurse,entityclasses,Entity Info,,,,[8FDFA3]Medic bag[-],,[8FDFA3]Sanitätstasche[-],,,,,,,,,,,
+EntityLootContainerLab,entityclasses,Entity Info,,,,[6DDFE2]Lab supplies[-],,[6DDFE2]Laborbedarf[-],,,,,,,,,,,
+EntityLootContainerUtility,entityclasses,Entity Info,,,,[FFAB62]Tool bag[-],,[FFAB62]Werkzeugtasche[-],,,,,,,,,,,
+EntityLootContainerSoldier,entityclasses,Entity Info,,,,[B7C883]Military supplies[-],,[B7C883]Militärvorräte[-],,,,,,,,,,,
+EntityLootContainerThug,entityclasses,Entity Info,,,,[D794F1]Burglar's kit[-],,[D794F1]Einbrechertasche[-],,,,,,,,,,,
+EntityLootContainerStrong,entityclasses,Entity Info,,,,[8BBEFD]Fortification supplies[-],,[8BBEFD]Baumaterial[-],,,,,,,,,,,
+EntityLootContainerPlague,entityclasses,Entity Info,,,,[FFDE76]Outbreak supplies[-],,[FFDE76]Seuchenschutz[-],,,,,,,,,,,
+EntityLootContainerBoss,entityclasses,Entity Info,,,,[FF8D79]Heavy salvage[-],,[FF8D79]Schwere Bergung[-],,,,,,,,,,,
+wiki_SalvageBags_title,UI,Wiki,,,,Zombie bags by trade,,Zombietaschen nach Beruf,,,,,,,,,,,
+wiki_SalvageBags,UI,Wiki,,,,What a zombie drops now fits its job. The color of the bag's name tells you what is inside.,,"Was ein Zombie fallen lässt, passt jetzt zu seinem Beruf. Die Farbe des Namens verrät den Inhalt.",,,,,,,,,,,
+wiki_SalvageBags_text,UI,Wiki,,,,"# Read the bag\n- [8FDFA3]Medic bag[-] and [6DDFE2]Lab supplies[-]: healing and chemistry\n- [FFAB62]Tool bag[-]: parts and tools\n- [B7C883]Military supplies[-]: ammunition and weapon parts\n- [D794F1]Burglar's kit[-]: lockpicks and valuables\n- [8BBEFD]Fortification supplies[-]: building material\n- [FFDE76]Outbreak supplies[-]: protection against infection\n- [FF8D79]Heavy salvage[-]: from bosses, always with something for maintenance\n- [E6CA7F]Field supplies[-]: everything else\nFrom loot stage 88 strong, plague and boss bags can also hold equipment mods.",,"# Die Tasche lesen\n- [8FDFA3]Sanitätstasche[-] und [6DDFE2]Laborbedarf[-]: Heilung und Chemie\n- [FFAB62]Werkzeugtasche[-]: Teile und Werkzeug\n- [B7C883]Militärvorräte[-]: Munition und Waffenteile\n- [D794F1]Einbrechertasche[-]: Dietriche und Wertvolles\n- [8BBEFD]Baumaterial[-]: Material zum Bauen\n- [FFDE76]Seuchenschutz[-]: Schutz vor Infektion\n- [FF8D79]Schwere Bergung[-]: von Bossen, immer mit etwas zur Wartung\n- [E6CA7F]Feldvorräte[-]: alles andere\nAb Beutestadium 88 können starke, Seuchen- und Bosstaschen auch Ausrüstungs-Mods enthalten.",,,,,,,,,,,
+wiki_SalvageBags_info,UI,Wiki,,,,"section=industry;order=32;see=Salvage,NightSiege",,,,,,,,,,,,,
+<configs>
+<append xpath="/lootcontainers/lootprobtemplates[not(lootprobtemplate[starts-with(@name,'iaBagPrize')])]">
+<lootprobtemplate name="iaBagPrizeStrong">
+<loot level="0,87" prob="0"/>
+<loot level="88,145" prob="0.06"/>
+<loot level="146,999999" prob="0.12"/>
+</lootprobtemplate>
+<lootprobtemplate name="iaBagPrizePlague">
+<loot level="0,87" prob="0"/>
+<loot level="88,145" prob="0.08"/>
+<loot level="146,999999" prob="0.15"/>
+</lootprobtemplate>
+<lootprobtemplate name="iaBagPrizeBoss">
+<loot level="0,87" prob="0"/>
+<loot level="88,145" prob="0.12"/>
+<loot level="146,999999" prob="0.22"/>
+</lootprobtemplate>
+</append>
+<insertBefore xpath="/lootcontainers[not(lootgroup[starts-with(@name,'iaBagSalvage')])]/lootgroup[@name='groupZpackReg' and @count='all']">
+<lootgroup name="iaBagSalvageReg" count="1">
+<item name="resourceGlue" count="1"/>
+<item name="resourceDuctTape" count="1"/>
+<item name="resourceSewingKit" count="1"/>
+<item name="resourceOil" count="1,2"/>
+</lootgroup>
+<lootgroup name="iaBagSalvageNurse" count="1">
+<item name="medicalBandage" count="2,3"/>
+<item name="medicalAloeCream" count="1,2"/>
+<item name="medicalSplint" count="1"/>
+<item name="medicalFirstAidBandage" count="1" loot_prob_template="ProbT1Cap"/>
+<item name="medicalFirstAidKit" count="1" loot_prob_template="ProbT2Cap"/>
+</lootgroup>
+<lootgroup name="iaBagSalvageLab" count="1">
+<item name="resourcePotassiumNitratePowder" count="10,20"/>
+<item name="resourceGlue" count="1,2"/>
+<item name="resourceOil" count="1,2"/>
+<item name="resourceElectricParts" count="1,2" loot_prob_template="ProbT1Cap"/>
+<item name="resourceAcid" count="1" loot_prob_template="ProbT2Cap"/>
+</lootgroup>
+<lootgroup name="iaBagSalvageUtility" count="1">
+<item name="resourceMechanicalParts" count="1,2"/>
+<item name="resourceElectricParts" count="1,2"/>
+<item name="resourceSpring" count="1,3"/>
+<item name="resourceForgedIron" count="1,2" loot_prob_template="ProbT1Cap"/>
+<item name="resourceRepairKit" count="1" loot_prob_template="ProbT2Cap"/>
+</lootgroup>
+<lootgroup name="iaBagSalvageSoldier" count="1">
+<item name="resourceBulletCasing" count="10,20"/>
+<item name="resourceBulletTip" count="10,20"/>
+<item name="resourceBuckshot" count="10,20"/>
+<item name="resourceGunPowder" count="10,20"/>
+</lootgroup>
+<lootgroup name="iaBagSalvageThug" count="1">
+<item name="resourceLockPick" count="1,2"/>
+<item name="resourceDuctTape" count="1"/>
+<item name="resourceScrapBrass" count="20,40"/>
+<item name="drugJailBreakers" count="1" loot_prob_template="veryLowDelayed"/>
+</lootgroup>
+<lootgroup name="iaBagSalvageStrong" count="1">
+<item name="resourceRepairKit" count="1"/>
+<item name="resourceForgedIron" count="3,5"/>
+<item name="resourceConcreteMix" count="10,20" loot_prob_template="ProbT1Cap"/>
+<item name="resourceForgedSteel" count="2,3" loot_prob_template="ProbT2Cap"/>
+</lootgroup>
+<lootgroup name="iaBagSalvagePlague" count="1">
+<item name="foodHoney" count="1"/>
+<item name="drugVitamins" count="1,2"/>
+<item name="medicalFirstAidBandage" count="1"/>
+<item name="drugHerbalAntibiotics" count="1" loot_prob_template="ProbT1Cap"/>
+<item name="drugAntibiotics" count="1" loot_prob_template="ProbT2Cap"/>
+</lootgroup>
+<lootgroup name="iaBagSalvageBoss" count="1">
+<item name="resourceRepairKit" count="2,3"/>
+<item name="resourceMechanicalParts" count="4,6"/>
+<item name="resourceElectricParts" count="4,6"/>
+<item name="resourceForgedSteel" count="5,8" loot_prob_template="ProbT2Cap"/>
+<item name="resourceAcid" count="1,2" loot_prob_template="ProbT3"/>
+</lootgroup>
+<lootgroup name="iaBagKitStrong" count="1">
+<item name="modMeleeBunkerBuster"/>
+<item name="modArmorImpactBracing"/>
+<item name="modArmorPlatingReinforced"/>
+<item name="modMeleeDiamondTip" loot_prob_template="ProbT3"/>
+</lootgroup>
+<lootgroup name="iaBagKitPlague" count="1">
+<item name="modMeleeFortifyingGrip"/>
+<item name="modGunCrippleEm"/>
+<item name="modGunMeleeRadRemover" loot_prob_template="ProbT3"/>
+<item name="modArmorWaterPurifier" loot_prob_template="ProbT3"/>
+</lootgroup>
+<lootgroup name="iaBagKitBoss" count="1">
+<item name="modGunBarrelExtender"/>
+<item name="modGunSoundSuppressorSilencer"/>
+<item name="modArmorBandolier" loot_prob_template="ProbT3"/>
+<item name="modGunDrumMagazineExtender" loot_prob_template="ProbT3"/>
+</lootgroup>
+</insertBefore>
+<append xpath="/lootcontainers[lootgroup[@name='iaBagSalvageReg']]/lootgroup[@name='groupZpackReg' and @count='all' and not(item[@group='iaBagSalvageReg'])]">
+<item group="iaBagSalvageReg" count="1" loot_prob_template="low" force_prob="true"/>
+</append>
+<append xpath="/lootcontainers[lootgroup[@name='iaBagSalvageNurse']]/lootgroup[@name='groupZpackNurse' and @count='all' and not(item[@group='iaBagSalvageNurse'])]">
+<item group="iaBagSalvageNurse" count="1" loot_prob_template="medLow" force_prob="true"/>
+</append>
+<append xpath="/lootcontainers[lootgroup[@name='iaBagSalvageLab']]/lootgroup[@name='groupZpackLab' and @count='all' and not(item[@group='iaBagSalvageLab'])]">
+<item group="iaBagSalvageLab" count="1" loot_prob_template="medLow" force_prob="true"/>
+</append>
+<append xpath="/lootcontainers[lootgroup[@name='iaBagSalvageUtility']]/lootgroup[@name='groupZpackUtility' and @count='all' and not(item[@group='iaBagSalvageUtility'])]">
+<item group="iaBagSalvageUtility" count="1" loot_prob_template="medLow" force_prob="true"/>
+</append>
+<append xpath="/lootcontainers[lootgroup[@name='iaBagSalvageSoldier']]/lootgroup[@name='groupZpackSoldier' and @count='all' and not(item[@group='iaBagSalvageSoldier'])]">
+<item group="iaBagSalvageSoldier" count="1" loot_prob_template="medLow" force_prob="true"/>
+</append>
+<append xpath="/lootcontainers[lootgroup[@name='iaBagSalvageThug']]/lootgroup[@name='groupZpackThug' and @count='all' and not(item[@group='iaBagSalvageThug'])]">
+<item group="iaBagSalvageThug" count="1" loot_prob_template="medLow" force_prob="true"/>
+</append>
+<append xpath="/lootcontainers[lootgroup[@name='iaBagSalvageStrong']]/lootgroup[@name='groupZpackStrong' and @count='all' and not(item[@group='iaBagSalvageStrong'])]">
+<item group="iaBagSalvageStrong" count="1" loot_prob_template="medHigh" force_prob="true"/>
+<item group="iaBagKitStrong" count="1" loot_prob_template="iaBagPrizeStrong" force_prob="true"/>
+</append>
+<append xpath="/lootcontainers[lootgroup[@name='iaBagSalvagePlague']]/lootgroup[@name='groupZpackPlague' and @count='all' and not(item[@group='iaBagSalvagePlague'])]">
+<item group="iaBagSalvagePlague" count="1" loot_prob_template="high" force_prob="true"/>
+<item group="iaBagKitPlague" count="1" loot_prob_template="iaBagPrizePlague" force_prob="true"/>
+</append>
+<append xpath="/lootcontainers[lootgroup[@name='iaBagSalvageBoss']]/lootgroup[@name='groupZpackBoss' and @count='all' and not(item[@group='iaBagSalvageBoss'])]">
+<item group="iaBagSalvageBoss" count="1"/>
+<item group="iaBagKitBoss" count="1" loot_prob_template="iaBagPrizeBoss" force_prob="true"/>
+</append>
+</configs>
+<xml>
+<Name value="IndustrialAgeSalvageBags"/>
+<DisplayName value="Industrial Age • Salvage Bags"/>
+<Version value="0.1.0"/>
+<Description value="Find supplies by occupation and a guaranteed maintenance pick in boss bags. Strong, plague and boss bags can also carry equipment mods from loot stage 88."/>
+<Author value="Avolicious"/>
+</xml>

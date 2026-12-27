@@ -1,0 +1,22 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+wiki_LongHaulWorlds_title,UI,Wiki,,,,Bigger worlds,,Größere Welten,,,,,,,,,,,
+wiki_LongHaulWorlds,UI,Wiki,,,,"New worlds can be 12288 blocks wide, with room for long drives and railways.",,"Neue Welten können 12288 Blöcke breit sein, mit Platz für lange Fahrten und Bahnstrecken.",,,,,,,,,,,
+wiki_LongHaulWorlds_text,UI,Wiki,,,,"# Choose the size\nWhen you create a random world, pick 12288 as the size. It needs plenty of memory and takes longer to build. Existing worlds keep their size.\n# For the big cities\n10240 already has room for two of the largest cities. 12288 is a trial and adds open land between them, not more of them.",,"# Die Größe wählen\nWähle beim Erstellen einer Zufallswelt die Größe 12288. Sie braucht viel Arbeitsspeicher und länger zum Erzeugen. Bestehende Welten behalten ihre Größe.\n# Für die großen Städte\n10240 hat bereits Platz für zwei der größten Städte. 12288 ist ein Versuch und bringt mehr offenes Land dazwischen, nicht mehr Städte.",,,,,,,,,,,
+wiki_LongHaulWorlds_info,UI,Wiki,,,,"section=world;order=40;see=CityBlocks,MapZoom,Rail",,,,,,,,,,,,,
+<configs>
+<append xpath="/windows[count(window[@name='newGame']//combobox[@name='WorldSize'])=1]
+      /window[@name='newGame']//grid[@controller='WorldGenerationWindow']
+      //combobox[@name='WorldSize' and @type='ComboBoxList`1[System.Int32]' and @value_wrap='false'
+        and @values='6144,8192,10240']/@values
+    | /windows[count(window[@name='worldGeneration']//combobox[@name='WorldSize'])=1]
+      /window[@name='worldGeneration' and @controller='WorldGenerationWindow']
+      //combobox[@name='WorldSize' and @type='ComboBoxList`1[System.Int32]' and @value_wrap='false'
+        and @values='2048,3072,4096,5120,6144,7168,8192,9216,10240']/@values">,12288</append>
+</configs>
+<xml>
+<Name value="LongHaulWorlds"/>
+<DisplayName value="Long Haul Worlds"/>
+<Version value="0.1.1"/>
+<Description value="Adds an experimental 12,288-block option to both random world generation menus. Choose it only for a new world with ample memory. Existing saves keep their original size."/>
+<Author value="Avolicious"/>
+</xml>
