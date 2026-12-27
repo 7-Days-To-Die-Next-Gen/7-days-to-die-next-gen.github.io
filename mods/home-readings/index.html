@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the computer can read | 7 Days to Die Next Gen</title>
+<meta name="description" content="Show power, weather, your settlers or a raid on a screen and let lamps react to it. Guide for the mod pack 7 Days to Die Next Gen.">
+<link rel="canonical" href="https://7-days-to-die-next-gen.github.io/mods/home-readings/">
+<link rel="alternate" hreflang="en" href="https://7-days-to-die-next-gen.github.io/mods/home-readings/">
+<link rel="alternate" hreflang="de" href="https://7-days-to-die-next-gen.github.io/de/mods/home-readings/">
+<link rel="alternate" hreflang="x-default" href="https://7-days-to-die-next-gen.github.io/mods/home-readings/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="7 Days to Die Next Gen">
+<meta property="og:title" content="What the computer can read | 7 Days to Die Next Gen">
+<meta property="og:description" content="Show power, weather, your settlers or a raid on a screen and let lamps react to it. Guide for the mod pack 7 Days to Die Next Gen.">
+<meta property="og:url" content="https://7-days-to-die-next-gen.github.io/mods/home-readings/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://7-days-to-die-next-gen.github.io/assets/share-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="7 Days to Die Next Gen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cda977">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://7-days-to-die-next-gen.github.io/#site", "name": "7 Days to Die Next Gen", "url": "https://7-days-to-die-next-gen.github.io/", "inLanguage": ["en", "de"]}, {"@type": "WebPage", "@id": "https://7-days-to-die-next-gen.github.io/mods/home-readings/", "url": "https://7-days-to-die-next-gen.github.io/mods/home-readings/", "name": "What the computer can read", "description": "Show power, weather, your settlers or a raid on a screen and let lamps react to it. Guide for the mod pack 7 Days to Die Next Gen.", "inLanguage": "en", "isPartOf": {"@id": "https://7-days-to-die-next-gen.github.io/#site"}, "author": {"@type": "Person", "name": "Avolicious"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "7 Days to Die Next Gen", "item": "https://7-days-to-die-next-gen.github.io/"}, {"@type": "ListItem", "position": 2, "name": "All mods", "item": "https://7-days-to-die-next-gen.github.io/mods/"}, {"@type": "ListItem", "position": 3, "name": "What the computer can read", "item": "https://7-days-to-die-next-gen.github.io/mods/home-readings/"}]}]}</script>
+</head><body>
+<a class="skip" href="#content">Skip to the content</a>
+<aside class="offer" aria-label="Deutsch" lang="de" hidden><a href="/de/mods/home-readings/" hreflang="de">Diese Seite gibt es auch auf Deutsch.</a><button type="button">Schließen</button></aside>
+<header class="top"><a class="name" href="/">7 Days to Die Next Gen</a>
+<nav><a href="/#join">Join</a><a href="/mods/" aria-current=page>All mods</a><a href="/server/">For servers</a><a href="/#genuine" class=far>Signing key</a><a href="/de/mods/home-readings/" hreflang="de" lang="de">Deutsch</a></nav></header>
+<main id="content">
+<section class="intro"><p class="trail"><a href="/mods/">All mods</a><a href="/mods/#base">Base and power</a></p>
+<h1>What the computer can read</h1><p class="lead">Show power, weather, your settlers or a raid on a screen and let lamps react to it.</p><p class="until-out state">The first release is being prepared. There is no download yet.</p></section>
+<section class="guide"><div class="text"><div><h2>How to use it</h2><ol><li>Open the computer, choose Rules · JS and then Data until you see Other mods. Pick a ready program or write your own.</li><li>display.show(&#x27;power&#x27;) writes a reading on the screen.</li><li>if (signal.known(&#x27;heat&#x27;)) relay.set(&#x27;N&#x27;, signal.read(&#x27;heat&#x27;) &gt; 60) switches the north relay.</li></ol><p>The device has to stand on the same claim as the computer. If it is gone or off, the screen shows a question mark and relays stay as they are.</p></div><div><h2>Your base</h2><ul><li>power: 2 fine, 1 low, 0 lost. power.devices: running devices. Power Watch</li><li>turbine: watts of the Wind Turbine</li><li>heat: percent until a screamer may come. heat.screamer: 1 while one is coming. Heat Watch</li><li>damage: damaged and lost blocks after a Blood Moon or a raid. Siege Report</li><li>bandits.raid: 1 while a messenger waits, 2 while bandits attack. Unknown in peace</li></ul></div><div><h2>Your people</h2><ul><li>settlers: people at home</li><li>settlers.food and settlers.water: meals and drinks in their footlockers</li><li>settlers.alarm: 1 while they see enemies</li></ul></div><div><h2>Supplies</h2><ul><li>fridge: 1 cooling, 2 ready. fridge.food: hours until the first food spoils</li><li>fish and fish.bait: catch and bait in the trap</li><li>truck.water and truck.charge: jars and battery charge of a parked Hauler</li></ul></div><div><h2>Weather Radio</h2><ul><li>weather: 0 clear up to 7 storm. weather.storm: 1 while one builds up or rages. weather.hours: hours until the next one</li><li>weather.rain, weather.wind, weather.fog, weather.temp</li></ul></div><div><h2>More</h2><ul><li>lift: the floor. lift.moving: 1 while it moves</li><li>radio: relays in your network. net.scans: how often strangers looked at your devices</li><li>compute: percent of the server racks in use</li></ul></div><div><h2>From another base</h2><p>Put far. in front, for example far.heat. Radio relays with power have to link both of your bases.</p></div><div><h2>Example: a red lamp when enemies come</h2><p>if (signal.known(&#x27;settlers.alarm&#x27;))</p><p>relay.set(&#x27;N&#x27;, signal.read(&#x27;settlers.alarm&#x27;) &gt; 0)</p></div></div><ul class="items" aria-label="Items"><li><img src="/assets/items/iaHomeDaylight.webp" width="240" height="240" alt=""><span>Day/Night Sensor</span></li><li><img src="/assets/items/iaHomeBoard.webp" width="240" height="240" alt=""><span>Circuit Board · 5 × 2</span></li><li><img src="/assets/items/iaHomeRack2.webp" width="240" height="240" alt=""><span>Server Rack</span></li><li><img src="/assets/items/iaHomeRack3.webp" width="240" height="240" alt=""><span>Blade Rack</span></li></ul></section>
+<section class="see"><h2>See also</h2><ul><li><img src="/assets/items/iaHomeComputer.webp" width="240" height="240" alt="" loading=lazy decoding=async><h3><a href="/mods/home-computer/">Home Computer</a></h3><p>A laptop that switches lights and traps by rules you choose. No programming needed to start.</p></li><li><img src="/assets/items/rnHandheld.webp" width="240" height="240" alt="" loading=lazy decoding=async><h3><a href="/mods/radio-network/">Radio network</a></h3><p>Relays connect your bases. They carry messages, warnings and readings across the map.</p></li><li><img src="/assets/items/stBunk.webp" width="240" height="240" alt="" loading=lazy decoding=async><h3><a href="/mods/settlers/">People in your base</a></h3><p>Rescue survivors, give them a bed and food, and they guard, farm, repair or fetch supplies.</p></li><li><img src="/assets/items/SiegeReport.webp" width="240" height="240" alt="" loading=lazy decoding=async><h3><a href="/mods/siege-report/">Siege Report</a></h3><p>After a Blood Moon or a bandit raid you hear what your base lost, where it was hit worst and what the repairs need.</p></li></ul></section>
+</main>
+<footer><p>This is a fan project. It is not made or endorsed by The Fun Pimps.</p><p>Made by Avolicious</p></footer>
+</body>
+</html>

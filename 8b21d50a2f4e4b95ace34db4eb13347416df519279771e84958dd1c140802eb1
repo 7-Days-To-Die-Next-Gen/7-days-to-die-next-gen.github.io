@@ -1,0 +1,18 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+wiki_PillarSpan_title,UI,Wiki,,,,Pillar Span,,Weite Decken,,,,,,,,,,,
+wiki_PillarSpan,UI,Wiki,,,,"Wood, cobblestone, concrete and steel carry a quarter more weight sideways. Floors can reach further.",,"Holz, Pflasterstein, Beton und Stahl tragen seitlich ein Viertel mehr. Decken können weiter reichen.",,,,,,,,,,,
+wiki_PillarSpan_text,UI,Wiki,,,,"# Side strength\n- Wood: 50 instead of 40\n- Cobblestone: 150 instead of 120\n- Concrete: 150 instead of 120\n- Steel: 375 instead of 300\nIt works for every shape of these materials, also for what already stands.\n# Build safely\n- Set supports under heavy walls and machines, starting on firm ground.\n- The weaker of two materials decides how much their joint carries.\n- Give important floors a second line of supports in case one falls.",,"# Seitliche Tragkraft\n- Holz: 50 statt 40\n- Pflasterstein: 150 statt 120\n- Beton: 150 statt 120\n- Stahl: 375 statt 300\nDas gilt für alle Formen dieser Materialien, auch für bereits gebaute.\n# Sicher bauen\n- Stelle Stützen unter schwere Wände und Maschinen, angefangen auf festem Grund.\n- Das schwächere von zwei Materialien bestimmt, was ihre Verbindung trägt.\n- Gib wichtigen Decken eine zweite Stützenreihe, falls eine fällt.",,,,,,,,,,,
+wiki_PillarSpan_info,UI,Wiki,,,,"section=base;order=40;see=PillarSurvey,Bulwark",,,,,,,,,,,,,
+<configs>
+<set xpath="/materials/material[@id='Mwood_shapes' and property[@name='Mass' and @value='5']]/property[@name='stability_glue' and @value='40']/@value">50</set>
+<set xpath="/materials/material[@id='Mcobblestone_shapes' and property[@name='Mass' and @value='10']]/property[@name='stability_glue' and @value='120']/@value">150</set>
+<set xpath="/materials/material[@id='Mconcrete_shapes' and property[@name='Mass' and @value='10']]/property[@name='stability_glue' and @value='120']/@value">150</set>
+<set xpath="/materials/material[@id='Msteel_shapes' and property[@name='Mass' and @value='20']]/property[@name='stability_glue' and @value='300']/@value">375</set>
+</configs>
+<xml>
+<Name value="PillarSpan"/>
+<DisplayName value="Pillar Span"/>
+<Version value="0.1.0"/>
+<Description value="Adds a quarter more lateral load capacity to standard wood, cobblestone, concrete and steel shapes."/>
+<Author value="Avolicious"/>
+</xml>

@@ -1,0 +1,137 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+buffRcFrostbiteName,buffs,Buff,,,,Frostbite,,Erfrierungen,,,,,,,,,,,
+buffRcFrostbiteDesc,buffs,Buff,,,,"You have been freezing for too long. You lose about 10 health a minute.\nGet into a building, stand by a fire, hold a torch or wear warmer clothes.",,"Du frierst schon zu lange. Du verlierst etwa 10 Gesundheit pro Minute.\nGeh in ein Gebäude, stell dich an ein Feuer, halte eine Fackel oder zieh dich wärmer an.",,,,,,,,,,,
+buffRcFrostbiteTooltip,buffs,Buff,,,,Frostbite! Find shelter or a fire.,,Erfrierungen! Such Schutz oder ein Feuer.,,,,,,,,,,,
+buffRcHeatstrokeName,buffs,Buff,,,,Heatstroke,,Hitzschlag,,,,,,,,,,,
+buffRcHeatstrokeDesc,buffs,Buff,,,,"You have been overheating for too long. You lose about 10 health a minute.\nGet into a building, find shade or wear lighter clothes.",,"Dir ist schon zu lange zu heiß. Du verlierst etwa 10 Gesundheit pro Minute.\nGeh in ein Gebäude, such Schatten oder zieh dich leichter an.",,,,,,,,,,,
+buffRcHeatstrokeTooltip,buffs,Buff,,,,Heatstroke! Find shelter or shade.,,Hitzschlag! Such Schutz oder Schatten.,,,,,,,,,,,
+wiki_RoughCountry_title,UI,Wiki,,,,Rough country,,Raues Land,,,,,,,,,,,
+wiki_RoughCountry,UI,Wiki,,,,"Less to find, more hunger, dangerous weather. What you learn and build makes it easier.",,"Weniger Funde, mehr Hunger, gefährliches Wetter. Was du lernst und baust, macht es leichter.",,,,,,,,,,,
+wiki_RoughCountry_text,UI,Wiki,,,,"# What is harder\n- Hunger comes about 50% faster and thirst about 40%.\n- Much of the food you find is rotten. Drinks and medicine are rarer.\n- Dirty water and raw food make you ill twice as often.\n- Below a quarter of food or water you stop healing and injuries last longer.\n- Wet clothes take twice as long to dry.\n- After two minutes of freezing or sweltering you lose health.\n- An open laceration can get infected.\n# What helps\n1. Boil water and cook meat from the first day.\n2. Go inside or stand by a fire when you are cold. Go inside or find shade when you are hot.\n3. Carry a Sewing Kit and stitch lacerations. A bandage only stops the bleeding.\n4. Put rotten finds into farm plots or compost, and grow your own food.\n5. Learn Iron Gut and Healing Factor, and wear clothes that fit the biome.",,"# Was schwerer ist\n- Hunger kommt etwa 50 % schneller und Durst etwa 40 %.\n- Viel gefundenes Essen ist verdorben. Getränke und Medizin sind seltener.\n- Schmutziges Wasser und Rohes machen doppelt so oft krank.\n- Unter einem Viertel Nahrung oder Wasser heilst du nicht mehr und Verletzungen dauern länger.\n- Nasse Kleidung braucht doppelt so lange zum Trocknen.\n- Nach zwei Minuten in eisiger Kälte oder glühender Hitze verlierst du Gesundheit.\n- Eine offene Schnittwunde kann sich entzünden.\n# Was hilft\n1. Koche Wasser ab und brate Fleisch vom ersten Tag an.\n2. Geh bei Kälte ins Haus oder ans Feuer. Geh bei Hitze ins Haus oder in den Schatten.\n3. Nimm ein Nähset mit und nähe Schnittwunden. Ein Verband stoppt nur die Blutung.\n4. Nutze Verdorbenes für Beete oder Kompost und baue dein Essen selbst an.\n5. Lerne Eiserner Magen und Heilfaktor und trage Kleidung, die zum Biom passt.",,,,,,,,,,,
+wiki_RoughCountry_info,UI,Wiki,,,,"section=world;order=5;items=drinkJarRiverWater,drinkJarBoiledWater,foodRottingFlesh,resourceSewingKit,medicalBandage;see=FreshFood,FirstAid,WeatherFronts,CompostBarrel",,,,,,,,,,,,,
+hint_drinkJarRiverWater_got,UI,Wiki,,,,Murky water often makes you ill. Boil it in a cooking pot at a campfire first.,,Trübes Wasser macht oft krank. Koche es zuerst in einem Kochtopf am Lagerfeuer ab.,,,,,,,,,,,
+hint_resourceSewingKit_got,UI,Wiki,,,,Keep a Sewing Kit with you. It closes a laceration before it gets infected.,,"Behalte ein Nähset dabei. Es schließt eine Schnittwunde, bevor sie sich entzündet.",,,,,,,,,,,
+<configs>
+<set xpath="/buffs/buff[@name='buffElementWet']/effect_group/triggered_effect[@cvar='$WetTempModifierActive' and @operation='subtract' and @value='.2']/@value">.1</set>
+<set xpath="/buffs/buff[@name='buffElementWet']/effect_group/triggered_effect[@cvar='$WetTempModifierActive' and @operation='subtract' and @value='.4']/@value">.5</set>
+<append xpath="/buffs/buff[@name='buffElementFreezing']">
+<effect_group name="rough country">
+<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".rcFreezing" operation="add" value="1"/>
+<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="buffRcFrostbite">
+<requirement name="CVarCompare" cvar=".rcFreezing" operation="GTE" value="120"/>
+<requirement name="!HasBuff" buff="buffRcFrostbite"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar=".rcFreezing"/>
+</effect_group>
+</append>
+<append xpath="/buffs/buff[@name='buffElementSweltering']">
+<effect_group name="rough country">
+<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".rcSweltering" operation="add" value="1"/>
+<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="buffRcHeatstroke">
+<requirement name="CVarCompare" cvar=".rcSweltering" operation="GTE" value="120"/>
+<requirement name="!HasBuff" buff="buffRcHeatstroke"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar=".rcSweltering"/>
+</effect_group>
+</append>
+<append xpath="/buffs/buff[@name='buffLaceration']">
+<effect_group name="rough country">
+<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="buffRcOpenWound">
+<requirement name="!HasBuff" buff="buffRcOpenWound"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfBuffRemove" action="RemoveBuff" buff="buffRcOpenWound"/>
+</effect_group>
+</append>
+<append xpath="/buffs/buff[@name='buffStatusCheck02']">
+<effect_group name="rough country">
+<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$critHitNaturalHealingRate" operation="multiply" value=".5">
+<requirement name="HasBuff" buff="buffStatusHungry02,buffStatusHungry03,buffStatusThirsty02,buffStatusThirsty03"/>
+</triggered_effect>
+</effect_group>
+</append>
+<append xpath="/buffs">
+<buff name="buffRcFrostbite" name_key="buffRcFrostbiteName" description_key="buffRcFrostbiteDesc" tooltip_key="buffRcFrostbiteTooltip" icon="ui_game_symbol_cold" icon_color="255,0,0" icon_blink="true">
+<damage_type value="cold"/>
+<damage_source value="Internal"/>
+<stack_type value="ignore"/>
+<update_rate value="3"/>
+<effect_group>
+<triggered_effect trigger="onSelfBuffUpdate" action="ModifyStats" stat="Health" operation="subtract" value=".5"/>
+<triggered_effect trigger="onSelfBuffUpdate" action="RemoveBuff" buff="buffRcFrostbite">
+<requirement name="!HasBuff" buff="buffElementFreezing"/>
+</triggered_effect>
+</effect_group>
+</buff>
+<buff name="buffRcHeatstroke" name_key="buffRcHeatstrokeName" description_key="buffRcHeatstrokeDesc" tooltip_key="buffRcHeatstrokeTooltip" icon="ui_game_symbol_hot" icon_color="255,0,0" icon_blink="true">
+<damage_type value="heat"/>
+<damage_source value="Internal"/>
+<stack_type value="ignore"/>
+<update_rate value="3"/>
+<effect_group>
+<triggered_effect trigger="onSelfBuffUpdate" action="ModifyStats" stat="Health" operation="subtract" value=".5"/>
+<triggered_effect trigger="onSelfBuffUpdate" action="RemoveBuff" buff="buffRcHeatstroke">
+<requirement name="!HasBuff" buff="buffElementSweltering"/>
+</triggered_effect>
+</effect_group>
+</buff>
+<buff name="buffRcOpenWound" hidden="true">
+<stack_type value="ignore"/>
+<update_rate value="40"/>
+<effect_group>
+<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="buffRcWoundInfects">
+<requirement name="HasBuff" buff="buffLaceration"/>
+<requirement name="!HasBuff" buff="buffInfectionMain,buffInfectionImmunity,buffPreacherFullSetBonusCheck"/>
+<requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="1"/>
+</triggered_effect>
+</effect_group>
+</buff>
+<buff name="buffRcWoundInfects" hidden="true">
+<stack_type value="ignore"/>
+<duration value=".1"/>
+<effect_group>
+<passive_effect name="BuffResistance" operation="base_subtract" value="5" tags="buffInfectionCatch"/>
+<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffInfectionCatch"/>
+</effect_group>
+</buff>
+</append>
+</configs>
+<configs>
+<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group[@name='food/water balancing']/passive_effect[@name='FoodChangeOT' and @value='.00833']/@value">.0125</set>
+<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group[@name='food/water balancing']/passive_effect[@name='WaterChangeOT' and @value='.0111']/@value">.0155</set>
+<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group[@name='food/water balancing']/passive_effect[@name='FoodLossPerStaminaPointGained']/@value">0.0049</set>
+<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group[@name='food/water balancing']/passive_effect[@name='WaterLossPerStaminaPointGained']/@value">0.00544</set>
+<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/passive_effect[@name='HealthChangeOT']/requirement[@name='!HasBuff' and @buff='buffStatusHungry03,buffStatusThirsty03']/@buff">buffStatusHungry02,buffStatusHungry03,buffStatusThirsty02,buffStatusThirsty03</set>
+<set xpath="/entity_classes/entity_class[@name='playerMale']/property[@class='ItemsOnEnterGame']/property[@name='GameModeSurvival']/@value">drinkJarBoiledWater=2,medicalFirstAidBandage,meleeToolTorch,noteDuke01</set>
+<set xpath="/entity_classes/entity_class[@name='playerMale']/property[@class='ItemsOnEnterGame']/property[@name='GameModeSurvivalSP' or @name='GameModeSurvivalMP']/@value">drinkJarBoiledWater,medicalFirstAidBandage,meleeToolTorch</set>
+</configs>
+<configs>
+<insertAfter xpath="/items/item/effect_group/triggered_effect[@action='ModifyCVar' and @cvar='.DiseaseRoll' and @operation='add' and @value='@$MetabolismResist' and @trigger='onSelfPrimaryActionEnd']">
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".DiseaseRoll" operation="multiply" value="2"/>
+</insertAfter>
+<insertAfter xpath="/items/item/effect_group/triggered_effect[@action='ModifyCVar' and @cvar='.DiseaseRoll' and @operation='add' and @value='@$MetabolismResist' and @trigger='onSelfAction2End']">
+<triggered_effect trigger="onSelfAction2End" action="ModifyCVar" cvar=".DiseaseRoll" operation="multiply" value="2"/>
+</insertAfter>
+</configs>
+<configs>
+<append xpath="/lootcontainers/lootgroup[@name='groupFoodSmall01' or @name='groupFoodMed01' or @name='groupFoodLarge01' or @name='groupFoodLarge02']">
+<item name="foodRottingFlesh" count="1,2" loot_prob_template="guaranteed"/>
+</append>
+<append xpath="/lootcontainers/lootgroup[@name='groupCooler01']">
+<item name="foodRottingFlesh" count="1,2" loot_prob_template="high"/>
+</append>
+<set xpath="/lootcontainers/lootgroup[@name='groupFoodPileSmall']/item[@group='groupDrinksSmall01']/@loot_prob_template">medLow</set>
+<set xpath="/lootcontainers/lootgroup[@name='groupFoodPileMed']/item[@group='groupDrinksMed01']/@loot_prob_template">med</set>
+<set xpath="/lootcontainers/lootgroup[@name='groupMedicalPileSmall']/item[@group='groupMedicalSmall02']/@loot_prob_template">medLow</set>
+<set xpath="/lootcontainers/lootgroup[@name='groupMedicalPileSmall']/item[@group='groupMedicalSmall03']/@loot_prob_template">lower</set>
+<set xpath="/lootcontainers/lootgroup[@name='groupMedicalPileMed']/item[@group='groupMedicalMed02']/@loot_prob_template">med</set>
+<set xpath="/lootcontainers/lootgroup[@name='groupMedicalPileMed']/item[@group='groupMedicalMed03']/@loot_prob_template">medLow</set>
+<set xpath="/lootcontainers/lootgroup[@name='groupMedicalPileMed']/item[@group='groupMedicalMed04']/@loot_prob_template">lower</set>
+<set xpath="/lootcontainers/lootgroup[@name='groupMedicineCabinet']/item[@group='groupMedicalUncommon']/@loot_prob_template">lower</set>
+</configs>
+<xml>
+<Name value="RoughCountry"/>
+<DisplayName value="Rough Country"/>
+<Version value="0.1.0"/>
+<Description value="Harder survival: less food and medicine, more hunger and thirst, dangerous cold and heat, wounds that need care."/>
+<Author value="Avolicious"/>
+</xml>

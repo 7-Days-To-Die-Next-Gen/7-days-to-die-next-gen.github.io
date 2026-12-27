@@ -1,0 +1,39 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+srReport,ui_display,tooltip,,,,"Siege Report · Blocks lost / broken down / damaged: {0}",,"Schadensbericht · Blöcke zerstört / heruntergebrochen / beschädigt: {0}",,,,,,,,,,,
+srClean,ui_display,tooltip,,,,"Siege Report · Your base held without damage",,"Schadensbericht · Deine Basis hat ohne Schaden gehalten",,,,,,,,,,,
+srPart,ui_display,tooltip,,,,"Siege Report · No damage in the part that could be checked",,"Schadensbericht · Kein Schaden im einsehbaren Teil",,,,,,,,,,,
+srWorst,ui_display,tooltip,,,,Siege Report · Worst damage near {0},,Schadensbericht · Größter Schaden bei {0},,,,,,,,,,,
+srNeed_resourceForgedIron,ui_display,tooltip,,,,Siege Report · Repairs need about {0} × Forged Iron,,Schadensbericht · Reparatur braucht etwa {0} × Geschmiedetes Eisen,,,,,,,,,,,
+srNeed_resourceWood,ui_display,tooltip,,,,Siege Report · Repairs need about {0} × Wood,,Schadensbericht · Reparatur braucht etwa {0} × Holz,,,,,,,,,,,
+srNeed_resourceScrapIron,ui_display,tooltip,,,,Siege Report · Repairs need about {0} × Iron,,Schadensbericht · Reparatur braucht etwa {0} × Eisen,,,,,,,,,,,
+srNeed_resourceForgedSteel,ui_display,tooltip,,,,Siege Report · Repairs need about {0} × Forged Steel,,Schadensbericht · Reparatur braucht etwa {0} × Geschmiedeter Stahl,,,,,,,,,,,
+srNeed_resourceCobblestones,ui_display,tooltip,,,,Siege Report · Repairs need about {0} × Cobblestone Rocks,,Schadensbericht · Reparatur braucht etwa {0} × Pflastersteine,,,,,,,,,,,
+srNeed_resourceConcreteMix,ui_display,tooltip,,,,Siege Report · Repairs need about {0} × Concrete Mix,,Schadensbericht · Reparatur braucht etwa {0} × Betonmischung,,,,,,,,,,,
+srNeed_resourceCloth,ui_display,tooltip,,,,Siege Report · Repairs need about {0} × Cloth Fragment,,Schadensbericht · Reparatur braucht etwa {0} × Stofffetzen,,,,,,,,,,,
+srNeed_resourceElectricParts,ui_display,tooltip,,,,Siege Report · Repairs need about {0} × Electrical Parts,,Schadensbericht · Reparatur braucht etwa {0} × Elektrische Teile,,,,,,,,,,,
+srNeed_resourceMechanicalParts,ui_display,tooltip,,,,Siege Report · Repairs need about {0} × Mechanical Parts,,Schadensbericht · Reparatur braucht etwa {0} × Mechanische Teile,,,,,,,,,,,
+srIconName,ui_display,tooltip,,,,Damaged blocks,,Beschädigte Blöcke,,,,,,,,,,,
+srIconDesc,ui_display,tooltip,,,,So many blocks in your land claim are damaged. The number goes down as you repair and is counted again about once a minute while you are at home.,,"So viele Blöcke in deinem Landanspruch sind beschädigt. Die Zahl sinkt, während du reparierst. Solange du zu Hause bist, wird etwa einmal pro Minute neu gezählt.",,,,,,,,,,,
+srIconValue,ui_display,tooltip,,,,{0:0},,{0:0},,,,,,,,,,,
+wiki_SiegeReport_title,UI,Wiki,,,,Siege Report,,Schadensbericht,,,,,,,,,,,
+wiki_SiegeReport,UI,Wiki,,,,"After a Blood Moon or a bandit raid you hear what your base lost, where it was hit worst and what the repairs need.",,"Nach einem Blutmond oder einem Überfall von Banditen erfährst du, was deine Basis verloren hat, wo es am schlimmsten ist und was die Reparatur braucht.",,,,,,,,,,,
+wiki_SiegeReport_text,UI,Wiki,,,,"# After the night\n- One message counts the blocks that are lost, broken down to a weaker stage or damaged.\n- More messages name the worst spot and the two materials you need most.\n# While you repair\n- A wrench icon beside your status effects shows how many blocks are still damaged. It counts down as you repair.\n- When you come home after ten minutes or more, a message names the worst spot again.\n# After a raid\nBandits who attack your base leave marks too. As soon as they are beaten or gone, you get the same report.\nThere is nothing to build. Only the owner of the claim gets the report. If you were away, it waits for your next visit.",,"# Nach der Nacht\n- Eine Meldung zählt die Blöcke, die zerstört, heruntergebrochen oder beschädigt sind.\n- Weitere Meldungen nennen die schlimmste Stelle und die zwei wichtigsten Materialien.\n# Während du reparierst\n- Ein Schraubenschlüssel bei deinen Statuseffekten zeigt, wie viele Blöcke noch beschädigt sind. Die Zahl sinkt beim Reparieren.\n- Kommst du nach zehn Minuten oder mehr nach Hause, nennt eine Meldung noch einmal die schlimmste Stelle.\n# Nach einem Überfall\nAuch Banditen hinterlassen Spuren, wenn sie deine Basis angreifen. Sobald sie besiegt oder fort sind, bekommst du denselben Bericht.\nDu musst nichts bauen. Nur der Besitzer des Landanspruchs bekommt den Bericht. Warst du weg, wartet er auf deinen nächsten Besuch.",,,,,,,,,,,
+wiki_SiegeReport_info,UI,Wiki,,,,"section=base;order=23;see=Bulwark,BloodMoon,Holdouts,PillarSurvey",,,,,,,,,,,,,
+<configs>
+<append xpath="/buffs">
+<buff name="buffSiegeReport" name_key="srIconName" description_key="srIconDesc" icon="ui_game_symbol_wrench" icon_color="255,112,96">
+<stack_type value="ignore"/>
+<duration value="0"/>
+<display_value value="$srDamaged"/>
+<display_value_key value="srIconValue"/>
+</buff>
+</append>
+</configs>
+<xml>
+<Name value="SiegeReport"/>
+<DisplayName value="Siege Report"/>
+<Version value="0.4.0"/>
+<Description value="After a Blood Moon, hear how many blocks your base lost, where it was hit worst and what the repairs need."/>
+<Author value="Avolicious"/>
+<SkipWithAntiCheat value="true"/>
+</xml>

@@ -1,0 +1,97 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+iaYardStraight,blocks,Block,,,,Yard Track · Straight,,Werksgleis · Gerade,,,,,,,,,,,
+iaYardStraightDesc,blocks,Block,,,,[DECEA3]Mod · Industrial Age · Rail Yard[-]\n\nHold this plate at a lower RAIL crate for the six-plate guide. Build level on your claim. Join the yellow edges. Keep two blocks clear above. A red X marks a damaged starter plate. Repair it with forged iron.\n\nUse 3–48 plates including the docks.,,[DECEA3]Mod · Industrial Age · Werksbahn[-]\n\nNimm die Platte an der unteren RAIL-Kiste in die Hand. Die Bauhilfe für sechs Platten erscheint. Baue eben auf deinem Grundstück. Verbinde die gelben Kanten. Lass oben zwei Blöcke frei. Repariere Platten mit rotem X mit geschmiedetem Eisen.\n\nVerwende 3–48 Platten einschließlich der Ladestellen.,,,,,,,,,,,
+iaYardCurve,blocks,Block,,,,Yard Track · Curve,,Werksgleis · Kurve,,,,,,,,,,,
+iaYardCurveDesc,blocks,Block,,,,[DECEA3]Mod · Industrial Age · Rail Yard[-]\n\nJoin the two yellow edges to form a wide bend. Keep the inside 3 × 3 area empty. Leave at least three straight plates before a dock and six between bends. Up to two bends per route.,,[DECEA3]Mod · Industrial Age · Werksbahn[-]\n\nVerbinde die beiden gelben Kanten zu einem weiten Bogen. Halte innen 3 × 3 Felder frei. Baue mindestens drei Geraden vor einer Ladestelle und sechs zwischen zwei Bögen. Maximal zwei Bögen pro Strecke.,,,,,,,,,,,
+iaYardTurnout,blocks,Block,,,,Yard Track · Turnout,,Werksgleis · Weiche,,,,,,,,,,,
+iaYardTurnoutDesc,blocks,Block,,,,[DECEA3]Mod · Industrial Age · Rail Yard[-]\n\nPlace a powered switch one block opposite the orange edge at the same height. Off selects the yellow through line. On selects the orange branch. Leave the inside of the bend clear.,,[DECEA3]Mod · Industrial Age · Werksbahn[-]\n\nSetze einen Schalter mit Stromanschluss auf gleicher Höhe direkt gegenüber der orangefarbenen Kante. Aus führt geradeaus über die gelben Kanten. Ein wählt den orangefarbenen Abzweig. Halte die Innenseite der Kurve frei.,,,,,,,,,,,
+iaYardDock,blocks,Block,,,,Yard Track · Freight Dock,,Werksgleis · Ladestelle,,,,,,,,,,,
+iaYardDockDesc,blocks,Block,,,,[DECEA3]Mod · Industrial Age · Rail Yard[-]\n\nHold this dock at the lower RAIL A or RAIL B crate for the six-plate guide. Point both yellow edges inward. Wire a switch at the bolt. Lock both steel crates. Name the far one YARD.\n\nPanel above clock · Track • Lever • RAIL • YARD • Trolley. A lit parcel means cargo.,,[DECEA3]Mod · Industrial Age · Werksbahn[-]\n\nNimm die Platte unten bei RAIL A oder RAIL B in die Hand. Die Bauhilfe für sechs Platten erscheint. Beide gelben Kanten zeigen nach innen. Verkable den Schalter am Blitz. Nenne die zweite Stahlkiste YARD. Schließe beide Kisten ab.\n\nAnzeige über der Uhr · Gleis • Hebel • RAIL • YARD • Lore. Ein leuchtendes Paket zeigt Fracht an.,,,,,,,,,,,
+wiki_RailYard_title,UI,Wiki,,,,Rail yard,,Werksgleis,,,,,,,,,,,
+wiki_RailYard,UI,Wiki,,,,Lay your own track from the station to your workshop. A trolley does the last stretch.,,Verlege dein eigenes Gleis von der Station zur Werkstatt. Eine Lore übernimmt das letzte Stück.,,,,,,,,,,,
+wiki_RailYard_text,UI,Wiki,,,,"# Lay the track\n1. Hold a track plate near a lower RAIL crate to see a guide for the first six plates.\n2. Build level on your own claim, 3 to 48 plates with a dock at each end. Join the yellow edges and keep two blocks free above.\n3. Point the yellow edges of both docks inward and wire a switch at the bolt.\n4. Lock a steel crate at each dock. Name the far one YARD.\n# Curves and turnouts\n- A curve needs a free inner area of 3 × 3. Use at most two for each route.\n- A turnout needs a powered switch one block opposite its orange edge. Off goes straight on, on takes the branch.\nA red X marks a damaged plate. Repair it with forged iron.",,"# Das Gleis verlegen\n1. Halte eine Gleisplatte an eine untere RAIL-Kiste, um eine Hilfe für die ersten sechs Platten zu sehen.\n2. Baue eben in deinem Landanspruch, 3 bis 48 Platten mit einer Ladestelle an jedem Ende. Verbinde die gelben Kanten und lass zwei Blöcke darüber frei.\n3. Richte die gelben Kanten beider Ladestellen nach innen und verkabele einen Schalter am Bolzen.\n4. Schließe an jeder Ladestelle eine Stahlkiste ab. Nenne die entfernte YARD.\n# Kurven und Weichen\n- Eine Kurve braucht innen 3 × 3 freie Fläche. Nimm höchstens zwei je Strecke.\n- Eine Weiche braucht einen Schalter mit Strom einen Block gegenüber der orangen Kante. Aus fährt geradeaus, ein auf den Abzweig.\nEin rotes X zeigt eine beschädigte Platte. Repariere sie mit geschmiedetem Eisen.",,,,,,,,,,,
+wiki_RailYard_info,UI,Wiki,,,,"section=rail;order=3;items=iaYardStraight,iaYardCurve,iaYardTurnout,iaYardDock;see=Rail,Crossing",,,,,,,,,,,,,
+<configs>
+<append xpath="/blocks">
+<block name="iaYardStraight">
+<property name="CreativeMode" value="Player"/>
+<property name="DescriptionKey" value="iaYardStraightDesc"/>
+<property name="CustomIcon" value="pressureplateLong"/>
+<property name="CustomIconTint" value="edc77f"/>
+<property name="Material" value="Mmetal_medium"/>
+<property name="Shape" value="New"/>
+<property name="Model" value="@:Shapes/Plate.fbx"/>
+<property name="Texture" value="355,443,536,443,536,443"/>
+<property name="HandleFace" value="Bottom"/>
+<property name="AllowedRotations" value="Basic90"/>
+<property name="WaterFlow" value="permitted"/>
+<property name="StabilitySupport" value="false"/>
+<property name="MaxDamage" value="500"/>
+<property name="SoundPickup" value="triggerplate_grab"/>
+<property name="SoundPlace" value="triggerplate_place"/>
+<property class="RepairItems">
+<property name="resourceForgedIron" value="1"/>
+</property>
+<drop event="Destroy" name="resourceScrapIron" count="2"/>
+<property name="SellableToTrader" value="false"/>
+<property name="Group" value="Building,advBuilding"/>
+<property name="FilterTags" value="MC_playerBlocks,SC_industrial"/>
+<property name="SortOrder1" value="B477"/>
+<property name="SortOrder2" value="3101"/>
+</block>
+<block name="iaYardCurve">
+<property name="Extends" value="iaYardStraight"/>
+<property name="DescriptionKey" value="iaYardCurveDesc"/>
+<property name="CustomIcon" value="shapePipeCorner"/>
+<property name="CustomIconTint" value="edc77f"/>
+<property name="Texture" value="46,443,536,443,443,536"/>
+<property name="SortOrder2" value="3102"/>
+</block>
+<block name="iaYardTurnout">
+<property name="Extends" value="iaYardStraight"/>
+<property name="DescriptionKey" value="iaYardTurnoutDesc"/>
+<property name="CustomIcon" value="switch"/>
+<property name="CustomIconTint" value="efa051"/>
+<property name="Texture" value="307,443,536,443,536,539"/>
+<property name="SortOrder2" value="3103"/>
+</block>
+<block name="iaYardDock">
+<property name="Extends" value="iaYardStraight"/>
+<property name="DescriptionKey" value="iaYardDockDesc"/>
+<property name="CustomIcon" value="cntSteelWritableCrate"/>
+<property name="CustomIconTint" value="8ed7e2"/>
+<property name="Texture" value="352,443,536,443,443,443"/>
+<property name="SortOrder2" value="3104"/>
+</block>
+</append>
+</configs>
+<configs>
+<append xpath="/recipes">
+<recipe name="iaYardStraight" count="4" craft_area="workbench" craft_time="12" tags="workbenchCrafting">
+<ingredient name="resourceForgedIron" count="8"/>
+<ingredient name="resourceWood" count="12"/>
+</recipe>
+<recipe name="iaYardCurve" count="2" craft_area="workbench" craft_time="8" tags="workbenchCrafting">
+<ingredient name="resourceForgedIron" count="5"/>
+<ingredient name="resourceWood" count="6"/>
+</recipe>
+<recipe name="iaYardTurnout" count="1" craft_area="workbench" craft_time="18" tags="workbenchCrafting">
+<ingredient name="resourceForgedIron" count="5"/>
+<ingredient name="resourceWood" count="3"/>
+<ingredient name="resourceMechanicalParts" count="2"/>
+<ingredient name="resourceElectricParts" count="1"/>
+</recipe>
+<recipe name="iaYardDock" count="1" craft_area="workbench" craft_time="30" tags="workbenchCrafting">
+<ingredient name="resourceForgedSteel" count="4"/>
+<ingredient name="resourceMechanicalParts" count="4"/>
+<ingredient name="resourceElectricParts" count="3"/>
+</recipe>
+</append>
+</configs>
+<xml>
+<Name value="IndustrialAgeRailYard"/>
+<DisplayName value="Industrial Age • Rail Yard"/>
+<Version value="0.1.2"/>
+<Description value="Workbench track plates for a freight trolley. Automatic transfers require the yard service."/>
+<Author value="Avolicious"/>
+</xml>
