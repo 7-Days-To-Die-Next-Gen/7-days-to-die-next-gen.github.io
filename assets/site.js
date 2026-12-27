@@ -52,15 +52,15 @@ for (const b of document.querySelectorAll('[data-os]')) b.setAttribute('aria-pre
 }
 for (const b of document.querySelectorAll('[data-os]')) b.onclick = () => { system = b.dataset.os; steps(); };
 if (user) user.oninput = steps;
+const root = document.documentElement;
+steps();
 fetch('/join.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(join => {
-if (/^https:\/\//.test(join.serverZip || '')) {
-for (const link of document.querySelectorAll('[data-server]')) link.href = join.serverZip;
-document.documentElement.classList.add('served');
-}
-if (!/^https:\/\//.test(join.zip || '')) return;
+const web = address => /^https:\/\//.test(address || '');
+if (web(join.serverZip)) for (const link of document.querySelectorAll('[data-server]')) link.href = join.serverZip;
+else root.classList.remove('served');
+if (!web(join.zip)) return root.classList.remove('out');
 for (const spot of document.querySelectorAll('[data-v]')) spot.textContent = join[spot.dataset.v] || '';
 for (const link of document.querySelectorAll('[data-zip]')) link.href = join.zip;
 if (join.folder) systems.win.folder = join.folder;
 steps();
-document.documentElement.classList.add('out');
-}).catch(() => { });
+}).catch(() => root.classList.remove('out', 'served'));
