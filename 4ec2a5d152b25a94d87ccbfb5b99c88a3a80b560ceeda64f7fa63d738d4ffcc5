@@ -1,0 +1,164 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+buffIASharedMealName,buffs,Buff,,,,Shared Meal,,Gemeinsame Mahlzeit,,,,,,,,,,,
+buffIASharedMealDesc,buffs,Buff,,,,You ate a packed meal with others. Experience gained +5% for 10 minutes. Eat within 2 minutes and 6 m of each other to share a meal.,,Du hast mit anderen gegessen. 10 Minuten lang +5 % Erfahrung. Esst innerhalb von 2 Minuten und 6 m voneinander eine Ration oder ein Lunchpaket.,,,,,,,,,,,
+buffIASharedMealTooltip,buffs,Buff,,,,Shared Meal · Experience +5%,,Gemeinsame Mahlzeit · Erfahrung +5 %,,,,,,,,,,,
+buffIAVariedMealName,buffs,Buff,,,,Varied Menu,,Abwechslung auf dem Teller,,,,,,,,,,,
+buffIAVariedMealDesc,buffs,Buff,,,,This packed meal was different from your last one. Stamina recovery +5% for 10 minutes.,,Diese Mahlzeit war eine andere als deine letzte. 10 Minuten lang +5 % Ausdauerregeneration.,,,,,,,,,,,
+buffIAVariedMealTooltip,buffs,Buff,,,,Varied Menu · Stamina recovery +5%,,Abwechslung · Ausdauerregeneration +5 %,,,,,,,,,,,
+wiki_SharedMeals_title,UI,Wiki,,,,Shared meals,,Gemeinsam essen,,,,,,,,,,,
+wiki_SharedMeals,UI,Wiki,,,,"Eat a packed meal with others or change the menu, and you get a small bonus.",,"Iss eine verpackte Mahlzeit mit anderen oder wechsle das Gericht, dann bekommst du einen kleinen Bonus.",,,,,,,,,,,
+wiki_SharedMeals_text,UI,Wiki,,,,# Two bonuses\n- Shared Meal: eat within 6 m and 2 minutes of each other. +5% experience for 10 minutes.\n- Varied Menu: eat a different packed meal than last time. +5% stamina recovery for 10 minutes.\nYou lose nothing if you eat alone or always the same.,,"# Zwei Boni\n- Gemeinsame Mahlzeit: Esst innerhalb von 6 m und 2 Minuten. +5% Erfahrung für 10 Minuten.\n- Abwechslung auf dem Teller: Iss eine andere verpackte Mahlzeit als zuletzt. +5% Ausdauerregeneration für 10 Minuten.\nWer allein oder immer dasselbe isst, verliert nichts.",,,,,,,,,,,
+wiki_SharedMeals_info,UI,Wiki,,,,"section=food;order=22;see=Canteen,Provisions,Kitchen",,,,,,,,,,,,,
+<configs>
+<append xpath="/buffs[not(buff[@name='buffIASharedMeal'])]">
+<buff name="buffIATableSeat" hidden="true">
+<stack_type value="replace"/>
+<duration value="120"/>
+</buff>
+<buff name="buffIATableInvite" hidden="true">
+<stack_type value="replace"/>
+<duration value="120"/>
+<effect_group>
+<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffIASharedMeal">
+<requirement name="HasBuff" buff="buffIATableSeat"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfBuffStack" action="AddBuff" buff="buffIASharedMeal">
+<requirement name="HasBuff" buff="buffIATableSeat"/>
+</triggered_effect>
+</effect_group>
+</buff>
+<buff name="buffIASharedMeal" name_key="buffIASharedMealName" description_key="buffIASharedMealDesc" tooltip_key="buffIASharedMealTooltip" icon="ui_game_symbol_campfire" icon_color="236,186,104">
+<stack_type value="replace"/>
+<duration value="600"/>
+<effect_group>
+<passive_effect name="PlayerExpGain" operation="perc_add" value=".05"/>
+</effect_group>
+</buff>
+<buff name="buffIAVariedMeal" name_key="buffIAVariedMealName" description_key="buffIAVariedMealDesc" tooltip_key="buffIAVariedMealTooltip" icon="ui_game_symbol_fork" icon_color="164,214,120">
+<stack_type value="replace"/>
+<duration value="600"/>
+<effect_group>
+<passive_effect name="StaminaChangeOT" operation="perc_add" value=".05"/>
+</effect_group>
+</buff>
+</append>
+</configs>
+<configs>
+<conditional>
+<if cond="mod_loaded('IndustrialAgeProvisions')">
+<append xpath="/items/item[@name='iaCrewRation']">
+<effect_group tiered="false">
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIASharedMeal">
+<requirement name="HasBuff" buff="buffIATableInvite"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIATableSeat"/>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" target="selfAOE" range="6" target_tags="player" buff="buffIATableInvite"/>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIAVariedMeal">
+<requirement name="CVarCompare" cvar="iaLastPackedMeal" operation="GT" value="0"/>
+<requirement name="CVarCompare" cvar="iaLastPackedMeal" operation="NotEquals" value="1"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="iaLastPackedMeal" operation="set" value="1"/>
+</effect_group>
+</append>
+<append xpath="/items/item[@name='iaOrchardRation']">
+<effect_group tiered="false">
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIASharedMeal">
+<requirement name="HasBuff" buff="buffIATableInvite"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIATableSeat"/>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" target="selfAOE" range="6" target_tags="player" buff="buffIATableInvite"/>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIAVariedMeal">
+<requirement name="CVarCompare" cvar="iaLastPackedMeal" operation="GT" value="0"/>
+<requirement name="CVarCompare" cvar="iaLastPackedMeal" operation="NotEquals" value="2"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="iaLastPackedMeal" operation="set" value="2"/>
+</effect_group>
+</append>
+<append xpath="/items/item[@name='iaFieldRation']">
+<effect_group tiered="false">
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIASharedMeal">
+<requirement name="HasBuff" buff="buffIATableInvite"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIATableSeat"/>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" target="selfAOE" range="6" target_tags="player" buff="buffIATableInvite"/>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIAVariedMeal">
+<requirement name="CVarCompare" cvar="iaLastPackedMeal" operation="GT" value="0"/>
+<requirement name="CVarCompare" cvar="iaLastPackedMeal" operation="NotEquals" value="3"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="iaLastPackedMeal" operation="set" value="3"/>
+</effect_group>
+</append>
+</if>
+</conditional>
+<conditional>
+<if cond="mod_loaded('IndustrialAgeCanteen')">
+<append xpath="/items/item[@name='iaShiftLunch']">
+<effect_group tiered="false">
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIASharedMeal">
+<requirement name="HasBuff" buff="buffIATableInvite"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIATableSeat"/>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" target="selfAOE" range="6" target_tags="player" buff="buffIATableInvite"/>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIAVariedMeal">
+<requirement name="CVarCompare" cvar="iaLastPackedMeal" operation="GT" value="0"/>
+<requirement name="CVarCompare" cvar="iaLastPackedMeal" operation="NotEquals" value="4"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="iaLastPackedMeal" operation="set" value="4"/>
+</effect_group>
+</append>
+</if>
+</conditional>
+<conditional>
+<if cond="mod_loaded('HearthsideKitchen')">
+<append xpath="/items/item[@name='hsGrillRation']">
+<effect_group tiered="false">
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIASharedMeal">
+<requirement name="HasBuff" buff="buffIATableInvite"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIATableSeat"/>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" target="selfAOE" range="6" target_tags="player" buff="buffIATableInvite"/>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIAVariedMeal">
+<requirement name="CVarCompare" cvar="iaLastPackedMeal" operation="GT" value="0"/>
+<requirement name="CVarCompare" cvar="iaLastPackedMeal" operation="NotEquals" value="5"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="iaLastPackedMeal" operation="set" value="5"/>
+</effect_group>
+</append>
+<append xpath="/items/item[@name='hsConvoyHandPie']">
+<effect_group tiered="false">
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIASharedMeal">
+<requirement name="HasBuff" buff="buffIATableInvite"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIATableSeat"/>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" target="selfAOE" range="6" target_tags="player" buff="buffIATableInvite"/>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIAVariedMeal">
+<requirement name="CVarCompare" cvar="iaLastPackedMeal" operation="GT" value="0"/>
+<requirement name="CVarCompare" cvar="iaLastPackedMeal" operation="NotEquals" value="6"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="iaLastPackedMeal" operation="set" value="6"/>
+</effect_group>
+</append>
+<append xpath="/items/item[@name='hsDocksideGumboWrap']">
+<effect_group tiered="false">
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIASharedMeal">
+<requirement name="HasBuff" buff="buffIATableInvite"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIATableSeat"/>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" target="selfAOE" range="6" target_tags="player" buff="buffIATableInvite"/>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffIAVariedMeal">
+<requirement name="CVarCompare" cvar="iaLastPackedMeal" operation="GT" value="0"/>
+<requirement name="CVarCompare" cvar="iaLastPackedMeal" operation="NotEquals" value="7"/>
+</triggered_effect>
+<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="iaLastPackedMeal" operation="set" value="7"/>
+</effect_group>
+</append>
+</if>
+</conditional>
+</configs>
+<xml>
+<Name value="IndustrialAgeSharedMeals"/>
+<DisplayName value="Industrial Age • Shared Meals"/>
+<Version value="0.1.0"/>
+<Description value="A small bonus for eating packed meals together and for varying them. There are no penalties. Supports Provisions, Canteen and Hearthside Kitchen."/>
+<Author value="Avolicious"/>
+</xml>

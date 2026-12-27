@@ -1,0 +1,218 @@
+<xml>
+  <Name value="JoinPage"/>
+  <DisplayName value="Join Page"/>
+  <Version value="0.1.1"/>
+  <Description value="A page in the web dashboard that shows new players how to join. No code runs in the game."/>
+  <Author value="Avolicious"/>
+</xml>
+// The dashboard lists every entry of "routes" in its side bar. The page itself is index.html,
+// so the same address also works for a friend who never opens the dashboard.
+// The name has to be the one in ModInfo.xml, or the dashboard ignores the mod.
+(() => {
+  const Join = ({ React }) => React.createElement('iframe', {
+    src: '/webmods/JoinPage/index.html',
+    title: 'How to join',
+    style: { width: '100%', height: '96vh', border: 0, borderRadius: '8px' }
+  });
+  window.JoinPage = { about: 'How new players join this server.', routes: { Join }, settings: {}, mapComponents: [] };
+  window.dispatchEvent(new Event('mod:JoinPage:ready'));
+})();
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join the server</title>
+<style>
+:root { color-scheme: dark; --ground:#14130f; --panel:#1f1d17; --line:#3a362a; --text:#ece6d6; --quiet:#a9a18c; --rust:#e2703a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 17px/1.55 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+h1 { font-size: 34px; line-height: 1.15; margin: 0; text-wrap: balance; }
+h2 { font-size: 20px; margin: 0 0 6px; }
+p { margin: 0 0 10px; }
+.lead { color: var(--quiet); margin: 10px 0 28px; max-width: 58ch; }
+ol { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+ol > li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; padding: 20px 0; border-top: 1px solid var(--line); }
+ol > li::before { content: counter(step); font-size: 26px; font-weight: 700; line-height: 1.1; color: var(--rust); }
+ol > li > div { min-width: 0; }
+a { color: var(--rust); }
+.get { display: inline-block; background: var(--rust); color: #14130f; font-weight: 700; padding: 11px 20px; border-radius: 6px; text-decoration: none; margin: 4px 0 8px; }
+.get:hover { background: #f08850; }
+.copy { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; margin: 8px 0 12px; }
+.copy code { flex: 1; min-width: 0; padding: 10px 12px; overflow-wrap: anywhere; font: 15px/1.5 ui-monospace, Consolas, monospace; }
+button { font: inherit; color: var(--text); background: none; border: 0; cursor: pointer; }
+.copy button { border-left: 1px solid var(--line); padding: 0 14px; min-width: 96px; font-size: 15px; }
+.copy button:hover, #lang:hover { color: var(--rust); }
+#lang { white-space: nowrap; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+small, .quiet { color: var(--quiet); font-size: 15px; }
+.systems { display: flex; gap: 8px; margin-bottom: 20px; }
+.systems button { border: 1px solid var(--line); border-radius: 6px; padding: 8px 16px; }
+.systems button:hover { border-color: var(--rust); }
+.systems [aria-pressed=true] { border-color: var(--rust); color: var(--rust); font-weight: 600; }
+input { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; width: 100%; max-width: 280px; }
+label { display: block; margin-bottom: 4px; }
+h3 { font-size: 16px; margin: 20px 0 0; }
+details { border-top: 1px solid var(--line); padding: 14px 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 10px 0 0; }
+.help, .genuine { margin-top: 36px; }
+#wait { background: var(--panel); border: 1px solid var(--rust); border-radius: 6px; padding: 12px 16px; margin-bottom: 20px; }
+[hidden] { display: none !important; }
+html[lang=en] [data-l=de], html[lang=de] [data-l=en] { display: none; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><span data-l="en">Join the server</span><span data-l="de">So kommst du auf den Server</span></h1>
+  <button id="lang" type="button"></button>
+</header>
+<p class="lead"><span data-l="en">You install one small mod, ModSync. It fetches everything else and keeps it up to date.</span><span data-l="de">Du installierst eine kleine Mod namens ModSync. Sie holt alles andere und hält es aktuell.</span></p>
+<div id="wait" hidden><span data-l="en">The download is not ready yet. Ask the host.</span><span data-l="de">Der Download ist noch nicht bereit. Frag den Betreiber.</span></div>
+
+<div class="systems" role="group" aria-label="System"><button type="button" data-os="win">Windows</button><button type="button" data-os="linux">Linux</button><button type="button" data-os="mac">macOS</button></div>
+<ol>
+<li><div>
+  <h2><span data-l="en">Download ModSync</span><span data-l="de">ModSync herunterladen</span></h2>
+  <a class="get" data-zip>ModSync-Player.zip</a>
+  <p class="quiet"><span data-l="en">You need the game in version <b data-v="game"></b> and about <span data-v="space"></span> of free space.</span><span data-l="de">Du brauchst das Spiel in Version <b data-v="game"></b> und etwa <span data-v="space"></span> freien Platz.</span></p>
+</div></li>
+<li><div>
+  <h2><span data-l="en">Unpack it into a new folder</span><span data-l="de">In einen neuen Ordner entpacken</span></h2>
+  <p class="user" hidden><label for="user"><span data-l="en">Your user name on this computer</span><span data-l="de">Dein Benutzername auf diesem Rechner</span></label> <input id="user" autocomplete="off" spellcheck="false" autocapitalize="off"></p>
+  <div class="copy"><code data-v="folder"></code><button type="button"></button></div>
+  <p><span data-l="en">Create this folder and unpack the whole ZIP into it. Afterwards it contains the folders <b>Mods</b> and <b>ModSync</b>. Your normal game and your own worlds stay as they are.</span><span data-l="de">Lege diesen Ordner an und entpacke die ganze ZIP hinein. Danach liegen darin die Ordner <b>Mods</b> und <b>ModSync</b>. Dein normales Spiel und deine eigenen Welten bleiben, wie sie sind.</span></p>
+</div></li>
+<li><div>
+  <h2><span data-l="en">Tell Steam to use the folder</span><span data-l="de">Steam den Ordner nennen</span></h2>
+  <p><span data-l="en">In Steam, right-click 7 Days to Die, choose <b>Properties</b> and paste this under <b>Launch options</b>.</span><span data-l="de">Klicke in Steam mit rechts auf 7 Days to Die, wähle <b>Eigenschaften</b> und füge das unter <b>Startoptionen</b> ein.</span></p>
+  <div class="copy"><code data-v="options"></code><button type="button"></button></div>
+  <p><span data-l="en">Start the game <b>without EAC</b>, the anti-cheat. With it, no mod loads. If Steam does not ask, set <b>Ask when starting game</b> in the same window.</span><span data-l="de">Starte das Spiel <b>ohne EAC</b>, den Cheat-Schutz. Mit ihm lädt keine Mod. Fragt Steam nicht danach, stelle im selben Fenster ein, dass es beim Start fragen soll.</span></p>
+</div></li>
+<li><div>
+  <h2><span data-l="en">Join</span><span data-l="de">Beitreten</span></h2>
+  <p><span data-l="en">Choose <b>Join a Game</b> and connect to the address of the server. The host gives you the password if there is one.</span><span data-l="de">Wähle <b>Spiel beitreten</b> und verbinde dich mit der Adresse des Servers. Gibt es ein Passwort, bekommst du es vom Betreiber.</span></p>
+  <p data-no-server><span data-l="en">Ask the host for the address.</span><span data-l="de">Die Adresse bekommst du vom Betreiber.</span></p>
+  <div class="copy" hidden><code data-v="server"></code><button type="button"></button></div>
+</div></li>
+<li><div>
+  <h2><span data-l="en">Accept the mods</span><span data-l="de">Die Mods annehmen</span></h2>
+  <p><span data-l="en">ModSync pauses the join and asks once: <span data-v="mods"></span> mods with <span data-v="size"></span>. Choose <b>Accept</b> or <b>Decline</b>. <b>All mods</b> shows the full list.</span><span data-l="de">ModSync hält das Beitreten an und fragt einmal: <span data-v="mods"></span> Mods mit <span data-v="size"></span>. Wähle <b>Annehmen</b> oder <b>Ablehnen</b>. <b>Alle Mods</b> zeigt die ganze Liste.</span></p>
+  <p><span data-l="en">After you accept, the game restarts by itself and joins again. If it does not, start it as usual and join once more.</span><span data-l="de">Nach dem Annehmen startet das Spiel von selbst neu und tritt wieder bei. Klappt das nicht, starte es wie gewohnt und tritt noch einmal bei.</span></p>
+  <p class="quiet"><span data-l="en">The first time, the game also loads the map. That can take several minutes.</span><span data-l="de">Beim ersten Mal lädt das Spiel auch die Karte. Das kann einige Minuten dauern.</span></p>
+</div></li>
+</ol>
+
+<section class="help">
+<details><summary><span data-l="en">There is an update</span><span data-l="de">Es gibt ein Update</span></summary>
+  <p><span data-l="en">Open <b>ModSync</b> in the main menu, choose <b>Updates</b> and then <b>Prepare update</b>. Choose <b>Copy launch options</b>, replace the old ones in Steam and start again. Keep the old folder, the new one lies inside it.</span><span data-l="de">Öffne <b>ModSync</b> im Hauptmenü, wähle <b>Updates</b> und dann <b>Update vorbereiten</b>. Wähle <b>Startoptionen kopieren</b>, ersetze die alten in Steam und starte neu. Behalte den alten Ordner, der neue liegt darin.</span></p></details>
+<details><summary><span data-l="en">I played here before</span><span data-l="de">Ich habe hier schon gespielt</span></summary>
+  <p><span data-l="en">Your character, bases and items are stored on the server and stay. Only the map you uncovered starts empty, because it lies in your old game folder.</span><span data-l="de">Dein Charakter, deine Basen und deine Sachen liegen auf dem Server und bleiben. Nur die aufgedeckte Karte beginnt leer, denn sie liegt in deinem alten Spielordner.</span></p></details>
+<details><summary><span data-l="en">I do not see ModSync in the menu</span><span data-l="de">ModSync fehlt im Menü</span></summary>
+  <p><span data-l="en">Either the game runs with EAC, or the launch options name another folder. The file <b>ModInfo.xml</b> has to lie in <b>Mods</b>, <b>ModSync</b>, right inside the folder from step 2. The launch options need the full path of that folder, without <b>~</b>.</span><span data-l="de">Entweder läuft das Spiel mit EAC, oder die Startoptionen nennen einen anderen Ordner. Die Datei <b>ModInfo.xml</b> muss unter <b>Mods</b>, <b>ModSync</b> direkt im Ordner aus Schritt 2 liegen. Die Startoptionen brauchen den vollen Pfad dieses Ordners, ohne <b>~</b>.</span></p></details>
+<details><summary><span data-l="en">I want to play without the mods</span><span data-l="de">Ich will ohne die Mods spielen</span></summary>
+  <p><span data-l="en">Remove the launch options in Steam. Paste them again for this server.</span><span data-l="de">Entferne die Startoptionen in Steam. Für diesen Server fügst du sie wieder ein.</span></p></details>
+</section>
+
+<section class="genuine">
+  <h2><span data-l="en">Check that the mods are genuine</span><span data-l="de">Prüfen, ob die Mods echt sind</span></h2>
+  <p><span data-l="en">Mods are programs. Every release is signed by <b data-v="publisher"></b>, and ModSync refuses files without that signature.</span><span data-l="de">Mods sind Programme. Jede Version ist von <b data-v="publisher"></b> signiert, und ModSync lehnt Dateien ohne diese Signatur ab.</span></p>
+  <h3><span data-l="en">Fingerprint of the signing key (SHA-256)</span><span data-l="de">Fingerabdruck des Signaturschlüssels (SHA-256)</span></h3>
+  <div class="copy"><code data-v="key"></code><button type="button"></button></div>
+  <p><span data-l="en">In the game, open <b>ModSync</b> and choose <b>Publisher</b>. The same value has to appear there after <b>Configured</b>. It stays the same with every update.</span><span data-l="de">Öffne im Spiel <b>ModSync</b> und wähle <b>Herausgeber</b>. Dort muss hinter <b>Konfiguriert</b> derselbe Wert stehen. Er bleibt bei jedem Update gleich.</span></p>
+  <h3><span data-l="en">SHA-256 of ModSync-Player.zip</span><span data-l="de">SHA-256 von ModSync-Player.zip</span></h3>
+  <div class="copy"><code data-v="sha256"></code><button type="button"></button></div>
+  <p><span data-l="en">To see the value of your download, open <span data-shell></span> in its folder and run this. Upper and lower case do not matter.</span><span data-l="de">Den Wert deines Downloads zeigt dieser Befehl, wenn du ihn im Ordner der Datei in <span data-shell></span> ausführst. Groß- und Kleinschreibung sind egal.</span></p>
+  <div class="copy"><code id="check"></code><button type="button"></button></div>
+  <p class="quiet"><span data-l="en">Compare both values with the ones the host sent you. Whoever could change this page could change the values on it too.</span><span data-l="de">Vergleiche beide Werte mit denen, die dir der Betreiber geschickt hat. Wer diese Seite ändern könnte, könnte auch die Werte darauf ändern.</span></p>
+</section>
+</main>
+<script>
+const page = document.documentElement, tongue = document.getElementById('lang');
+const say = (en, de) => page.lang === 'de' ? de : en;
+function speak(lang) {
+  page.lang = lang;
+  tongue.textContent = say('Deutsch', 'English');
+  document.title = say('Join the server', 'So kommst du auf den Server');
+  for (const b of document.querySelectorAll('.copy button')) b.textContent = say('Copy', 'Kopieren');
+}
+tongue.onclick = () => { speak(say('de', 'en')); steps(); };
+speak((navigator.language || 'en').startsWith('de') ? 'de' : 'en');
+
+for (const b of document.querySelectorAll('.copy button')) b.onclick = () => {
+  // The clipboard of the browser needs https, and the dashboard has none.
+  const text = b.parentElement.querySelector('code'), range = document.createRange(), chosen = getSelection();
+  range.selectNodeContents(text);
+  chosen.removeAllRanges();
+  chosen.addRange(range);
+  const done = document.execCommand('copy');
+  b.textContent = done ? say('Copied', 'Kopiert') : say('Press Ctrl+C', 'Strg+C drücken');
+  setTimeout(() => b.textContent = say('Copy', 'Kopieren'), 1800);
+};
+
+const systems = {
+  win: { shell: 'PowerShell', check: 'Get-FileHash .\\ModSync-Player.zip' },
+  linux: { home: '/home/', shell: 'Terminal', check: 'sha256sum ModSync-Player.zip' },
+  mac: { home: '/Users/', shell: 'Terminal', check: 'shasum -a 256 ModSync-Player.zip' }
+};
+const user = document.getElementById('user');
+let system = /mac/i.test(navigator.platform) ? 'mac' : /linux/i.test(navigator.platform) && !/android/i.test(navigator.userAgent) ? 'linux' : 'win';
+let windowsFolder = 'C:\\7DTD-Friends';
+function steps() {
+  const chosen = systems[system];
+  // The game needs the whole path. It understands neither ~ nor $HOME.
+  const folder = chosen.home ? chosen.home + (user.value.trim() || say('<name>', '<Name>')) + '/7DTD-Friends' : windowsFolder;
+  document.querySelector('[data-v=folder]').textContent = folder;
+  document.querySelector('[data-v=options]').textContent = `-UserDataFolder="${folder}" -PlayerPrefsFile=true`;
+  document.getElementById('check').textContent = chosen.check;
+  document.querySelector('.user').hidden = !chosen.home;
+  for (const spot of document.querySelectorAll('[data-shell]')) spot.textContent = chosen.shell;
+  for (const b of document.querySelectorAll('[data-os]')) b.setAttribute('aria-pressed', b.dataset.os === system);
+}
+for (const b of document.querySelectorAll('[data-os]')) b.onclick = () => { system = b.dataset.os; steps(); };
+user.oninput = steps;
+steps();
+
+const missing = () => {
+  document.getElementById('wait').hidden = false;
+  document.querySelector('[data-zip]').hidden = true;
+  document.querySelector('.genuine').hidden = true;
+};
+fetch('join.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(join => {
+  windowsFolder = join.folder || windowsFolder;
+  delete join.folder;
+  steps();
+  for (const spot of document.querySelectorAll('[data-v]')) if (join[spot.dataset.v]) spot.textContent = join[spot.dataset.v];
+  // Only a real web address, never a script.
+  if (!/^https:\/\//.test(join.zip || '')) return missing();
+  document.querySelector('[data-zip]').href = join.zip;
+}).catch(missing);
+
+// The dashboard knows the port of the game, and the visitor already uses the name of the server.
+fetch('/api/serverinfo').then(r => r.ok ? r.json() : Promise.reject()).then(info => {
+  const port = info.data.find(entry => entry.name === 'Port').value;
+  if (!(port > 0)) return;
+  const spot = document.querySelector('[data-v=server]');
+  spot.textContent = location.hostname + ':' + port;
+  spot.parentElement.hidden = false;
+  document.querySelector('[data-no-server]').hidden = true;
+}).catch(() => {});
+</script>
+</body>
+</html>
+{
+  "game": "V3.50 b16",
+  "folder": "C:\\7DTD-Friends",
+  "space": "1 GB",
+  "release": "0.1.1",
+  "zip": "https://7-days-to-die-next-gen.github.io/ModSync-Player.zip",
+  "sha256": "26fdf0247cde01904e31a8ec9e2c1a61a30de71338743757c88cfdb6c500ea35",
+  "mods": "118",
+  "size": "126 MB",
+  "publisher": "Avolicious",
+  "key": "13cdf6a5a44eac84dc24212ff5a21061f521430ee7116e289c027a324e530ca0"
+}

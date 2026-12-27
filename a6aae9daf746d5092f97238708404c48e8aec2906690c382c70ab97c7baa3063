@@ -1,0 +1,80 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+iaSecondShiftName,quests,Quest,,,,Second Shift,,Spätschicht,,,,,,,,,,,
+iaSecondShiftOffer,quests,Quest,,,,[DECEA3]Mod · Industrial Age · Salvage[-]\n\nMy salvage crew needs a clear site. Clear the marked building and come back for your pick of the workshop stock.,,[DECEA3]Mod · Industrial Age · Salvage[-]\n\nMein Bergungstrupp braucht einen sicheren Einsatzort. Räume das markierte Gebäude und such dir danach etwas aus dem Werkstattlager aus.,,,,,,,,,,,
+iaColdStartName,quests,Quest,,,,Cold Start,,Kaltstart,,,,,,,,,,,
+iaColdStartOffer,quests,Quest,,,,[DECEA3]Mod · Industrial Age · Salvage[-]\n\nMy pump crew is working in the dark. Start at the rally point from 22:00 to 00:59. Restart the generators and clear the place. Come back for your pick of the spare parts.,,[DECEA3]Mod · Industrial Age · Salvage[-]\n\nMeine Pumpencrew sitzt im Dunkeln. Starte am Sammelpunkt zwischen 22:00 und 00:59 Uhr. Wirf die Generatoren an und räume das Gebäude. Such dir danach Ersatzteile aus.,,,,,,,,,,,
+iaLostFreightName,quests,Quest,,,,Lost Freight,,Verlorene Fracht,,,,,,,,,,,
+iaLostFreightOffer,quests,Quest,,,,[DECEA3]Mod · Industrial Age · Salvage[-]\n\nOur driver made it back on foot. The shipment is still out there. Start at the rally point and bring me the White River Supplies from the marked satchel. You can pick something from the motor pool.,,[DECEA3]Mod · Industrial Age · Salvage[-]\n\nUnser Fahrer kam zu Fuß zurück. Die Ladung liegt noch da draußen. Starte am Sammelpunkt. In der markierten Tasche findest du die Vorräte aus White River. Bring sie mir und such dir etwas aus dem Fuhrpark aus.,,,,,,,,,,,
+wiki_Salvage_title,UI,Wiki,,,,Salvage jobs,,Bergungsaufträge,,,,,,,,,,,
+wiki_Salvage,UI,Wiki,,,,Three trader jobs that pay in workshop parts instead of weapons.,,"Drei Händleraufträge, die Werkstattteile statt Waffen bringen.",,,,,,,,,,,
+wiki_Salvage_text,UI,Wiki,,,,"# The jobs\n- Cold Start, tier 4: start between 22:00 and 00:59, restart the generators and clear the site.\n- Lost Freight, tier 5: bring back the supplies from the marked satchel. Clearing is optional.\n- Second Shift, tier 6: clear the marked building.\n# The reward\nYou choose one of five sets, for example electrical parts, short iron pipes, oil, a wheel or two radiators. Decide what you want to build before you go.\nThe trader chooses which jobs are on offer. You can share them with your party.",,"# Die Aufträge\n- Kaltstart, Stufe 4: Beginne zwischen 22:00 und 00:59 Uhr, starte die Generatoren und räume den Ort.\n- Verlorene Fracht, Stufe 5: Hol die Vorräte aus der markierten Tasche zurück. Räumen musst du nicht.\n- Spätschicht, Stufe 6: Räume das markierte Gebäude.\n# Die Belohnung\nDu wählst eines von fünf Paketen, zum Beispiel elektrische Teile, kurze Eisenrohre, Öl, ein Rad oder zwei Kühler. Überlege vorher, was du bauen willst.\nWelche Aufträge es gibt, bestimmt der Händler. Du kannst sie mit deiner Gruppe teilen.",,,,,,,,,,,
+wiki_Salvage_info,UI,Wiki,,,,"section=industry;order=31;see=Contracts,SalvageBags,Condenser",,,,,,,,,,,,,
+<configs>
+<insertBefore xpath="/quests/quest_list[1]">
+<quest id="ia_second_shift" template="tier1_clear">
+<variable name="name" value="iaSecondShiftName"/>
+<variable name="offer" value="iaSecondShiftOffer"/>
+<variable name="difficulty" value="6"/>
+<variable name="poi_tier" value="5"/>
+<variable name="biome_filter_type" value="AnyBiome"/>
+<variable name="biome_filter" value=""/>
+<variable name="extra_tags" value=""/>
+<reward type="Exp" value="16000"/>
+<reward type="Item" id="casinoCoin" value="1800"/>
+<reward type="Item" id="resourceRadiator" value="2" ischosen="true" isfixed="true"/>
+<reward type="Item" id="resourceMechanicalParts" value="10" ischosen="true" isfixed="true"/>
+<reward type="Item" id="resourceElectricParts" value="10" ischosen="true" isfixed="true"/>
+<reward type="Item" id="resourceMetalPipe" value="12" ischosen="true" isfixed="true"/>
+<reward type="Item" id="resourceForgedSteel" value="5" ischosen="true" isfixed="true"/>
+</quest>
+</insertBefore>
+<append xpath="/quests/quest_list[(@id='trader_rekt_quests' or @id='trader_jen_quests' or @id='trader_bob_quests' or @id='trader_hugh_quests' or @id='trader_joel_quests') and quest[@id='tier6_clear_infested'] and not(quest[@id='ia_second_shift'])]">
+<quest id="ia_second_shift"/>
+</append>
+<insertBefore xpath="/quests/quest_list[1][../quest[@id='tier2_restore_power'] and not(../quest[@id='ia_cold_start'])]">
+<quest id="ia_cold_start" template="tier2_restore_power">
+<variable name="name" value="iaColdStartName"/>
+<variable name="offer" value="iaColdStartOffer"/>
+<variable name="difficulty" value="4"/>
+<variable name="extra_tags" value=""/>
+<variable name="biome_filter_type" value="SameBiome"/>
+<reward type="Exp" value="8000"/>
+<reward type="Item" id="casinoCoin" value="1300"/>
+<reward type="Item" id="resourceElectricParts" value="12" ischosen="true" isfixed="true"/>
+<reward type="Item" id="resourceScrapPolymers" value="20" ischosen="true" isfixed="true"/>
+<reward type="Item" id="resourceForgedIron" value="18" ischosen="true" isfixed="true"/>
+<reward type="Item" id="resourceSpring" value="8" ischosen="true" isfixed="true"/>
+<reward type="Item" id="resourceForgedSteel" value="6" ischosen="true" isfixed="true"/>
+</quest>
+</insertBefore>
+<append xpath="/quests/quest_list[(@id='trader_rekt_quests' or @id='trader_jen_quests' or @id='trader_bob_quests' or @id='trader_hugh_quests' or @id='trader_joel_quests') and quest[@id='tier4_restore_power'] and ../quest[@id='ia_cold_start'] and not(quest[@id='ia_cold_start'])]">
+<quest id="ia_cold_start"/>
+</append>
+<insertBefore xpath="/quests/quest_list[1][../quest[@id='tier1_fetch'] and not(../quest[@id='ia_lost_freight'])]">
+<quest id="ia_lost_freight" template="tier1_fetch">
+<variable name="name" value="iaLostFreightName"/>
+<variable name="offer" value="iaLostFreightOffer"/>
+<variable name="difficulty" value="5"/>
+<variable name="extra_tags" value=""/>
+<variable name="biome_filter_type" value="AnyBiome"/>
+<variable name="biome_filter" value=""/>
+<reward type="Exp" value="11000"/>
+<reward type="Item" id="casinoCoin" value="900"/>
+<reward type="Item" id="resourceMechanicalParts" value="12" ischosen="true" isfixed="true"/>
+<reward type="Item" id="resourceMetalPipe" value="16" ischosen="true" isfixed="true"/>
+<reward type="Item" id="resourceDuctTape" value="16" ischosen="true" isfixed="true"/>
+<reward type="Item" id="resourceOil" value="4" ischosen="true" isfixed="true"/>
+<reward type="Item" id="vehicleWheels" value="1" ischosen="true" isfixed="true"/>
+</quest>
+</insertBefore>
+<append xpath="/quests/quest_list[(@id='trader_rekt_quests' or @id='trader_jen_quests' or @id='trader_bob_quests' or @id='trader_hugh_quests' or @id='trader_joel_quests') and quest[@id='tier5_fetch_clear'] and ../quest[@id='ia_lost_freight'] and not(quest[@id='ia_lost_freight'])]">
+<quest id="ia_lost_freight"/>
+</append>
+</configs>
+<xml>
+<Name value="IndustrialAgeSalvage"/>
+<DisplayName value="Industrial Age • Salvage"/>
+<Version value="0.2.0"/>
+<Description value="Three trader jobs for workshop parts. Restore power at Tier 4, recover lost freight at Tier 5 or clear a site at Tier 6."/>
+<Author value="Avolicious"/>
+</xml>

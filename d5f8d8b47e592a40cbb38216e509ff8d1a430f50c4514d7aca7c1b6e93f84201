@@ -1,0 +1,60 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+buffAlpineFrontierThinAirName,buffs,Buff,,,,Thin Air,,Dünne Luft,,,,,,,,,,,
+buffAlpineFrontierThinAirDesc,buffs,Buff,,,,Take the switchbacks at a walk. Stamina recovery is 15% slower and costs 25% more food. Coffee or Blackstrap Coffee prevents the extra hunger. Descend to catch your breath.,,Geh die Serpentinen langsam an. Deine Ausdauer regeneriert sich 15 % langsamer und verbraucht dabei 25 % mehr Nahrung. Kaffee oder Melasse-Kaffee verhindert den Mehrverbrauch. Steig ab und hol Luft.,,,,,,,,,,,
+buffAlpineFrontierWhiteoutName,buffs,Buff,,,,Exposed Ridge,,Eisiger Grat,,,,,,,,,,,
+buffAlpineFrontierWhiteoutDesc,buffs,Buff,,,,The wind cuts through your gear. Cold resistance −12. Run speed −12%. Stamina recovery is 30% slower and costs 50% more food. Coffee or Blackstrap Coffee prevents the extra hunger. Head downhill to warm up.,,Der Wind pfeift durch deine Kleidung. Kälteresistenz −12. Lauftempo −12 %. Deine Ausdauer regeneriert sich 30 % langsamer und verbraucht dabei 50 % mehr Nahrung. Kaffee oder Melasse-Kaffee verhindert den Mehrverbrauch. Steig ins Tal ab.,,,,,,,,,,,
+buffAlpineFrontierSummitName,buffs,Buff,,,,Second Wind,,Zweiter Atem,,,,,,,,,,,
+buffAlpineFrontierSummitDesc,buffs,Buff,,,,You reached the summit on foot. For 10 minutes you gain +30% stamina recovery and +12 cold resistance. Earn 10% more XP. Snowstorms are still dangerous.,,Du hast den Gipfel zu Fuß erreicht. Für 10 Minuten erhältst du +30 % Ausdauerregeneration und +12 Kälteresistenz. Du verdienst 10 % mehr EP. Schneestürme bleiben gefährlich.,,,,,,,,,,,
+buffAlpineFrontierSummitTooltip,buffs,Buff,,,,Summit reached. Second Wind grants +10% XP for 10 minutes.,,Gipfel erreicht. Zweiter Atem gewährt 10 Minuten lang +10 % EP.,,,,,,,,,,,
+alpineFrontierJoin,buffs,Buff,,,,Mountain trail {0}. Start on the east slope and head north on foot.,,Bergpfad {0}. Starte am Osthang und geh zu Fuß nach Norden.,,,,,,,,,,,
+alpineFrontierStart,buffs,Buff,,,,Foothill reached. Follow the trail north on foot to the middle and upper slopes.,,Bergfuß erreicht. Folge dem Weg zu Fuß nach Norden über den Mittelhang zum oberen Hang.,,,,,,,,,,,
+alpineFrontierMiddle,buffs,Buff,,,,Middle slope reached. Keep climbing on foot.,,Mittelhang erreicht. Steig zu Fuß weiter auf.,,,,,,,,,,,
+alpineFrontierHigh,buffs,Buff,,,,Upper slope reached. Follow the ridge to the summit on foot.,,Oberen Hang erreicht. Folge dem Grat zu Fuß bis zum Gipfel.,,,,,,,,,,,
+alpineFrontierReturn,buffs,Buff,,,,For the summit reward start again on foot at the base of the mountain.,,Für die Gipfelbelohnung musst du unten am Berg erneut zu Fuß starten.,,,,,,,,,,,
+wiki_Alpine_title,UI,Wiki,,,,Mountain climb,,Gipfeltour,,,,,,,,,,,
+wiki_Alpine,UI,Wiki,,,,"Climb the mountain trail on foot. Thin air and whiteout wait on the way, and a bonus at the top.",,"Steige zu Fuß auf den Berg. Unterwegs warten dünne Luft und Schneesturm, oben ein Bonus.",,,,,,,,,,,
+wiki_Alpine_text,UI,Wiki,,,,"# The way up\n1. Start at the foothill on the east slope and head north on foot.\n2. Middle slope, thin air: you recover stamina 15% slower and get hungry faster.\n3. Upper ridge, whiteout: colder, slower and even less stamina.\n4. Reach the summit on foot.\nCoffee prevents the extra hunger. Wear warm clothes.\n# The reward\nSecond Wind lasts 10 minutes: +30% stamina recovery, +12 cold resistance and +10% experience. To earn it again, start at the bottom.",,"# Der Weg nach oben\n1. Beginne am Fuß des Osthangs und geh zu Fuß nach Norden.\n2. Mittlerer Hang, dünne Luft: Deine Ausdauer kommt 15% langsamer zurück und du wirst schneller hungrig.\n3. Oberer Grat, Schneesturm: kälter, langsamer und noch weniger Ausdauer.\n4. Erreiche den Gipfel zu Fuß.\nKaffee verhindert den zusätzlichen Hunger. Zieh dich warm an.\n# Die Belohnung\nZweiter Atem hält 10 Minuten: +30% Ausdauerregeneration, +12 Kälteschutz und +10% Erfahrung. Für die nächste Belohnung beginnst du wieder unten.",,,,,,,,,,,
+wiki_Alpine_info,UI,Wiki,,,,"section=world;order=30;see=FrontierLands,WeatherRadio",,,,,,,,,,,,,
+<configs>
+<append xpath="/buffs">
+<buff name="buffAlpineFrontierThinAir" name_key="buffAlpineFrontierThinAirName" description_key="buffAlpineFrontierThinAirDesc" icon="ui_game_symbol_oxygen" icon_color="244,192,96">
+<stack_type value="replace"/>
+<duration value="12"/>
+<effect_group>
+<passive_effect name="StaminaChangeOT" operation="perc_subtract" value="0.15"/>
+<passive_effect name="FoodLossPerStaminaPointGained" operation="perc_add" value="0.25">
+<requirement name="!HasBuff" buff="buffCoffee,buffBlackStrapCoffee"/>
+</passive_effect>
+</effect_group>
+</buff>
+<buff name="buffAlpineFrontierWhiteout" name_key="buffAlpineFrontierWhiteoutName" description_key="buffAlpineFrontierWhiteoutDesc" icon="ui_game_symbol_cold" icon_color="119,200,255">
+<stack_type value="replace"/>
+<duration value="12"/>
+<effect_group>
+<passive_effect name="StaminaChangeOT" operation="perc_subtract" value="0.30"/>
+<passive_effect name="RunSpeed" operation="perc_subtract" value="0.12"/>
+<passive_effect name="HypothermalResist" operation="base_subtract" value="12"/>
+<passive_effect name="FoodLossPerStaminaPointGained" operation="perc_add" value="0.50">
+<requirement name="!HasBuff" buff="buffCoffee,buffBlackStrapCoffee"/>
+</passive_effect>
+</effect_group>
+</buff>
+<buff name="buffAlpineFrontierSummit" name_key="buffAlpineFrontierSummitName" description_key="buffAlpineFrontierSummitDesc" tooltip_key="buffAlpineFrontierSummitTooltip" icon="ui_game_symbol_run" icon_color="155,225,137">
+<stack_type value="replace"/>
+<duration value="600"/>
+<effect_group>
+<passive_effect name="StaminaChangeOT" operation="perc_add" value="0.30"/>
+<passive_effect name="HypothermalResist" operation="base_add" value="12"/>
+<passive_effect name="PlayerExpGain" operation="perc_add" value="0.10"/>
+</effect_group>
+</buff>
+</append>
+</configs>
+<xml>
+<Name value="AlpineFrontier"/>
+<DisplayName value="Alpine Frontier"/>
+<Version value="0.1.0"/>
+<Description value="Climb from the foothill through thin air and whiteout to earn a temporary summit benefit."/>
+<Author value="Avolicious"/>
+<SkipWithAntiCheat value="true"/>
+</xml>
