@@ -1,0 +1,124 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+iaPracticeHint,buffs,Tooltip,,,,"Practice with cornmeal, duct tape, first aid bandages or storage crates. After 3, 10 and 25 crafts, that recipe takes 5%, 10% and 15% less base time.",,"Übe mit Maismehl, Klebeband, Erste-Hilfe-Verbänden oder Lagerkisten. Nach 3, 10 und 25 Herstellungsdurchgängen sinkt die Grundzeit des jeweiligen Rezepts um 5 %, 10 % und 15 %.",,,,,,,,,,,
+wiki_Practice_title,UI,Wiki,,,,Workshop practice,,Übung macht schneller,,,,,,,,,,,
+wiki_Practice,UI,Wiki,,,,"Make the same thing often and it takes less time, up to 15%.",,"Stelle dasselbe oft her und es dauert weniger lang, bis zu 15%.",,,,,,,,,,,
+wiki_Practice_text,UI,Wiki,,,,"# Steps\n- After 3 finished crafts: 5% faster\n- After 10: 10% faster\n- After 25: 15% faster\n# What counts\nCornmeal, duct tape, first aid bandages and storage crates of wood, iron and steel. Each is practiced on its own. With Motor Works, repairing your vehicles also speeds up crafting their spare parts.\nStart a new job to see the shorter time. The number belongs to you, not to the workbench.",,"# Stufen\n- Nach 3 fertigen Stücken: 5% schneller\n- Nach 10: 10% schneller\n- Nach 25: 15% schneller\n# Was zählt\nMaismehl, Klebeband, Erste-Hilfe-Verbände und Lagerkisten aus Holz, Eisen und Stahl. Jedes übst du für sich. Mit Motor Works zählt auch das Reparieren deiner Fahrzeuge und beschleunigt die Herstellung ihrer Ersatzteile.\nBeginne einen neuen Auftrag, um die kürzere Zeit zu sehen. Die Übung gehört dir und nicht der Werkbank.",,,,,,,,,,,
+wiki_Practice_info,UI,Wiki,,,,"section=start;order=7;see=Mastery,MotorWorks,Unlocks",,,,,,,,,,,,,
+<configs>
+<append xpath="/buffs/buff[@name='buffStatusCheck01']">
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_foodCornMeal" operation="GTE" value="3"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeCornmeal"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_foodCornMeal" operation="GTE" value="10"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeCornmeal"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_foodCornMeal" operation="GTE" value="25"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeCornmeal"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_resourceDuctTape" operation="GTE" value="3"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeTape"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_resourceDuctTape" operation="GTE" value="10"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeTape"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_resourceDuctTape" operation="GTE" value="25"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeTape"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_medicalFirstAidBandage" operation="GTE" value="3"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeFirstAid"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_medicalFirstAidBandage" operation="GTE" value="10"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeFirstAid"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_medicalFirstAidBandage" operation="GTE" value="25"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeFirstAid"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_cntWoodWritableCrate" operation="GTE" value="3"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeWoodCrate"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_cntWoodWritableCrate" operation="GTE" value="10"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeWoodCrate"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_cntWoodWritableCrate" operation="GTE" value="25"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeWoodCrate"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_cntIronWritableCrate" operation="GTE" value="3"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeIronCrate"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_cntIronWritableCrate" operation="GTE" value="10"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeIronCrate"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_cntIronWritableCrate" operation="GTE" value="25"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeIronCrate"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_cntSteelWritableCrate" operation="GTE" value="3"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeSteelCrate"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_cntSteelWritableCrate" operation="GTE" value="10"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeSteelCrate"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="_craftCount_cntSteelWritableCrate" operation="GTE" value="25"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeSteelCrate"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="iaMechanic" operation="GTE" value="300"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeMechanic"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="iaMechanic" operation="GTE" value="1000"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeMechanic"/>
+</effect_group>
+<effect_group>
+<requirement name="CVarCompare" cvar="iaMechanic" operation="GTE" value="2500"/>
+<passive_effect name="CraftingTime" operation="perc_add" value="-0.05" tags="iaPracticeMechanic"/>
+</effect_group>
+</append>
+</configs>
+<configs>
+<append xpath="/entity_classes/entity_class[@name='playerMale']">
+<effect_group>
+<requirement name="IsLocalPlayer"/>
+<requirement name="CVarCompare" cvar="$iaPracticeInfoSeen" operation="LT" value="1"/>
+<triggered_effect trigger="onSelfEnteredGame" action="ShowToolbeltMessage" message_key="iaPracticeHint"/>
+<triggered_effect trigger="onSelfEnteredGame" action="ModifyCVar" cvar="$iaPracticeInfoSeen" operation="set" value="1"/>
+</effect_group>
+</append>
+</configs>
+<configs>
+<append xpath="/recipes/recipe[@name='foodCornMeal' and not(@craft_area)]/@tags">,iaPracticeCornmeal</append>
+<append xpath="/recipes/recipe[@name='resourceDuctTape' and not(@craft_area)]/@tags">,iaPracticeTape</append>
+<append xpath="/recipes/recipe[@name='medicalFirstAidBandage' and not(@craft_area)]/@tags">,iaPracticeFirstAid</append>
+<append xpath="/recipes/recipe[@name='cntWoodWritableCrate' and not(@craft_area)]/@tags">,iaPracticeWoodCrate</append>
+<append xpath="/recipes/recipe[@name='cntIronWritableCrate' and not(@craft_area)]/@tags">,iaPracticeIronCrate</append>
+<append xpath="/recipes/recipe[@name='cntSteelWritableCrate' and not(@craft_area)]/@tags">,iaPracticeSteelCrate</append>
+<conditional>
+<if cond="mod_loaded('IndustrialAgeMotorWorks')">
+<append xpath="/recipes/recipe[@name='iaRadiatorCore' or @name='iaDriveBelt' or @name='iaInjectorSet']/@tags">,iaPracticeMechanic</append>
+</if>
+</conditional>
+</configs>
+<xml>
+<Name value="IndustrialAgePractice"/>
+<DisplayName value="Industrial Age • Workshop Practice"/>
+<Version value="0.2.1"/>
+<Description value="Practice six personal handcrafts and Hauler repairs to shorten later jobs of the same kind."/>
+<Author value="Avolicious"/>
+</xml>

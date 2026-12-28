@@ -1,0 +1,4504 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+lwTraveller,entityclasses,Entity,,,,Traveller,,Reisender,,,,,,,,,,,
+lwTravellerF,entityclasses,Entity,,,,Traveller,,Reisende,,,,,,,,,,,
+entitycommand_lwTalk,UI,LivingWorld,,,,What have you seen?,,Was hast du gesehen?,,,,,,,,,,,
+entitycommand_lwSwap,UI,LivingWorld,,,,Swap,,Tauschen,,,,,,,,,,,
+lwMeet,UI,LivingWorld,,,,{0} Talk to {1},,{0} Mit {1} reden,,,,,,,,,,,
+lwOffer,UI,LivingWorld,,,,"Wants {0} x {1}, gives {2} x {3}",,"Will {0} x {1}, gibt {2} x {3}",,,,,,,,,,,
+lwSwapMissing,UI,LivingWorld,,,,You do not have that with you. {0},,Das hast du nicht dabei. {0},,,,,,,,,,,
+lwSwapped,UI,LivingWorld,,,,A fair swap.,,Ein fairer Tausch.,,,,,,,,,,,
+lwWaves,UI,LivingWorld,,,,{0} saw you help. Go over and talk.,,{0} hat deine Hilfe gesehen. Geh hin und rede.,,,,,,,,,,,
+lwSayHerd,UI,LivingWorld,,,,"Saw animals, a whole herd, about {0} m {1} from here.",,"Ich habe Tiere gesehen, eine ganze Herde, etwa {0} m {1} von hier.",,,,,,,,,,,
+lwSayConvoy,UI,LivingWorld,,,,"Bandits with a truck, about {0} m {1}. I stayed off the road.",,"Banditen mit einem Laster, etwa {0} m {1}. Ich bin von der StraÃŸe weggeblieben.",,,,,,,,,,,
+lwSayTrader,UI,LivingWorld,,,,The next trader? About {0} m {1}.,,Der nÃ¤chste HÃ¤ndler? Etwa {0} m {1}.,,,,,,,,,,,
+lwSayStorm,UI,LivingWorld,,,,"My knee says storm. {0} hours, no more.",,"Mein Knie sagt Sturm. In {0} Stunden, nicht spÃ¤ter.",,,,,,,,,,,
+lwSayThanks,UI,LivingWorld,,,,Thank you. I would not have made it alone. Take this.,,Danke. Allein hÃ¤tte ich das nicht geschafft. Nimm das hier.,,,,,,,,,,,
+lwSayTraded,UI,LivingWorld,,,,We already swapped. I have nothing else to spare.,,Wir haben schon getauscht. Mehr kann ich nicht abgeben.,,,,,,,,,,,
+lwSayChat0,UI,LivingWorld,,,,Quiet road today. I like it that way.,,Ruhige StraÃŸe heute. So mag ich das.,,,,,,,,,,,
+lwSayChat1,UI,LivingWorld,,,,I walk by day and make a fire at night. It keeps the cold off.,,Ich laufe am Tag und mache nachts ein Feuer. Das hÃ¤lt die KÃ¤lte ab.,,,,,,,,,,,
+lwSayChat2,UI,LivingWorld,,,,I had a house once. Now I have good shoes.,,Ich hatte mal ein Haus. Jetzt habe ich gute Schuhe.,,,,,,,,,,,
+lwSayChat3,UI,LivingWorld,,,,"Smoke in the evening? Somebody like me, most of the time.",,Rauch am Abend? Meistens jemand wie ich.,,,,,,,,,,,
+lwSayChat4,UI,LivingWorld,,,,"If the deer run, I look where they came from.",,"Wenn die Hirsche rennen, schaue ich, woher sie kommen.",,,,,,,,,,,
+lwSayChat5,UI,LivingWorld,,,,Do not mind me. I am gone before you know it.,,Lass dich nicht stÃ¶ren. Ich bin gleich wieder weg.,,,,,,,,,,,
+lwSayChat6,UI,LivingWorld,,,,Not now!,,Nicht jetzt!,,,,,,,,,,,
+lwWay0,UI,LivingWorld,,,,to the north,,nÃ¶rdlich,,,,,,,,,,,
+lwWay1,UI,LivingWorld,,,,to the northeast,,nordÃ¶stlich,,,,,,,,,,,
+lwWay2,UI,LivingWorld,,,,to the east,,Ã¶stlich,,,,,,,,,,,
+lwWay3,UI,LivingWorld,,,,to the southeast,,sÃ¼dÃ¶stlich,,,,,,,,,,,
+lwWay4,UI,LivingWorld,,,,to the south,,sÃ¼dlich,,,,,,,,,,,
+lwWay5,UI,LivingWorld,,,,to the southwest,,sÃ¼dwestlich,,,,,,,,,,,
+lwWay6,UI,LivingWorld,,,,to the west,,westlich,,,,,,,,,,,
+lwWay7,UI,LivingWorld,,,,to the northwest,,nordwestlich,,,,,,,,,,,
+wiki_LivingWorld_title,UI,Wiki,,,,Herds and travellers,,Herden und Reisende,,,,,,,,,,,
+wiki_LivingWorld,UI,Wiki,,,,"Animals live in herds, people walk the roads, and smoke in the distance is a real fire.",,"Tiere leben in Herden, Menschen ziehen Ã¼ber die StraÃŸen, und Rauch in der Ferne ist ein echtes Feuer.",,,,,,,,,,,
+wiki_LivingWorld_text,UI,Wiki,,,,"# Herds\n- Deer walk in groups. They graze, move on, drink in the morning and evening if there is water, and rest at noon and at night.\n- If one of them gets scared, all of them run the same way. A shot scares the whole herd.\n- Later in the game wolves, coyotes or a mountain lion may follow a herd and hunt it. They hunt you too.\n- Nothing grazes in the wasteland.\n# Travellers\n- Now and then somebody walks along a road by day, alone or with a friend. They mean no harm, and you cannot hurt them.\n- Hold the use key to ask what they have seen. A herd, a bandit truck, a storm or a trader: what they say is true.\n- Each of them swaps one thing with you. You read the offer when you look at them.\n- In the evening they make a fire beside the road and leave it in the morning.\n# Signs in the distance\n- Smoke in the evening means that a fire burns there. Go and look.\n- Shots far away are travellers with zombies after them. Kill one of the zombies, then talk to them: they thank you with something useful.\n- If nobody helps, you may only find a bag. Cold ashes stay for three days.\n# How often\nBoth have a row of their own in the world rules.",,"# Herden\n- Hirsche ziehen in Gruppen. Sie grasen, ziehen weiter, trinken morgens und abends, wenn es Wasser gibt, und ruhen mittags und nachts.\n- Erschrickt einer, rennen alle in dieselbe Richtung. Ein Schuss verscheucht die ganze Herde.\n- SpÃ¤ter im Spiel folgen manchmal WÃ¶lfe, Kojoten oder ein Puma einer Herde und jagen sie. Dich jagen sie auch.\n- Im Ã–dland grast nichts.\n# Reisende\n- Ab und zu lÃ¤uft am Tag jemand eine StraÃŸe entlang, allein oder zu zweit. Sie tun dir nichts, und du kannst sie nicht verletzen.\n- Halte die Benutzen-Taste und frage, was sie gesehen haben. Eine Herde, ein Banditenlaster, ein Sturm oder ein HÃ¤ndler: Was sie sagen, stimmt.\n- Jeder tauscht einmal mit dir. Das Angebot liest du, wenn du sie ansiehst.\n- Abends machen sie neben der StraÃŸe ein Feuer, morgens ziehen sie weiter.\n# Zeichen in der Ferne\n- Rauch am Abend heiÃŸt, dass dort ein Feuer brennt. Geh hin und sieh nach.\n- SchÃ¼sse in der Ferne sind Reisende, hinter denen Zombies her sind. TÃ¶te einen der Zombies und rede dann mit ihnen: Sie danken dir mit etwas NÃ¼tzlichem.\n- Hilft niemand, findest du vielleicht nur noch eine Tasche. Kalte Asche bleibt drei Tage liegen.\n# Wie oft\nBeide haben eine eigene Zeile in den Weltregeln.",,,,,,,,,,,
+wiki_LivingWorld_info,UI,Wiki,,,,"section=world;order=20;see=FrontierCreatures,Convoys,WorldRules",,,,,,,,,,,,,
+hint_lwTraveller_look,UI,Wiki,,,,Hold the use key to ask what they have seen or to swap something. What travellers say is true.,,"Halte die Benutzen-Taste, um zu fragen, was sie gesehen haben, oder um zu tauschen. Was Reisende sagen, stimmt.",,,,,,,,,,,
+hint_lwTravellerF_look,UI,Wiki,,,,Hold the use key to ask what they have seen or to swap something. What travellers say is true.,,"Halte die Benutzen-Taste, um zu fragen, was sie gesehen haben, oder um zu tauschen. Was Reisende sagen, stimmt.",,,,,,,,,,,
+<configs>
+<append xpath="/entity_classes">
+<entity_class name="lwTraveller">
+<property name="UserSpawnType" value="None"/>
+<property name="Tags" value="entity,human,traveller"/>
+<property name="EntityFlags" value="none"/>
+<property name="Parent" value="NPC"/>
+<property name="Faction" value="none"/>
+<property name="IsEnemyEntity" value="false"/>
+<property name="ExperienceGain" value="0"/>
+<property name="LootDropProb" value="0"/>
+<property name="Class" value="LivingWorld.EntityTraveller, LivingWorld"/>
+<property name="NPCID" value="lwTraveller"/>
+<property name="Prefab" value="NPC"/>
+<property name="ModelType" value="Holdouts.Holdout, LivingWorld"/>
+<property name="AvatarController" value="Holdouts.AvatarHoldout, LivingWorld"/>
+<property name="RightHandJointName" value="RightWeapon"/>
+<property name="PhysicsBody" value="PlayerSDCS"/>
+<property name="HasRagdoll" value="true"/>
+<property name="RagdollOnDeathChance" value="1"/>
+<property name="IsMale" value="true"/>
+<property name="Mass" value="170"/>
+<property name="Weight" value="70"/>
+<property name="WalkType" value="7"/>
+<property name="SurfaceCategory" value="organic"/>
+<property name="ParticleOnDeath" value="blood_death"/>
+<property name="SoundHurt" value="player1painlg"/>
+<property name="SoundHurtSmall" value="player1painsm"/>
+<property name="SoundDeath" value="player1death"/>
+<property name="DismemberMultiplierHead" value="0"/>
+<property name="DismemberMultiplierArms" value="0"/>
+<property name="DismemberMultiplierLegs" value="0"/>
+<property name="LegCrippleScale" value="0"/>
+<property name="LegCrawlerThreshold" value="0"/>
+<property name="KnockdownProneDamageThreshold" value="0.6"/>
+<property name="KnockdownProneStunDuration" value="0.5,1.5"/>
+<property name="KnockdownProneRefillRate" value="0.045,0.045"/>
+<property name="KnockdownKneelDamageThreshold" value="0.45"/>
+<property name="KnockdownKneelStunDuration" value="0.5,1.5"/>
+<property name="KnockdownKneelRefillRate" value="0.045,0.045"/>
+<property name="LegsExplosionDamageMultiplier" value="1"/>
+<property name="ArmsExplosionDamageMultiplier" value="1"/>
+<property name="HeadExplosionDamageMultiplier" value="1"/>
+<property name="ChestExplosionDamageMultiplier" value="1"/>
+<property name="PainResistPerHit" value=".4"/>
+<property name="HandItem" value="meleeHandMaster,,lwPistol"/>
+<property name="MaxTurnSpeed" value="250"/>
+<property name="MoveSpeed" value="0.34"/>
+<property name="MoveSpeedAggro" value="0.8, 0.95"/>
+<property name="MoveSpeedPanic" value="0.9"/>
+<property name="SwimSpeed" value="1"/>
+<property name="SwimStrokeRate" value="1,1.5"/>
+<property name="CanClimbLadders" value="true"/>
+<property name="JumpMaxDistance" value="2, 2.5"/>
+<property name="MaxViewAngle" value="180"/>
+<property name="SightRange" value="30"/>
+<property name="SightLightThreshold" value="-2,150"/>
+<property name="LookAtAngle" value="60"/>
+<property name="AINoiseSeekDist" value="8"/>
+<property name="TimeStayAfterDeath" value="30"/>
+<property name="DeadBodyHitPoints" value="1000"/>
+<property name="HoldoutClothes" value="Scavenger,Lumberjack,Athletic,Farmer"/>
+<property name="HoldoutHats" value="Lumberjack,Athletic"/>
+<property name="HoldoutHatPercent" value="55"/>
+<property name="HoldoutGlovePercent" value="50"/>
+<effect_group name="Base Effects">
+<passive_effect name="HealthMax" operation="base_set" value="160"/>
+<passive_effect name="StaminaMax" operation="base_set" value="100"/>
+</effect_group>
+</entity_class>
+<entity_class name="lwTravellerF" extends="lwTraveller">
+<property name="UserSpawnType" value="None"/>
+<property name="Tags" value="entity,human,traveller"/>
+<property name="IsMale" value="false"/>
+<property name="SoundHurt" value="player2painlg"/>
+<property name="SoundHurtSmall" value="player2painsm"/>
+<property name="SoundDeath" value="player2death"/>
+</entity_class>
+</append>
+</configs>
+<configs>
+<append xpath="/items">
+<item name="lwRound">
+<property name="Tags" value="ammo"/>
+<property name="CreativeMode" value="None"/>
+<property name="HoldType" value="45"/>
+<property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
+<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+<property name="Material" value="Mbrass"/>
+<property name="Stacknumber" value="1"/>
+<property name="CustomIcon" value="ammo9mmBulletBall"/>
+<property name="SellableToTrader" value="false"/>
+<effect_group tiered="false">
+<passive_effect name="EntityDamage" operation="base_set" value="26"/>
+<passive_effect name="BlockDamage" operation="base_set" value="0"/>
+</effect_group>
+</item>
+<item name="lwPistol">
+<property name="Tags" value="weapon,ranged,gun,travellerGun"/>
+<property name="CreativeMode" value="None"/>
+<property name="HoldType" value="1"/>
+<property name="Meshfile" value="@:Other/Items/Weapons/Ranged/Pistol/PistolPrefab.prefab"/>
+<property name="Material" value="MHandGunParts"/>
+<property name="Stacknumber" value="1"/>
+<property name="CustomIcon" value="missingIcon"/>
+<property name="Candrop" value="false"/>
+<property name="SellableToTrader" value="false"/>
+<property class="Action0">
+<property name="Class" value="Ranged"/>
+<property name="Infinite_ammo" value="true"/>
+<property name="Magazine_items" value="lwRound"/>
+<property name="Sound_start" value="Pistol_Fire"/>
+<property name="Sound_repeat" value=""/>
+<property name="Sound_end" value=""/>
+<property name="Sound_empty" value="dryfire"/>
+<property name="AutoReload" value="false"/>
+<property name="Particles_muzzle_fire" value="gunfire_pistol"/>
+</property>
+<effect_group tiered="false">
+<passive_effect name="RoundsPerMinute" operation="base_set" value="100"/>
+<passive_effect name="BurstRoundCount" operation="base_set" value="0"/>
+<passive_effect name="InfiniteAmmo" operation="base_set" value="1"/>
+<passive_effect name="MagazineSize" operation="base_set" value="30"/>
+<passive_effect name="MaxRange" operation="base_set" value="50"/>
+<passive_effect name="DamageFalloffRange" operation="base_set" value="17"/>
+<passive_effect name="SpreadDegreesVertical" operation="base_set" value="3"/>
+<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="3"/>
+<passive_effect name="SpreadMultiplierHip" operation="base_set" value="1"/>
+<passive_effect name="SpreadMultiplierIdle" operation="base_set" value="1"/>
+<passive_effect name="SpreadMultiplierWalking" operation="base_set" value="1.4"/>
+<passive_effect name="SpreadMultiplierRunning" operation="base_set" value="2"/>
+<passive_effect name="SpreadMultiplierCrouching" operation="base_set" value="0.9"/>
+<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="1"/>
+<passive_effect name="WeaponHandling" operation="base_set" value="0.9"/>
+</effect_group>
+</item>
+</append>
+</configs>
+<configs>
+<append xpath="/npc">
+<npc_info id="lwTraveller" name="Traveller" name_key="lwTraveller" faction="none" stance="Neutral" quest_faction="0"/>
+</append>
+</configs>
+<configs>
+<append xpath="/quests/quest[@id='quest_whiteRiverCitizen1'][not(property[@name='return_to_quest_giver'])]">
+<property name="return_to_quest_giver" value="false"/>
+</append>
+</configs>
+MZ       ÿÿ  ¸       @                                   €   º ´	Í!¸LÍ!This program cannot be run in DOS mode.
+$       PE  L y‘3á        à " 0  †        V¤      À                                    `…                           ¤ O    À 0                   à    è£                                                              H           .text   ˆ„      †                   `.rsrc   0   À     ˆ             @  @.reloc      à     Œ             @  B                8¤     H     l. |u                                                        (>  
+*^(>  
+µ  %œ}  *:(>  
+}  *:(>  
+}  *:(>  
+}  *   0 \       }  }  }  }  }  }  }  }  	}  
+}  }  (?  
+*.Ğ	  (@  
+*{  *"}  *{  *"}  *{  *"}  *{  *"}  *{  *"}  *{  *"}  *{  *"}  *{  *"}  *{  *"}  *{  *"}  *{  *"}  *6(  şş*   0      (  
+Y5+*   0 D    r  poA  
+(  +-+
+r  poA  
+"š™™>"š™?(#  r3  poA  
+"š™™?"   @(#  rK  poA  
+Y5+-"33ó?+"  àA("  re  poA  
+"ÍÌL?("  {C  
+	{D  
+
+	{C  
+	{D  
+r{  poA  
+"  4B("  ir•  poA  
+"  €A("  Y5+	
+-+r¯  poA  
+"  €@("  irÏ  poA  
+"š™@("  s  *B,	(
+  1**   0 (      §   (E  
+ (F  
+,"    7"  zD1**0 J     ,oG  
+
+i.sH  
+*šoI  
+("  šoI  
+("  1sH  
+*sH  
+*  0 @     sJ  
+
+rë  poK  
+&rù  poK  
+&(%  ,	 oL  
+&}oL  
+&oM  
+*0     (N  
+r poK  
+&(  
+ ş  oM  
+oK  
+&r poK  
+&(
+  ş¸  oM  
+oK  
+&r' poK  
+&(  ş¸  oM  
+oK  
+&r9 poK  
+&(  ş¸  oM  
+oK  
+&rU poK  
+&(  ş¸  oM  
+oK  
+&rq poK  
+&(  ş¸  oM  
+oK  
+&r‹ poK  
+&(  ş¸  oM  
+oK  
+&r¥ poK  
+&(  ş¾  oM  
+oK  
+&r» poK  
+&(  ş¸  oM  
+oK  
+&rİ poK  
+&(  ş¾  oM  
+oK  
+&rù poK  
+&(  ş¸  oM  
+oK  
+&r poK  
+&(  ş¿  oM  
+oK  
+&r) poK  
+&(  ş¿  oM  
+oK  
+&*.('  ş*N.,o*  ***  0       (O  
+(  oP  
+ )UU¥Z(Q  
+{  oR  
+X )UU¥Z(S  
+{  oT  
+X )UU¥Z(S  
+{  oT  
+X )UU¥Z(S  
+{  oT  
+X )UU¥Z(S  
+{  oT  
+X )UU¥Z(S  
+{  oT  
+X )UU¥Z(S  
+{  oT  
+X )UU¥Z(U  
+{  oV  
+X )UU¥Z(S  
+{  oT  
+X )UU¥Z(U  
+{  oV  
+X )UU¥Z(S  
+{  oT  
+X*6u	  (*  *0 =      ;4  9,  (  o  (W  
+9  (Q  
+{  {  oX  
+9û   (S  
+{  {  oY  
+9à   (S  
+{  {  oY  
+9Å   (S  
+{  {  oY  
+9ª   (S  
+{  {  oY  
+9   (S  
+{  {  oY  
+,w(S  
+{  {  oY  
+,_(U  
+{  {  oZ  
+,G(S  
+{  {  oY  
+,/(U  
+{  {  oZ  
+,(S  
+{  {  oY  
+***s,  *   0 ‹       (?  
+{  }  {  }  {  }  {  }  {  }  {  }  {  }  {  }  {  }  {  }  {  }  * 0 a       (  T(
+  V(  V(  V(  V(  V(  V(  T	(  V
+(  T(  V*š}  }  {  o  }  (?  
+*{  *"}  *{  *"}  *{  *"}  **{  ş*  0 #    %(4  %
+(2  (0  {  3>{  Y}  {  "    6*(4  }  {  o  }  *--{  3
+(7  ,*}  {  o  }  *{  Y}  {  "    6
+{  ş*{  ,3+}  {  o  {  o  (8  }  *(7  ,*}  {  o  {  o  (8  }  * 0 ]     (0  {  o  1{  X
+}  {  o  /*}  (2  }  {  o  }  *JY{  o[  
+ZX*0   	  {\  
+(]  
+,*rA p{^  
+s_  
+€`  
+|  |   (a  
+(b  
+(c  
+{  od  
+
+{^  
+-rQ p+r{ p%}e  
+of  
+r¡ pog  
+{\  
+oh  
+(i  
+(j  
+ok  
+ol  
+(  +&ol  
+(  +}n  
+rµ p(o  
+rÃ pog  
+rá psp  
+}!  {!  od  
+oh  
+(q  
+-{r  
+{s  
+sB  (P  *0 E   
+  ¿  %œ
++‘rA ps_  
+€`  
+(b  
+&Xi2Û(a  
+(  +&*²(u  
+.{  (v  
+,{  (w  
+(x  
+*Ş{  (v  
+,"{  (y  
+{  (z  
+%-&+({  
+(|  
+*ZşsÓ %}  %}Ÿ *   0 X    (  +}~  
+(@  o  
+8Ò   o  
+{  
+(€  
+-	o  
+}  
+	o‚  
+-	oƒ  
+	o„  
+	rë po…  
+,={†  
+(€  
+,'	{†  
+o‡  
+(i  
+(ˆ  
+"   ?(‰  
+(Š  
+	o‹  
++I{Œ  
+(€  
+,<	o  
+{Œ  
+(v  
+,)	{Œ  
+o‡  
+%(  
+{Œ  
+o  
+(  
+(‘  
+	o’  
+o  
+:#ÿÿÿŞ
+,o  
+Ü(“  
+(”  
+{•  
+u  
+,oV  {  o  +,o—  
+(?  (u  
+-{  (w  
+*    äü 
+    0 /     (@  o  
+
++o  
+o˜  
+o  
+-ìŞ
+,o  
+Ü*     $ 
+    >şsÛ %}¤ *(™  
+*0 Ê    sš  
+}#  rı p}%  rı p}&  rı p}'  (?  
+{^  
+{›  
+şœ  
+s  
+(†  (“  
+»  %oj  ¢%ol  ¢%on  ¢%op  ¢+4	š,'(  
+%-&+{Ÿ  
+,(D  o   
+	X	i2Æop  ,op  (  
+%-&+{Ÿ  
++o`  -+{¡  
+ş/  oM  
+(”  }$  -+{¢  
+şş,0od  of  oh  	}%  }&  	}'  rA p{^  
+s_  
+%oZ  }£  
+%o\  }¤  
+%o^  }¥  
+%o`  }¦  
+%ob  }§  
+%od  }¨  
+%of  }©  
+%oh  }ª  
+}"  *{"  *{#  *{$  *{%  *{&  *{'  *  0 “    (C  €`  
+s«  
+%(¬  
+s­  
+o®  
+%(¯  
+s­  
+o®  
+%(°  
+s±  
+o®  
+
+(D  o²  
++\(³  
+(´  
+	(µ  
+-D	(´  
+(¶  
+-5{·  
+rÿ po¸  
+,	r	 po¹  
+-	s­  
++	sº  
+o®  
+(»  
+-›Şş   o  
+Ü(E  o¼  
+1%(½  
+r1 p(E  r? p(¾  
+sº  
+o®  
+(F  o¼  
+1%(¿  
+rM p(F  r? p(¾  
+sº  
+o®  
+(G  o¼  
+1%(À  
+ry p(G  r? p(¾  
+sº  
+o®  
+(H  o¼  
+1%(Á  
+r§ p(H  r? p(¾  
+sº  
+o®  
+*    N i·     (?  
+*b(  +}Â  
+(L  *2{Â  
+oÃ  
+*{Â  
+oÄ  
+Œ$  (€  
+,{Â  
+oÅ  
+*  0 C       ~*  sä oÆ  
+(Ç  
+~+  Y0*(Ç  
+€+  ~,  X%€,  (Q  (È  
+&*:sê %}² *  0 8    ~*  ~® %-&~­ şè sÉ  
+%€® oÊ  
+%-*&~*  ~¯ %-&~­ şé sÉ  
+%€¯ oÊ  
+
+-* {¨ (€  
+,8{« -{¨ {© o=  o  
+}« {« o  
+,İ–   ŞU»  %rÍ p¢%Ğ  (@  
+oË  
+oÌ  
+oÍ  
+¢%rÑ p¢%oÎ  
+oÏ  
+¢%r p¢(Ğ  
+(Ñ  
+Ş ~*  oÒ  
+&{ª oÓ  
++(Ô  
+oK  (Õ  
+-ëŞş'  o  
+Ü*    \ G£ U4   )    JsÖ  
+€*  ö€+  **
+*¢{×  
+(€  
+-+{×  
+rá p(o  
+}Ø  
+*(Ù  
+*   0 d       }-  }.  }/  }0  }1  }2  }3  }4  	}5  
+}6  }7  }8  (?  
+*.Ğ  (@  
+*{-  *"}-  *{.  *"}.  *{/  *"}/  *{0  *"}0  *{1  *"}1  *{2  *"}2  *{3  *"}3  *{4  *"}4  *{5  *"}5  *{6  *"}6  *{7  *"}7  *{8  *"}8  *0 @     sJ  
+
+r poK  
+&rù  poK  
+&(s  ,	 oL  
+&}oL  
+&oM  
+*0 A    (N  
+r% poK  
+&(Z  oÚ  
+&r5 poK  
+&(\  
+ ş¾  oM  
+oK  
+&rO poK  
+&(^  oÚ  
+&rc poK  
+&(`  oÚ  
+&rw poK  
+&(b  oÚ  
+&r• poK  
+&(d  oÚ  
+&r± poK  
+&(f  oÚ  
+&rÇ poK  
+&(h  oÚ  
+&rİ poK  
+&(j  oÚ  
+&rõ poK  
+&(l  oÚ  
+&r poK  
+&(n  oÚ  
+&r# poK  
+&(p  oÚ  
+&*.(u  ş*N.,ox  ***   0 %      (O  
+(Y  oP  
+ )UU¥Z(Û  
+{-  oÜ  
+X )UU¥Z(U  
+{.  oV  
+X )UU¥Z(Û  
+{/  oÜ  
+X )UU¥Z(Û  
+{0  oÜ  
+X )UU¥Z(Û  
+{1  oÜ  
+X )UU¥Z(Û  
+{2  oÜ  
+X )UU¥Z(Û  
+{3  oÜ  
+X )UU¥Z(Û  
+{4  oÜ  
+X )UU¥Z(Û  
+{5  oÜ  
+X )UU¥Z(Û  
+{6  oÜ  
+X )UU¥Z(Û  
+{7  oÜ  
+X )UU¥Z(Û  
+{8  oÜ  
+X*6u  (x  * 0 X      ;O  9G  (Y  oY  (W  
+91  (Û  
+{-  {-  oİ  
+9  (U  
+{.  {.  oZ  
+9û   (Û  
+{/  {/  oİ  
+9à   (Û  
+{0  {0  oİ  
+9Å   (Û  
+{1  {1  oİ  
+9ª   (Û  
+{2  {2  oİ  
+9   (Û  
+{3  {3  oİ  
+,w(Û  
+{4  {4  oİ  
+,_(Û  
+{5  {5  oİ  
+,G(Û  
+{6  {6  oİ  
+,/(Û  
+{7  {7  oİ  
+,(Û  
+{8  {8  oİ  
+***sz  *0 —       (?  
+{-  }-  {.  }.  {/  }/  {0  }0  {1  }1  {2  }2  {3  }3  {4  }4  {5  }5  {6  }6  {7  }7  {8  }8  * 0 j       (Z  Q(\  T(^  Q(`  Q(b  Q(d  Q(f  Q(h  Q	(j  Q
+(l  Q(n  Q(p  Q*’}9  }:  };  }<  (?  
+*.Ğ  (@  
+*{9  *"}9  *{:  *"}:  *{;  *"};  *{<  *"}<  * 0 Q     r; poA  
+(‡  
+rY poA  
+(‡  -+rq poA  
+(ˆ  r• poA  
+(ˆ  s|  **,oG  
+*0       (Ş  
+-*d(ß  
+*  0 @     sJ  
+
+r½ poK  
+&rù  poK  
+&(Š  ,	 oL  
+&}oL  
+&oM  
+*0 ‡     (N  
+rË poK  
+&(~  oÚ  
+&rá poK  
+&(€  oÚ  
+&rõ poK  
+&(‚  
+ ş¾  oM  
+oK  
+&r poK  
+&(„  
+ ş¾  oM  
+oK  
+&*.(Œ  ş*N.,o  *** 0 m       (O  
+(}  oP  
+ )UU¥Z(à  
+{9  oá  
+X )UU¥Z(à  
+{:  oá  
+X )UU¥Z(U  
+{;  oV  
+X )UU¥Z(U  
+{<  oV  
+X*6u  (  * 0 }       .w,r(}  o}  (W  
+,_(à  
+{9  {9  oâ  
+,G(à  
+{:  {:  oâ  
+,/(U  
+{;  {;  oZ  
+,(U  
+{<  {<  oZ  
+***s‘  *Ş(?  
+{9  }9  {:  }:  {;  };  {<  }<  *Š(~  Q(€  Q(‚  T(„  T*0 U    o~  oã  
+-r9 pr psä  
+z  ±y7Z •éÑ[a}³ ~=   (—   (–  X~?   (—  -~A  +~@   (—  ~B   (—  -rı p+~C   (—  -rı p+~D   (—  -rı p+~E   (—  r› po~   (—  r§ p(å  
+d (–  o„  2+r› po~   (—  rµ p(å  
+r› po~   (—  rÃ p(å  
+d (–  o‚  2+r› po€   (—  rÏ p(å  
+sX  *   0 P     +rİ p(æ  
+-rç p(æ  
+-+o¼  
+-Ürı p
++rı p
++
++rñ poç  
+(å  
+
+*0 8      »  %rõ p¢%r p¢%r p¢%r p¢€=  »  %r' p¢%r5 p¢%rC p¢%rS p¢%rc p¢%rs p¢%rƒ p¢%r‘ p¢%r¡ p¢%	r± p¢%
+rÁ p¢€?  	»  %rı p¢%rÑ p¢%rá p¢%rõ p¢%r p¢%r3 p¢%rU p¢%ri p¢%r} p¢€@  »  %r‹ p¢%rU p¢%r p¢%r» p¢%rÕ p¢%rñ p¢%r	 p¢%r%	 p¢%r?	 p¢%	r} p¢%
+rõ p¢€A  »  %rU	 p¢%rq	 p¢%r	 p¢%rŸ	 p¢%r¹	 p¢%rË	 p¢%rÛ	 p¢€B  »  %rı p¢%rı p¢%rí	 p¢%rñ	 p¢%rõ	 p¢%rù	 p¢€C  »  %rı p¢%rı p¢%rí	 p¢%rõ	 p¢%rı	 p¢€D  »  %rı p¢%rı p¢%rí	 p¢%rñ	 p¢%rõ	 p¢%rı	 p¢€E  *0 J       {³ {³ ba}³ {³ {³ da}³ {³ {³ ba}³ {³ ^*Noã  
+(–  oè  
+*Ş{é  
+(€  
+,){é  
+{•  
+(€  
+,{é  
+{•  
+~ê  
+oë  
+*Ş(˜  {é  
+(€  
+,"{é  
+{•  
+(€  
+,{é  
+{•  
+oì  
+*Ş{é  
+(€  
+,#{é  
+{•  
+(€  
+,{é  
+{•  
+oí  
+(›  *  0 S     {î  
+oï  
+%-&+{ğ  
+oñ  
+u;  
+-*%}ò  
+%}ó  
+%}ô  
+%}õ  
+}ö  
+* 0 _     (  
+
+ (÷  
+"
+×#<4*(  
+(ø  
+["    6+"  €?4#(‰  
+(ù  
+(  
+(÷  
+"š™™?ş** 0 µ      }´  {´ oú  
+(û  
+}µ {´ {ü  
+{µ (  ,* {µ (  
+}¶  (   ,={´ (2 ,0{´ oı  
+{´ oş  
+ (   {´ 	oş  
+,~ÿ  
+{  
+r
+ po 
+ş**   0 Î     (  
+( 
+"  €@Z( 
+
+    €( 
+8•   	k( 
+k[( 
+( 
+( 
+-no	 
+(
+ 
+-X( 
+,( 
+{ 
+o 
+o 
+u@  ,!o 
+-o  +,o 
+-*	X	>dÿÿÿ*  0 -     (  
+
+{ü  
+ ( 
+s 
+ ( 
+(1 ş*ö{´ {ü  
+{µ |¶ ( 
+s 
+|¶ ( 
+ ãOãß"    ( 
+* 0 Š      ş-  "ÿÿ+q{ 
+(¶  ( 
+,T( 
+	{ 
+(  
+(÷  
+/0	{ 
+(  
+(÷  
+"  A2	(£  ,
+	s 
+
+X2Š*  0 z      ş-  { 
+{ 
+(  
+(÷  
++M{ 
+(¶  ( 
+,0( 
+{ 
+(  
+(÷  
+6s 
+
+	X	2®*  0 ;     o 
+
+"    "  @?"    s 
+(ù  
+(  
+(ù  
+(Ÿ  ş* 0 u     ZZX( 
+"   AZ
+"Âõ=4"    "    sH  
+*"   A"  €?"   A[( 
+Z"ÛI@Z"  4C[%( 
+( 
+	ZZXZ	ZZYZsH  
+*   0 -     ZZX( 
+
+"Âõ=2"ff&@2"33“@2****   0 =     (  
+
+"  ğA1("  ÈB/"  €?"fff?"  ğAYZ"  ŒB[Y*"ÍÌÌ=*"  €?*j"fff? ÿÿÿ _Z]k"  ÈB[X*0 ~     
+{! 
+"   ?Z{" 
+"   ?Z|# 
+{$ 
+(¤  {C  
+}% 
+{D  
+}& 
+{% 
+{& 
+(¥  }' 
+{( 
+{s  
+X]-"ÿÿ}) 
+o* 
+*  0 T     {+ 
+
+, {, 
+,o- 
+-{. 
+-o/ 
+,*%{0 
+|# 
+{$ 
+{1 
+(2 
+(¦  Z}0 
+*š{+ 
+{, 
+-{3 
+o4 
+,{+ 
+o5 
+* 0 ©     {ü  
+o6 
+{ 
+{7 
+"   @(‰  
+(ù  
+(¬  -o8 
+*{ 
+(  
+
+{! 
+{! 
+Z{" 
+{" 
+ZX"  ™D6(| 
+{$ 
+{$ 
+"  4Â"  4B(9 
+X}$ 
+~: 
+{ 
+o; 
+*   0 B      }· "ÍÌÌ=(< 
+(= 
+(ù  
+( 
+ (¯  -~> 
+(? 
+ (¯  **  0 b     |# 
+{$ 
+(2 
+
+(@ 
+"  €@4*|# 
+{$ 
+}A 
+|# 
+{$ 
+X}B 
+"    }C 
+(@ 
+"  C[}D 
+*Â{! 
+| 
+{! 
+Y{" 
+| 
+{" 
+Y(E 
+"á.eBZ* 0 O     {· {ü  
+o	 
+
+ (
+ 
+-2 ( 
+{F 
+oG 
+- ( 
+{· {ü  
+ ÿ   oH 
+**f}N  sI 
+}T  (?  
+*ò}R  "  €?"   @{N  {J 
+oK 
+ZX}P  (²  {N  (­  *F{N  (i  
+oL 
+*b"  À?}P  {N  oL 
+*   0 (     {P  "ÍÌL=Y}P  {Q  "ÍÌL=Y}Q  {P  "    6*{N  {J 
+
+-"   @"  €@oK 
+ZX+"ÍÌL?"š™™?oK 
+ZX}P  (M 
+,{Q  "    5(µ  oK 
+{S  (v  
+9Í   {S  (€  
+9½   {S  oN 
+:­   {S  { 
+{N  { 
+(  
+(÷  
+"  BA€   "ffæ>4x{N  {S  { 
+(®  {R  (2 
+(@ 
+"  –B4G{N  |# 
+{$ 
+(2 
+(@ 
+"   B6{N  (­  {N  {S  o 
+oL 
+*"  €>4
+-(²  *-"ÍÌL?+"ÍÌÌ>6.{N  {R  -"  ŒB+"  4CoK 
+"   ?YZX(­  "  ÀÀ"  €AoK 
+ZX{R  "  \BY"  ÜBoK 
+ZX"    (O 
+(P 
+(Q 
+{N  {N  o 
+"  @A(‰  
+(ù  
+oL 
+*0 Ö   !  "  A}Q  }S  {T  oR 
+{N  {ü  
+{N  { 
+"   A"  @@"   As 
+sŠ  
+{T  oS 
+&"ÿÿ
+{T  oT 
++O(U 
+{ 
+{N  { 
+(  
+(÷  
+{N  (]  
+-oN 
+-	/	}S  
+(V 
+-¨Şş/  o  
+Ü*     k \Ç     ª{J 
+oK 
+"  ´CZY{J 
+oK 
+ZX(·  * 0 ¡   "  "5ú<Z
+(W 
+Z"   ?(X 
+Zs 
+(ù  
+( 
++_{Y 
+{Z 
+X{[ 
+( 
+{ü  
+	(¼  ,1	{Y 
+	{Z 
+	{[ 
+o\ 
+-ş-  *	(½  s 
+*Yş/œş-  *   0 	  #  s] 
+
+{ü  
+( 
+ş8ä   ÷8Î   ÷8¶   {Y 
+X{Z 
+	X{[ 
+X( 
+o	 
+(
+ 
+-|( 
+-s(¹  ,jo^ 
+/`( 
+o_ 
+(Æ  (º  
+
+( 
+,8
+( 
+		(` 
+"   ?"š™?"   ?s 
+(ù  
+sğ oa 
+X	>AÿÿÿX	>)ÿÿÿ	X	>ÿÿÿ*   0 =   $  ~W   (b 
+ oc 
+,*~W   (b 
+ ( 
+o_ 
+(Ç  %od 
+*   0 Ñ   %  {J 
+oe 
+
+-+8¥   8“   X]k"ÛI@Z"  €@[	(W 
+(f 
+Z	(X 
+(f 
+Z( 
+(? 
+3{Y 
+,	{[ 
+-:{ü  
+(¼  ,*{Y 
+{Z 
+{[ 
+o\ 
+,(½  s 
+*X?fÿÿÿX>Tÿÿÿş-  *   0 ö   &  
+8Ü   {! 
+(g 
+,Y]ZY+X{" 
+(g 
+,Y[ZY+Xs 
+oh 
+uI  	9†   	(i 
+(i 
+oj 
+	(i 
+(i 
+ok 
+2	 ú   1+-DX0<X+,s 
+(¼  ,s 
+(½  s 
+*XX1ÌX
+
+?ÿÿÿş-  *  0 x   '   }»  }¼  (¿  ,"~> 
+(? 
+ (¿  ,{» ol 
+,*~m 
+(? 
+{» o	 
+(
+ 
+-( 
+{» oH 
+**{Y 
+k"   ?X{Z 
+k{[ 
+k"   ?Xs 
+*.sn 
+€W  *0 ?     {» o	 
+
+ (
+ 
+-'{¼ - ( 
+{»  ÿ   oH 
+ş***}\  }]  }^  }_  (?  
+*r{]  ,{\   ÿÿÿ_]ş**0 z   (  
+{_  -e{^  o[  
+(Á  ,"ff&?2-{]  -"   ?+"ÍÌL>4
+++,((Á  -{]  -"š™Y?+"ffæ>+"fff?4
+%}_  *~(Á  -*{^  o[  
+")\?@ZiX*  0      ../+@(Á  -"  €@"  A(Å  +"   @"  À@(Å  
++F"  `A"   B(Å  
++3{]  ,(Á  ,"   A"  ÈA(Å  +"  ÈA"  ŒB(Å  
+*JY{^  o[  
+ZX*  0 $   )  sÿ 
+}½ ~`  ş  so 
+(	  +*0 3   *  s 
+}¾ {¾ (Æ  -~a  ş so 
+(	  +** 0 ê       »  %r
+ p¢%r
+ p¢%rC
+ p¢%r_
+ p¢%rs
+ p¢%r•
+ p¢%r­
+ p¢sq 
+€`  »  %rÕ
+ p¢%ré
+ p¢%r p¢%r/ p¢%r; p¢%rM p¢%ro p¢%r‡ p¢%r™ p¢%	r· p¢%
+rÓ p¢%rí p¢%r p¢%r! p¢%r7 p¢%rI p¢%r] p¢sq 
+€a  *>}b  }c  *{b  *"}b  *{c  *"}c  *0 A       (Ê  (Ê  Y(Ê  (Ê  YZ(Ì  (Ì  Y(Ì  (Ì  YZX( 
+*â (Ê  (Ê   (Ê  YZX (Ì  (Ì   (Ì  YZXsÉ  *  0 @     sJ  
+
+rm poK  
+&rù  poK  
+&(Ñ  ,	 oL  
+&}oL  
+&oM  
+*0 P     rw poK  
+&(Ê  
+ ş¸  oM  
+oK  
+&r poK  
+&(Ì  
+ ş¸  oM  
+oK  
+&*.(Ó  ş*& (Ö  *¢(S  
+{b  oT  
+ )UU¥Z(S  
+{c  oT  
+X*^u  ,¥  (Ö  **Æ(S  
+{b  {b  oY  
+,(S  
+{c  {c  oY  
+**F(Ê  V(Ì  V* 0 d       }d  }e  }f  }g  }h  {f  [}q  {g  [}r  {f  [{g  [Zµ  }s  (?  
+*J{t  {r  şş*®{s  ~À %-&~¿ ş sr 
+%€À (
+  +* 0 Ô   +  8¹   
+8“   +]{h  {d  ZXX	]ZX{e  {t  ZXX	[ZXot 
+21+-X3X	X	22!{s  {t  {q  ZXZ0+ÒœX
+{q  ?aÿÿÿY{t  X}t  1{t  {r  ?2ÿÿÿ*Ê(İ  ~Á %-&~¿ ş su 
+%€Á (  +*Òşs- %}
+ %} %} %} %} %} *²şs %}Õ %}× %}Ù %}Û %}Ô *²şs %}ã %}é %}ë %}ç %}å *Ú{d  {q  ]ZXk"  €@X{e  {q  [ZXk"  €@XsÉ  *²şs% %}ı %}ü %}ø %}ÿ %}ú *  0 ÷   ,  (Ê  (w 
+i
+(Ì  (w 
+iù8™   ù8‚   ZZX10mX{d  2aX{e  2UX{d  {f  X/BX{e  {g  X//{h  XXot 
+20X	XXX>vÿÿÿX>_ÿÿÿ,$k"   ?Xkk[Xk"   ?X	kk[XsÉ  ** 0 V   -  sx 
+
++A1&Yoy 
+oy 
+"   ?(Ï  (å  oz 
+oy 
+(å  oz 
+Xo{ 
+2¶*  0 P   -  s| 
+
++8oy 
+Yoy 
+Xoy 
+"   ?(Ï  "   ?(Ï  o} 
+Xo{ 
+Y2½*0 8   .  {h  (Ê  (w 
+i(Ì  (w 
+iot 
+
+21(â  **0 ]   /  (?  
+}v  o~ 
+¸  }u  
++/{u  {u  Y˜o 
+Yo 
+(Î  X X
+{u  i2Æ*{v  *6{u  %iY˜*Z(ç  (  +(  +sæ  *  0 «     "    1{u  i3(ç  o 
+*(è  7(ç  %o~ 
+Yo 
+*{u  (  +
+/f
+,J(ç  Yo 
+(ç  o 
+{u  Y˜Y"
+×#<{u  ˜{u  Y˜Y(ƒ 
+[(Ï  *(ç  o 
+* 0 €   0  (è  "  €?Y(„ 
+"  @@Y(ê  
+"  €?(ƒ 
+"  @@X(ê   (Î  "
+×#<2((Ê   (Ê  Y[(Ì   (Ì  Y[sH  
+*"    "  €?sH  
+*0 8   1  (ê  
+(ë  %{C  
+{D  
+ (Ê  ZX (Ì  ZYsÉ  *0 A   2  "    
+"ÿÿ"    +"(ê  (Î  	4	
+"  €@X(è  1Õ*f}w  "  €ÿ}~  (?  
+**{~  ş*  0 Q       {~  Y"  pB0{  "   @Z"  –C(„ 
++"   @}  {  X}~  {w  (ó  *   0    3  o… 
+
+Şo† 
+(ó  
+Ş *       
+
+ 4  0 3   4  (‡ 
+
+r poˆ 
+u;  -r p(‰ 
+sŠ 
+%o‹ 
+* 0 Ğ   5  (ò  
+»  %¢%r· p¢%¢%r½ p¢%(4 ¢(Ğ  
+oŒ 
+-o 
+ È   2rÃ poŒ 
+&X%o 
+3.rÑ p  %r° p¢%¢%¢%¢%¢( 
+( 
+*(ô  ,.rÀ p  %r° p¢%Œ¾  ¢%¢%¢( 
+( 
+*^+
+[ 1
+],ğş*0 ›   6  r p  %o‘ 
+oÏ  
+¢%~’ 
+{“ 
+ o” 
+-r: p+{• 
+¢%o– 
+¢%{s  
+Œ¾  ¢%{ 
+Œ<  ¢( 
+Ş/&r> po‘ 
+oÏ  
+{s  
+Œ¾  { 
+Œ<  (— 
+Ş *       jj /4  0 $   7  (õ  (˜ 
+oğ  u9  
+,(ø  *2(˜ 
+oï  *   0 d   8  s7 %} %{ {™ 
+
+,{š 
+(ù  {› 
+(ù  %ş8 sœ 
+(ú  %ş9 sœ 
+(ú  ş: sœ 
+(ú  *0 U   9  -*{ 
+o 
+{ 
+oŸ 
+{  
+oŸ 
+
++$š%}¡ 
+{¢ 
+%ş£ 
+sœ 
+(ú  Xi2Ö*   0        o… 
+Ş&Ş *       4  ‚}€  }  s¤ 
+}‚  (?  
+*   0 Ö   :  {…  ,*~¥ 
+
+{¦ 
+3{§ 
+3{¨ 
+23
+{© 
+.Jr\ p  %{€  ¢%{§ 
+Œ¾  ¢%{¨ 
+Œ¾  ¢%{© 
+Œ¾  ¢( 
+(Ñ  
+*}…  ( }†  ~ª 
+ş  s« 
+o¬ 
+~­ 
+ş s® 
+o¯ 
+~° 
+ş s± 
+o² 
+*  0 ?   ;  (³ 
+,,o´ 
+-~µ 
+%-&+(¶ 
+.*~· 
+
+(€  
+,o¸ 
+** 0 ”   <  ( ~µ 
+%-&+(¶ 
+
+,(ÿ  -* {  o¹ 
+}„  {„  -rÍ p{€  rí p(å  
+(Ñ  
+Ş8}ƒ  {‚  oº 
+rÍ p{€  rS p(å  
+(» 
+Ş
+( Ş *    % d‰ 
+4  0 Q   =  {„  
+,
+{ƒ  -*(ÿ  -( *{‚  o¼ 
+{†  j/* oû  Ş
+	( Ş *       < 
+F 
+4  ( *( rÍ p{€  rm p(4 (¾  
+(Ñ  
+*0 i   >  {„  
+}„  }ƒ  {‚  o½ 
+,oü  Ş=»  %rÍ p¢%{€  ¢%rÇ p¢%(4 ¢%r p¢(Ğ  
+(Ñ  
+Ş *         + =4  0 H   ?  (‡ 
+
+rí poˆ 
+uF  ,i.rí p¾  %o‹ 
+¾  %JXT( *fj 2n	 jZ @B j] è  j[i*{Œ  *"}Œ  * 0 "   @  (?  
+
+}Š  }‹  ( *  0   A  s; 
+( +U	šr7 p(¾ 
+o¿ 
+,7o¼  
+Xo¼  
+YoÀ 
+(Ş  
+,2/	X	i2¥Şmu4  %-&+!uõ  -	uö  ,	+		şş&»  %r; p¢%¢%rU p¢%oÎ  
+oÏ  
+¢%r p¢(Ğ  
+(Ñ  
+Ş s	 } ş< sÁ 
+{ ş sÂ 
+( { *       g >o   0 A   B  (‡ 
+
+r¥ poˆ 
+uI  -r¥ p(‰ 
+sÃ 
+%o‹ 
+sÄ 
+oÅ 
+*   0   C  2{‹  /	( 3*( ( ş so 
+(  +rİ p{Š  Œ¾  (Ç 
+(  +(  +
+( rí p(¾ 
+(Ê 
+(Ë 
+,rí p(¾ 
+(Ì 
++rí p(¾ 
+(Í 
+Şku4  %-&+uõ  -uö  ,+	şş&»  %r; p¢%{Š  ¢%r÷ p¢%oÎ  
+oÏ  
+¢%r p¢(Ğ  
+(Ñ  
+Ş *     }Ä B›   B(Î 
+r p(Ï 
+*v( (Ë 
+-(  +*( (Ñ 
+*n{Š  r7 p(¾ 
+o¿ 
+ş* 0 <   D  ( (Ò 
+,(Ó 
+{Ô 
+
+oÕ 
+21
+şM  	*sÖ 
+*0 (   E  ( (Ò 
+,(Ó 
+{× 
+
+oØ 
+**z(‡ 
+r7 p  %¢%¢o‹ 
+*F(‡ 
+r7 po‹ 
+*   0 M   F  (‡ 
+r7 poˆ 
+uO  
+,i3šuG  ,šuN  -
+şK  	*sÙ 
+sÚ 
+*‚}’  }“  s?  
+}—  (?  
+*  0 &   G  {—  
+(Û 
+{›  Ş
+,(Ü 
+Ü*     	  
+    0 q   H  
+ {“  (Ë 
+-+{“  (Ñ 
+ŞNuõ  %-&+	&
+şşş&d(İ 
+Ş'&{—  (Û 
+}œ  Ş
+	,(Ü 
+ÜşX
++“*   (    8 
+!    L ] 
+       B '  0    I  rg p(Ş 
+rg p(¾ 
+
+{—  (Û 
+{›  -{™  (æ  
+,Ş?%}™  	}˜  {š  ,Ş%}š  Ş
+,(Ü 
+Üş sß 
+(à 
+&*     Cb 
+    0 £   J  {—  
+(Û 
+(á 
+ '  Xj{š  ,)(á 
+jY	j1{—  	 '  j(â 
+i(ã 
+&+Ï{š  ,?»  %rÍ p¢%{’  ¢%rk p¢%{“  (ä 
+¢%rŸ p¢(Ğ  
+(Ñ  
+Ş
+,(Ü 
+Ü*    	 ˜ 
+    0   K  {“  (Ë 
+,{“  så 
+(æ 
+-*{—  	(Û 
+{œ  
+Ş,	(Ü 
+Ü
+oç 
+oÀ 
+-# oè 
+,{“  (é 
+(  +(æ  
+,*{“  rÑ p(¾ 
++{“  rÑ p(ë 
+(å  
+X(Ë 
+-Ú{“  (ì 
+»  %rÍ p¢%{’  ¢%rÛ p¢%{“  (ä 
+¢%rá p¢%(ä 
+¢%r' p¢(Ğ  
+(Ñ  
+*      * ;     0 —  L  {—  	(Û 
+{˜  -}š  {—  (í 
+İe  {˜  
+}˜  Ş,	(Ü 
+Ü{“  rí p(¾ 
+sî 
+(ï 
+oğ 
+ioñ 
+oò 
+Ş,o  
+Ü{  -( }  {“  (Ë 
+,{“  rí p(¾ 
+{“  (Ì 
++{“  rí p(¾ 
+{“  (Í 
+ŞoÎ  
+oÏ  
+Ş {—  	(Û 
+{›  şş}›  Ş,	(Ü 
+Üş_9ºşÿÿ»  %rÍ p¢%{’  ¢%rÛ p¢%{“  (ä 
+¢%r÷ p¢%¢%rW p¢(Ğ  
+(Ñ  
+8jşÿÿ* 4   
+ 7A      h %       N ©÷ 4   "0    ( *0 %   M  u`  
+,"    (ó 
+*(ô 
+*   0    N  (?  
+
+}¢  }£  *   0 r   O  (‡ 
+
+r£ poˆ 
+-(  %(‰ 
+sõ 
+¢%sö 
+¢r£ po‹ 
+uO  , i3šuP  	,šuQ  -*	s *  0 [   P   (÷ 
+0-+,*
++,(ø 
+Ia2
+z0
++.3-*
+X(÷ 
+2Ê* 0 _   Q  {£  où 
+Y
++J{£  où 
+/8{£  oú 
+{Y 
+{Z 
+{[ 
+oû 
+Ş&{£  oü 
+&Ş Y
+/²*     + F 4  0   R  {¥  ,(ı 
+(  ş+	- €igÿ2 €–˜ 1+	,*{¥  {¢   oş 
+-{¥  {¢  sÿ 
+%
+o  
+{Y 
+{Z 
+{[ 
+s 
+o 
+,{¤  s 
+o 
+,-o 
+    2*,{ 
+3{ 
+(æ  
+,*{Y 
+{Z 
+{[ 
+s 
+s 
+o	 
+{¤  s 
+o
+ 
+&{¥  o! * 0 _   S  {¤  s 
+o 
+,{¥  -*{¥  {¢   oş 
+,,{Y 
+{Z 
+{[ 
+s 
+o 
+,{¥  o! * 0 l   T  s= 
+} {¤  { %-&ş> s 
+%} 	(  +(  ++$£V  %{ 
+{ 
+(# Xi2Ö*0 7   U  {¤  (  +
++ £V  %{ 
+{ 
+	(# Xi2Ú*vs 
+}¤  ( }¥  (?  
+*   0 U   V  ( }¦  sC 
+}  (?  
+{¦  ,{  -*{¦  {£  şD s 
+%}§  o 
+*   0 g  W  TQ{¦  ,{¦  {¢   oş 
+-*!ÿÿÿÿÿÿÿşU  o 
+8ö   ( 
+( 
+%{ 
+%{ 
+{ 
+j{Y 
+jYj{Z 
+jYj{[ 
+jY	%ZZX		ZX
+
+0!
+3( 
+( 
+şş++-,( 
+{ 
+ €igÿ2	 €–˜ 1+-=s 
+o 
+,(
+( 
+( 
+{ 
+T{ 
+Q( 
+:şşÿÿŞşZ  o  
+Ü!ÿÿÿÿÿÿÿşş* A     @   	  I         ‚{§  ,{¦  {£  {§  oü 
+&*V}¨  }©  (?  
+*Î,{¨  {©  ~ 
+o" *{¨  {©  ~ 
+o# * 0 r   X  {ª  ( 
+,( 
+
+{¨  {©  o# ~ 
+( 
+,
+( 
+s  
+}ª  {¨  {©  {«  X}«  o" *  0 Í   Y  {! 
+{" 
+o# 
+
+8–    ($ 
+(€  
+9ƒ   oN 
+-{o% 
+-s{ 
+(  
+(÷  
+Z/W"  C4Şho 
+	(< 
+"ÍÌÌ?(‰  
+(ù  
+(0 -	(< 
+"ÍÌÌ>(‰  
+(ù  
+(0 ,Ş (& 
+:^ÿÿÿŞ ş`  o  
+Ü**       ©º     0 –   Z  "    
+{! 
+{" 
+o# 
++\($ 
+(€  
+,LoN 
+-D{ 
+(  
+(÷  
+"  €BX"  €BXZ4{' 
+%-&+{( 
+(/ (ƒ 
+
+(& 
+-›Şş`  o  
+Ü(„ 
+*      i€     N"  @AZYk(ƒ 
+*0 0   [  (  
+
+ ( 
+() 
+s 
+"š™™>Y(1 ş*0 t   \  (* 
+-*(2 -,	(2 -*oı  
+
+,	oı  
++oş  
+,
+oş  
+(* 
+oş  
+,
+oş  
+*0 *   ]  ~ÿ  
+{+ 
+
+,(€  
+,{é  
+o, 
+o- 
+**  0 R   ^  s. 
+
+o/ 
++4o0 
+o1 
+Yo1 
+o2 
+	o3 
+,	o4 
+Y1	o/ 
+2¿*  0 ›   _  o5 
+%s6 
+o7 
+
+oÎ  
+oÏ  
++eš%-&+o8 
+(9 
+-F	%X,rÕ p+rİ po: 
+-rı p+oÏ  
+rç p(¾ 
+oÏ  
+(¾  
+X-+i/	2‹*f}; 
+s< 
+}= 
+(?  
+*2{= 
+o> 
+*  0 %   `  s? 
+
+}@ 
+{= 
+şA 
+sB 
+(  +*6{= 
+oC 
+*2{= 
+oD 
+*0 J   a  {= 
+o> 
+
++6{= 
+oE 
+oF 
+%3{= 
+oC 
+-"    }G 
+*Y
+0Æ*  0 3     {= 
+o> 
+,{G 
+X%
+}G 
+{; 
+4*{= 
+oD 
+* 0 d  b  rë p(Î 
+r p(Ï 
+s }º  sH 
+}»  (  +}Á  (?  
+}¹  s• }¼  r- p(I 
+(b 
+
+rK p(I 
+(b 
+}¿  }À  {º  o 	,8{»  	~" %-&şU sJ 
+%€" (  +(  +(  +oN 
+ŞRu4  %-&+!uõ  -	uö  ,+şş&ri poÎ  
+oÏ  
+r p(å  
+(Ñ  
+Ş {»  oO 
++(P 
+oL 3oM (Q 
+-ÜŞşk  o  
+Ü*   … Iı #Î    -(U    {»  *0 Q   c  {»  oR 
+{»  oS 
+15{»  ~% %-&~$ şI sT 
+%€% oU 
+
+,oM *V(D -*(C * 0 ½   d  {»  oO 
+
+8    (P 
+oM oG oH oJ ( 
+oP ,_{¹  oh 
+uI  	,J	ş{V 
+-@	ş{W 
+-6{¹  o	 
+(b 
+oN .{À  +{¿  3(C  (Q 
+:eÿÿÿŞ şk  o  
+Ü*       ¢®     0 H  e  {¹  {X 
+ è  j\
+{»  oO 
+8É   (P 
+oR (E oL oN ;¢   {¹  	(Ÿ 9‘   {¹  oG oH oJ s 
+o	 
+(b 
+{¹  	(› oN .{À  +{¿  şoS (Y 
+,,(Z 
+oN -(D -	oM +	(C (Q 
+:+ÿÿÿŞşk  o  
+Ü{»  ~& %-&~$ şJ sT 
+%€& o[ 
+&(B (F (G *    Üû     0 Ê   f  {½  
+,,{»  o\ 
+,(I ,{¾  X}¾  <1x{¾  <1${½  	,{»  	o] 
+,{»  	oR 
+}¾  {¹  {! 
+{" 
+o^ 
+0+{»  şI sT 
+oU 
+}½  {¼  o— {½  ,{¼  (E o– *  0 `   g  {¹  
+oG oH oJ s 
+(_ 
+..+r- p(I 
++rK p(I 
++~` 
+oa 
+oO *0 G   h  
++<oG oH XoJ ( 
+{¹  (¼  ,{Z 
+oI *Y
+ş/¿*oG k"   ?XoH koJ k"   ?Xs 
+* 0	 ¨   i  {»  şJ sb 
+(  +~# %-&şE sc 
+%€# (  +(  +
+{Á  (  +,,	{Â  /* ˜:  jX}Á  }Â  (q  
+-( ~· 
+(  +o ş-  	 À   of 
+*Ú{º  {»  ~' %-&~$ şK sg 
+%€' (   +o *v{¼  o— (G {º  o *¢oP ,oL 3{¹  (E (› ş**  0 1   j  oL 3&oN .{¹  (E  (š "  zCş***
+*>»  %rÁ p¢*rÙ p*r# p*  0 ß  k  (S 
+,~µ 
+%-&+(¶ 
+-r  p(Q *oh 
+-(P *oi 
+r‚ po¸  
+,o\ rŒ p(Q *{j 
+%-	&ok 
++{l 
+om 
+u_  %-0&{! 
+{" 
+~) %-&~( şN sn 
+%€) (!  +	,	(€  
+-rœ p(Q *oi 
+oç  
+r¼ p(æ  
+-rÆ p(æ  
+:¨   8×   oh 
+0+"oi 
+rÔ po¸  
+-	oi 
++rŞ p+oV 	oû X/,à,<rè po³ oâ oµ {! 
+iŒ¾  oµ {" 
+iŒ¾  (— 
++r p(Q *oX 	{ 
+oh 
+1oi 
+r  p(æ  
++oœ (Q *r# p(Q * 0   l  oV o÷ oo 
+8   op 
+r, p  %o³ oâ ¢%o· Œ¾  ¢%o¹ Œ¾  ¢%o´ oÈ Œ=  ¢%oµ {! 
+iŒ¾  ¢%oµ {" 
+iŒ¾  ¢( 
+(Q o  
+:tÿÿÿŞ
+,o  
+ÜoX o 
+9©   r” p  %oX Œ¾  ¢%oZ iŒ¾  ¢%oW oè  iŒ¾  ¢%oX o oq 
+Œ¾  ¢%o^ ,r! p+r5 p¢%oX o‘ {! 
+iŒ¾  ¢%oX o‘ {" 
+iŒ¾  ¢( 
+(Q +
+rE p(Q oW o= or 
++h	os 
+r_ p  %oN ŒJ  ¢%oL ŒJ  ¢%oG Œ¾  ¢%oH Œ¾  ¢%oJ Œ¾  ¢( 
+(Q 	o  
+-Ş
+	,	o  
+Ü*     “¤ 
+     „tø
+    2~t 
+ou 
+*(v 
+*~Ä  *€Ä  *Æ(?  
+sö }Ç  s< }È  (W sŒ }É  *{Ç  *{È  *{É  *  0 T   m  ow 
+,*»  %r§ p¢%r¿ p¢
++š~’ 
+(x 
+oy 
+-*Xi2ŞsU %(T *0 R       {Å  Y2j/*}Å  (V où (X o• {Æ  /* è  jX}Æ  (W oA *j(X (V o÷ o¬ *Š(V oü (X o¢ (W o@ *Â(V oü (X o° (W oH (S 3(T *   0    7  (z 
+
+,(€  
+,o{ 
+**†{s  
+~’ 
+{“ 
+o| 
+{^  
+(; *o} 
+*
+*Z{î  
+-s~ 
+}î  
+*â( 
+{™ 
+-*rë prÙ pşŒ s€ 
+ş sœ 
+(ñ  &*¾( 
+rë prï pş s€ 
+ş sœ 
+(ñ  &*:(‚ 
+oƒ 
+*
+*
+**oN 
+ş*"  ğA*ê{é  
+ox  
+(q  
+-%-"  ıE+"  aF2"    +{„ 
+}… 
+*
+** 0 %   n   …   {† 
+ şy  (‡ 
+*   0 %   n   †   {ˆ 
+ şy  (‡ 
+*®{‰ 
+(i  
+(Š 
+-{‰ 
+o 
+(  
+*(‹ 
+*Jo 
+o‹ 
+s 
+*f{Ï  (Œ 
+-( 
+**  0 4     {Ï  (Œ 
+-#( 
+-{‰ 
+%
+<  (i  
+( 
+**"(¨  *   0 '     { 
+-{Î   (‘ 
+-(©  (’ 
+* 0 .     {Î   (‘ 
+-*V(E 
+"á.eBZY(“ 
+V*  0 -   o  {Ñ  (÷  ,* (” 
+Ş
+{Ñ  r p(ö  Ş *         4  0 -   o  {Ğ  (÷  ,* (x Ş
+{Ğ  r p(ö  Ş *         4  0 0     }• 
+"  €?}– 
+(— 
+{Ï   (Œ 
+,(L 
+*0 …       (˜ 
+{é  
+(€  
+,q{é  
+{•  
+(€  
+,_{é  
+{•  
+{™ 
+--{. 
+-%{š 
+-|7 
+{$ 
+"š™™¾4oN 
+ş+{™ 
+-{. 
+-{š 
++o› 
+*   0       ş
+{î  
+oœ 
+.{î  
+o 
+*b}Ò  o 
+&}Ò  *   0 h   p  -
+{Ò  -*-O{î  
+oï  
+{ğ  
+oñ  
+uw  
+,.{Ÿ 
+	,$	o  
+,"    o¡ 
+u;  ,o¢ 
+( 
+*’(£ 
+43{ 
+-{Õ  X}Õ  *   0 P   q  {ü  
+o¤ 
+om 
+u_  -u5  -
+u¤  -+
++X[(¥ 
+
++(¥ 
+
+*®(¦ 
+-!oN 
+-o§ 
+-|¨ 
+{© 
+ş***0    m  {ª 
+{« 
+~+ %-&~* şQ s¬ 
+%€+ ("  +~, %-&~* şR so 
+%€, (  +(  +
++š{ª 
+o­ 
+Xi2äo® 
+o¯ 
+/(° 
+*¾r' pr5 ps± 
+o² 
+r? prM ps± 
+o² 
+* 0 +     oN 
+-!{ 
+{ 
+(  
+
+ (÷  
+"  Bş**ê(‚ ,/şR  oM  
+r' p(æ  
+-~Ù  {s  
+o³ 
+ş***  0 ­   r  (‚ ,*{´ 
+rW p(¼  
+o¼  
+YoÀ 
+ (#  +-*38{s  
+(< (‘ -%r] p(µ 
+(‡ (¶ 
+"    (· 
+*{ü  
+o´ 
+,~· 
+(  +{s  
+o o¸ 
+*(S %-&*([ *¢~Ù  o¹ 
+ È   1
+~Ù  oº 
+~Ù  o» 
+&*.~Ù  oº 
+*  0 `   s  {s  
+(< 
+ry p(µ 
+  % (- Œ¾  ¢% (+ ( ¢% (1 Œ¾  ¢% (/ ( ¢( 
+*0 §   t  oN 
+-)~µ 
+%-&+(¶ 
+%-&+o¼ 
+
+,(€  
+-rı p*o½ 
+{¾ 
+(¿ 
+o½ 
+oÀ 
+{Á 
+(¿ 
+(¾ 
+r‰ p(µ 
+o} 
+(Ç 
+~Ù  {s  
+o³ 
+-rg p(‡ (å  
+**BoÂ 
+oÃ 
+*0 J       sÄ 
+}Î  sÅ 
+}Ï  rë psî  }Ğ  rë psî  }Ñ  r— p}Ø  (Æ 
+*.sÇ 
+€Ù  *(õ  *  0 F       {™ 
+{š 
+sz (‰ {™ 
+{› 
+s‚ (‰ {™ 
+{› 
+s‹ (‰ *(õ  *  0 J       ~’ 
+{“ 
+o| 
+{›  
+~È 
+oœ  
+(É 
+{î  
+(Ê 
+oË 
+oÌ 
+{î  
+o 
+*f(  
+%-&+oÍ 
+%-&*0 6   u  {Î 
+oÏ 
+{Ğ 
+
+, (+ (Ñ 
+oÒ 
+(- şş**  0 ’   v  (‘ -*{Î 
+oÏ 
+{Ğ 
+%(+ (Ñ 
+(- sÓ 
+oÔ 
+(/ (Ñ 
+(1 sÓ 
+
+oÕ 
+-6~µ 
+{ 
+(< 
+"   ?(‰  
+(ù  
+(i  
+{s  
+"  pBoÖ 
+*  0 \       rë p~- %-&şY s× 
+%€- sı  (ş  &(q  
+-)~° 
+~/ %-&~. şU s± 
+%€/ o² 
+*(?  
+*V}İ  }Ş  (?  
+*  0 Q     {ß  -{İ  {Ø 
+{Ş  oÙ 
+}ß  {à  (™ "   A4*{ß  %
+}à  oÚ 
+*   0 9     {ß  ,{İ  {Ø 
+%-&+{ß  (Û 
+(i  
+
+}ß  }à  *J{! 
+{" 
+sÉ  *0    w  (˜ 
+ (˜ (Î  *   0 a   x  Q"ÿÿ
+{! 
+{" 
+o# 
++*($ 
+(€  
+,{ 
+(™ 	4		Q
+(& 
+-ÍŞş`  o  
+Ü*       7Q     0    j   (š "  ¾Bş*6"  ¾B(. * 0    j   (š (œ ş*6"  *C(- *   0 c   y  ğ
++Wğ+H{! 
+(g 
+X{" 
+(g 
+Xs 
+oh 
+uI  ,oÜ 
+-
+ş{W 
+,*X1³X
+1¤*~(Ê  "    (Ì  s 
+(»  * 0 "  z  (Ê  (Ì  oİ 
+
+(Ê  "  €?X(Ì  ( 
+(Ê  (Ì  oŞ 
+-%ş  ş  oß 
+-
+(¢ ,*  %"  €@"    sH  
+¤  %"  €À"    sH  
+¤  %"    "  €@sH  
+¤  %"    "  €ÀsH  
+¤  +G	£  %{C  
+{D  
+(Ê  X(Ì  Xoİ 
+Y(@ 
+"  €@6*X	i2²*  0 1   {  ( 
+
+( 
+(à 
+(? 
+(á 
+-oâ 
+**   0 K   |  {ã 
+%-&+(ä 
+
+,3oå 
+-):(æ 
+{X 
+(ç 
+3{X 
+(è 
+şş****Z{X 
+ À]  j^vk"  zD[*  0 İ   }  (€  
+-* {s  
+oé 
+&Ş(r¡ p{s  
+Œ¾  oÎ  
+oÏ  
+(Ç 
+(Ñ  
+Ş {ê 
+{ë 
+{s  
+oì 
+-*{ê 
+{s  
+oí 
+&oî 
+u9  
+,{ï 
+oğ 
+&{ñ 
+,,|ò 
+{Y 
+|ò 
+{[ 
+oó 
+uI  ,oô 
+{õ 
+oö 
+{÷ 
+ol  
+(ø 
+*       
+  (4  z}â  rë psî  }ã  (ù 
+* 0 :   ~  (Â 
+{â  oÂ 
+{â  {ú 
+
+{â  {û 
+}ú 
+}û 
+*f{â  %şü 
+sı 
+(¯ *f{â  %şş 
+sı 
+(¯ *2{â  oÿ 
+*6{â  o  
+*f{â  %ş 
+sœ 
+(° *f{â  %ş 
+sœ 
+(° *   0 %   o  {â  o£ 
+Ş
+{ã  (÷  -(± Ş *          4  0 '   3  {ã  (÷  ,* o 
+
+Ş(± Ş **      	 
+4  0 "   o  {ã  (÷  ,* o… 
+Ş
+
+(± Ş *        
+4  ¶{ã  {â  o‘ 
+oÏ  
+{ 
+(õ  (˜ 
+oğ  *  0 @    "  ğAs 
+}ç  s 
+}è  s 
+}é  s[ 
+}4 (?  
+{4 }æ  }ï  (Æ {! 
+{" 
+sÉ  ş» s 
+s 
+sÇ }ğ  ş\ s	 
+}ê  +#{ç  (ï o
+ 
+s 
+o 
+Xo 
+2Ô+{ç  { 
+s 
+o 
+	X	{ 
+2Ø"  pB"  C(» ZX}ì  (¶ {4 { 
+0+s• }ë  {ë  (µ o– *{ï  *{ğ  *{ñ  *"}ñ  *Ş{è  o 
+{ç  ~1 %-&~0 şX s 
+%€1 o 
+X*’{è  o 
+{é  o 
+X{ç  o 
+X*2{é  o 
+**(¸ ş*F{æ  o 
+oK 
+*b{ç  ş½ s 
+o 
+*   0 @  €  {æ  { 
+( ,*{æ  { 
+(Ÿ -*{ 
+(x 
+{ 
+"    "  ´C(» Z"    s 
+( 
+u9  
+-*o 
+{æ  o 
+{ 
+9Š   {é  o 
+s (Ä {™ 
+o$  +%-&s 
+o  
++=(! 
+{" 
+%-&++şŠ  Ğ& (@  
+}# 
+"   B}$ 
+(% 
+(& 
+-ºŞ>ş  o  
+Ü{è  o 
+sı (Ä s (Å {è  o 
+*   ¶ J     0 ú    {ç  o' 
+{è  (Á {é  (Á {è  o 
+-(· -{ë  o— *{è  ~2 %-&~0 şY s( 
+%€2 o%  +(Æ (¶ {ë  (µ o– (µ (˜ 
+{è  o* 
++3(+ 
+(Â ( 
+,( 
+(´ 	(˜ oÓ Ş(, 
+-ÄŞş‘  o  
+Ü(´ {æ  (¤ {ê  oÒ {î  Y%}î  "    BÏ   ~- 
+(€  
+9À   "  À?}î  (´ oÈ .(´ oÊ +A (Ê  (´ oÎ {C  
+"  àAZX (Ì  (´ oÎ {D  
+"  àAZXsÉ  "   ?"  ĞA"  €? (Î  (ƒ 
+[(„ 
+(Ï  ~- 
+(Ê  (µ {$ 
+(Ì  s 
+Lo. 
+{í  Y}í  (´ oĞ (/ 
+:Ï   {í  "    B¿   "  €?}í  (» "ÛI@Z"   @Z	"  @A"  ‚B(» ZX
+ (Ê  	(W 
+
+ZX (Ì  	(X 
+
+ZX(É  {æ  (Ê  (Ì  oŞ 
+,F{æ  (Ê  (µ {$ 
+(Ì  s 
+(¢ -(´ (Ã s0 
+oÑ {ì  Y%}ì  "    0{é  o 
+-*"  4B"  ´B(» ZX}ì  {è  o* 
++:(+ 
+(]  
+-%{ 
+(µ (™ { 
+(µ (™ 6(, 
+-½Şş‘  o  
+Ü{é  o* 
++>(+ 
+oz 
+(]  
+,&{ 
+{ 
+(™ "  4B4    o1 
+(, 
+-¹Şş‘  o  
+Ü*  (   £ @ã      ?G†      Kë    v(´ (˜ (µ (˜ oÓ *  0 m   ‚  {ç  o2 
+{è  {é  (&  +o4 
+
++o5 
+{æ  (¥ o  
+-åŞ
+,o  
+Ü{è  o6 
+{é  o6 
+{ë  o— *      " A 
+    0 i   ƒ  o 
+Y
++Yo7 
+(€  
+,oN 
+,	o8 
++4}9 
+{æ  { 
+(š "  C2{æ  (¥ o8 
+Y
+/£*   0 “   „  {™ 
+{› 
+o: 
+o; 
++6(< 
+{¢ 
+u‹  	,!	{= 
+,(€  
+,{ 
+s 
+ŞB(> 
+-ÁŞş•  o  
+Üo? 
+
+,(€  
+-ş-  *{ 
+s 
+**     CY     0 W   …  "33s?
++E(Ï  {æ  (Ê  (Ì  oŞ 
+-"    "ÍÌL=Y(ƒ 
+(Ï  *"ÍÌL=Y
+"    0³* 0 j   †  {™ 
+{› 
+
+o@ 
+~3 %-&~0 şZ sA 
+%€3 ('  +((  ++	š{B 
+oC 
+	X	i2á(Å *  0 !   ‡  s¦ 
+oÂ 
+{™ 
+{› 
+oÃ 
+*   0 J   ˆ  (i  
+
+oD 
++oE 
+(ù  
+
+o  
+-éŞ
+,o  
+Üo 
+,o 
+k() 
+**      ( 
+    0 q   ‰  }ø  "   A}û  "  aD}ü  
+ (F 
+-{ø  o[  
+"ÛI@Z"   @Z+ (G 
+}ı  }ÿ  "    "  €?sH  
+} (?  
+*{ş  *"}ş  *{ÿ  *"}ÿ  *{  *"}  *{ *"} *{ *"} *  0 ?  Š  {û  Y}û  {ü  X}ü  {û  "    6*(È 3A"   A"   A{ø  o[  
+ZX(× (Î {C  
+(Î {D  
+(H 
+}ı  *(È Y5+-[(Õ ,R(Ğ (/ 
+,B(I 
+
+ (Î  "  ´B4+"    }ü  "  HB"  HB{ø  o[  
+ZX(× *(È .K(Ö ,C{ø  o[  
+"333?41(È .(Ê +"  pB"  ğB{ø  o[  
+ZX(× *(È ,Y5+9Å   8µ   {ı  {ø  o[  
+"   ?Y"ÍÌÌ?k"333?ZXZX"  A"  ØA{ø  o[  
+ZX(Ê  ( 
+ZX(Ì  ( 
+ZX(É  oJ 
+,6"   ?(Ï  oJ 
+, }ı  "33³?["  À@X(× *X?Cÿÿÿ(Ê "   B"  ŒB{ø  o[  
+ZX(× * 0 ı   ‹  (Î  
+"   ?2)(Ê  (Ê  Y[(Ì  (Ì  Y[sH  
++{ı  ( 
+{ı  ( 
+sH  
+(È @†   (Î {C  
+"   @Z{C  
+X(Î {D  
+"   @Z{D  
+XsH  
+{C  
+{C  
+Z{D  
+{D  
+ZX( 
+	"ÍÌÌ=6{C  
+	[{D  
+	[sH  
+(Ï "  @A}û  *(Ï "  @A(× *   0    Œ  k"ò˜@Z
+k"   ?X( 
+(È YE      
+      +"ÍÌ@+"š™@+"333@+"š™Y@	Z(Ê (Ê  ( 
+ZX(Ê (Ì  ( 
+ZXsÉ  *  0 >   $  {ü  "  aDşş
+,("   @7"  A2"  ˆA7"  ¨A4+
+*  0 *     "  @A7"  `A2"  °A/
++"  €@4
++
+*  0 ,     
+(Ì X(É (Ë }û  	(Í *²} } } } } (?  
+*.Ğ?  (@  
+*{ *"} *{ *"} *{ *"} *{ *"} *{ *"} *  0 @     sJ  
+
+rı poK  
+&rù  poK  
+&(å ,	 oL  
+&}oL  
+&oM  
+*0 ®     (N  
+r poK  
+&(Ú oÚ  
+&r poK  
+&(Ü 
+ ş¾  oM  
+oK  
+&r3 poK  
+&(Ş 
+ ş¾  oM  
+oK  
+&rG poK  
+&(à 
+ ş¾  oM  
+oK  
+&ra poK  
+&(â oÚ  
+&*.(ç ş*N.,oê ***  0 „       (O  
+(Ù oP  
+ )UU¥Z(K 
+{ oL 
+X )UU¥Z(U  
+{ oV  
+X )UU¥Z(U  
+{ oV  
+X )UU¥Z(U  
+{ oV  
+X )UU¥Z(Û  
+{ oÜ  
+X*6u?  (ê *  0 ›       ;’   9Š   (Ù oÙ (W  
+,w(K 
+{ { oM 
+,_(U  
+{ { oZ  
+,G(U  
+{ { oZ  
+,/(U  
+{ { oZ  
+,(Û  
+{ { oİ  
+***sì * 0 C       (?  
+{ } { } { } { } { } *®(Ú Q(Ü T(Ş T(à T(â Q* 0 *    s` 
+}7 ru p(æ  
+-)r‰ p(æ  
+-$r£ p(æ  
+-(r± p(æ  
+-4+[()  ++j?  %~ ¢+Y?  %~ ¢%~ ¢+@?  %~ ¢%~ ¢%~ ¢%~ ¢+?  %~ ¢%~ ¢	şa sN 
+(*  +o[  
+~6 %-&~5 ş_ sP 
+%€6 (+  +kZ+"	šoà kY%"    5*X	i2×*boÚ oÚ iY(R 
+š*’oÜ o[  
+oŞ oÜ Yk"¤p}?XZiX*0 Â     2o[  
+(S 
+."š™™>+"ÍÌ?6rı psT 
+*r£ p(æ  
+,%o[  
+"333?2r» psT 
+*rá psT 
+*r± p(æ  
+,o[  
+"33³>4r» psT 
+*ru p(æ  
+-r‰ p(æ  
+,
++
+-rû psT 
+*rá psT 
+*fX0XdZ<Zşş**0 ^     (U 
+,!(S 
+,.
++"ÍÌL?
++"ÍÌÌ?
++"  €?
+(ô (F 
+-ş…  *(G 
+Zs 
+*  0 †   ‘  1
+..2+Tş…  
++j-"   A+"   A"  pAo[  
+ZXs 
+
++F-"  À@+"  @@"  Ao[  
+ZXs 
+
++"-"   @+"  €?"  €@o[  
+ZXs 
+
+*  0 ¶       »  %r p¢%r' p¢2rŞ psØ € »  %r p¢%r' p¢2rŞ psØ € »  %r; p¢rW psØ € »  %rc p¢r psØ € »  %r‹ p¢(r« psØ € *Ú} r» p(
+ } sV 
+} sW 
+} (?  
+*{ *F{ o 
+oK 
+* 0   ’  { 2BdjX} { oX 
+
++ (Y 
+o¼ ,Ş (Z 
+-çŞ ş  o  
+Ü{ 2q ú   jX} { oX 
+
++ (Y 
+"  €>o¾  (Z 
+-æŞ ş  o  
+Ü{ ~: %-&~9 şe s[ 
+%€: o\ 
+&{ /* Ğ  jX} { {! 
+{" 
+o# 
++($ 
+(ú (& 
+-çŞş`  o  
+Ü* (     =      n Œ      ó     0 P  “  sh 
+}= {= (€  
+,{= o] 
+,{= o{ 
+-*{ o { {= {s  
+o^ 
+şşø s 
+( (ó (F 
+,
+(G 
++{ {= {s  
+o_ 
+&*" `jGZj{ {= {s  
+o` 
+-{ {= {s  
+Xoa 
+*{ şi s[ 
+ob 
+,#{ {= {s  
+	j[X(c 
+oa 
+*	2{ (£ ,*{= (û ,{ {= {s  
+Xoa 
+*0 ˆ  ”  sj 
+}> { ~; %-&~9 şf sd 
+%€; (,  +2*ş-  { { 
+(œ 8ì   (ø "ÛI@Z"   @Z"  À@X"  °A(ø ZX| 
+{! 
+(W 
+ZX| 
+{" 
+(X 
+ZX(É  { (¡ ,x{ (  ( 
+,`( 
+{ ( -H{ (Ÿ ,9( 
+( 
+-( 
+{ ( ,( 
++X?ÿÿÿ( 
+,
+( 
++*{ 	{! 
+(g 
+	{" 
+(g 
+oe 
+%-&+{f 
+%-&rı pşk so 
+şø s 
+(î -*og 
+şø s 
+( (ñ şø s 
+(ğ { ~< %-&~9 şg sd 
+%€< (,  +{ 
+X(æ 
+    (h 
+(ò -*si 
+8®   k"ò˜@Z"  @@k"   ?X(j 
+Z{ 	{! 
+(W 
+ZX	{" 
+(X 
+ZXsÉ  (  ( 
+,J( 
+{$ 
+	{$ 
+Y(@ 
+"   @4'{ ( -{ (Ÿ ,	ok 
+XZ/ol 
+?<ÿÿÿol 
+/*	{ 
+(  
+		"    }$ 
+		( 
+"  ÀA(‰  
+(ù  
+
+{ 
+0ş-  +{ 
+{! 
+
+{" 
+sÉ  (  ( 
+,'( 
+{ ( -{ (Ÿ -rı psT 
+	s 
+	( 
+(< 
+(m 
+(ø "   ?2"  4Â+"  4B(‰  
+{ 
+(ù  
+	(  
+{ (n 
+{! 
+{" 
+(E 
+s² { oo 
+rÇ poâ ol 
+Œ¾  { 
+Œ¾  (— 
+(» 
+*0 ?   •  { oX 
+
++ (Y 
+oÀ  (Z 
+-ëŞ ş  o  
+Ü{ op 
+*     %     r} } } (ù 
+*>(Â 
+}ú 
+*   0 ´  –  { o´ oÈ .2{ 
+oq 
+-%{ 
+|¨ 
+{© 
+-{ 
+oz 
+(v  
+,*{ { o´ oÌ ..{ o´ oÌ } (˜ 
+"  €@(r 
+ZX} (˜ 
+{ 4*{ o´ { oÔ 
+{ o´ oÈ ,"ÍÌL?+"   @ (Ê  (r 
+"   @Z"  €?YZX"     (Ì  (r 
+"   @Z"  €?YZXs 
+} | { 
+{ü  
+| {! 
+| {" 
+oİ 
+"  €?X}$ 
+(˜ 
+{ o´ oÈ ."   A+"   BX"  `A(r 
+ZX} { { 
+{ 
+(™ "  À?6{ 
+os 
+**ê(˜ 
+} { 
+{ 
+{ü  
+{ o6 
+{ 
+ot 
+o8 
+* 0 }       { o´ oÈ .h{ { o´ oÌ 3P(˜ 
+{ Y"  4B4={ 
+{+ 
+{u 
+"   ?4&{ 
+|¨ 
+{© 
+-{ 
+{3 
+ov 
+ş**º{w 
+"   @"   @(r 
+ZX}x 
+{ 
+{+ 
+o5 
+*:}  (ù 
+*j(Â 
+}ú 
+"ÍÌÌ=}û 
+*  0 F       { 
+{y 
+(€  
+,-{ 
+{z 
+"   A7{  { 
+{y 
+{ 
+o¿ ( *  0 F       {  o´ oÈ 31{ 
+oz 
+(]  
+,{ 
+|¨ 
+{© 
+-{ 
+os 
+**†"    }" ~: 
+{ 
+{s  
+o{ 
+*( *0   —  {" (˜ 
+Y
+"    6"  À?0){ 
+{3 
+ov 
+,~: 
+{ 
+{s  
+o| 
+,*(˜ 
+"   @X(r 
+X}" {  o´ oÎ {C  
+"    {  o´ oÎ {D  
+( 
+¸  %Ğ” (} 
++f	˜{ 
+{ 
+{ 
+"  ĞA(~ 
+{$ 
+"    6/{ 
+{ü  
+o 
+-{ 
+{ 
+o€ 
+o8 
+*	X	i2”*F{ 
+{+ 
+o5 
+*:}# (ù 
+*>(Â 
+}ú 
+*   0 ƒ  [  (˜ 
+{% 22{ 
+oq 
+-%{ 
+|¨ 
+{© 
+-{ 
+oz 
+(v  
+,*(˜ 
+"  À@X"   A(r 
+ZX}% { 
+{ 
+{# oµ (  
+
+ "    }$ 
+ ( 
+{# o· ,"  °A6"  B4(r 
+"š™?4*"    "  pB(r 
+"   ?YZ"    (O 
+"  €?2	() 
++(P 
+(Q 
+
+{# oµ "  ÀA"   A(r 
+ZX(‰  
+(ù  
+}$ |$ { 
+{ü  
+|$ {! 
+|$ {" 
+oİ 
+"  €?X}$ 
+{ 
+{ü  
+{$ o 
+-{ 
+os 
+**ê(˜ 
+}& { 
+{ 
+{ü  
+{$ o6 
+{ 
+ot 
+o8 
+*  0 @       (˜ 
+{& Y"  ÈA4+{ 
+{+ 
+{u 
+"   ?4{ 
+{3 
+ov 
+ş**º{w 
+"   @"  €@(r 
+ZX}x 
+{ 
+{+ 
+o5 
+* 0    ˜  
+}( }) }* * 0    ™  
+}( }) }+ * 0      
+}( }) *  0    š  
+}( }, *  0 (   ›  
+<  %¤<  }( }) }, *0 “   \  o 
+}( o‚ 
+}) o 
+}* o 
+o 
+oƒ 
+sb }+ o 
+
+1r% ps„ 
+z<  }, +'{, o… 
+o… 
+o… 
+s 
+¤<  X2Õ* 0 Ë   \  († 
+{( o‡ 
+{) oˆ 
+{* Òo‡ 
+|+ (c Òo‡ 
+|+ (e Òo‡ 
+|+ (g Ño‰ 
+{, i(R 
+
+Òo‡ 
++I{, <  {! 
+oŠ 
+{, <  {$ 
+oŠ 
+{, <  {" 
+oŠ 
+X2³* 0   œ  -*o´ 
+-}{( -t{* 0k(‹ 
+,a{Œ 
+,Y{ 
+-Q{l 
+om 
+u_  ,<(€  
+,4{) om 
+u5  	,	(€  
+,(S %-&*	{* ([ *o¼ 
+
+,(€  
+-*{( YE         !   -   *{) {+ ( *{) ( *{, ( *{, i3{, £<  {) ( *   0 ¸     {ü  
+om 
+u5  %-&+o} 
+%-&rı p
+r½ prE p(c şM  oM  
+(c ,rı p+(e (ë 
+(å  
+(µ 
+(g Œ¾  rQ p(e ](ë 
+(¾ 
+(µ 
+(Ç 
+(å  
+"    (· 
+*²(< (’ (… r] p(µ 
+"    (· 
+*J(  +}, ( 
+*0 œ     ~0 o 
+(-  +(  +
++:£<  ~0 o‘ 
+(€  
+,~0 o‘ 
+o# ~0 o’ 
+&Xi2À
++5£<  ~0 	o“ 
+,	(€  
+-~0 		(" o” 
+Xi2Å*0 Q   Ÿ  ~0 o• 
+o– 
+
++ (— 
+(€  
+,ol  
+(ø 
+ (˜ 
+-ÜŞ ş¤  o  
+Ü~0 o™ 
+*       (8     0	 ¾      {! 
+{" 
+o# 
+
+8‹    ($ 
+(€  
+,o] 
+ş+-({ 
+(™ 	"  ªB2	"  áC6+-@u`  ,	( +/~· 
+(  +o {s  
+ş-   À   of 
+ (& 
+:iÿÿÿŞ ş`  o  
+Ü*      ¯     0 v  ¡  (q  
+-)~µ 
+%-&+(¶ 
+%-&+o¼ 
+
+,(€  
+-*{ 
+(  
+( 
+"  ªB2"  áC6+,*~š 
+rq po› 
+,	oœ 
+-*"    { 
+{ 
+(Ÿ 
+(€  
+-*o  
+{ 
+~  
+(  
+() 
+"  ÈA(‰  
+(ù  
+o¡ 
+%o¢ 
+(  (£ 
+kZ"   @[Zo¤ 
+"  €?o¥ 
+o¦ 
+o.  +-ol  
+o/  +o© 
+" €"E"  /D"  áC[(ª 
+o« 
+(¬ 
+ol  
+o­ 
+o® 
+"   ?X(¯ 
+*v"š™?"
+×£="  ªBY" €¶C[(ª 
+*.s° 
+€0 *0 U   ¢  r‰ psp  
+%o0  +
+}5 %od  
+(< 
+"š™?(‰  
+(ù  
+~  
+(  
+o¡ 
+od  
+(± 
+o% *   0 K       }8 {7 (€  
+,{7 o© 
+{6 (€  
+,{6 o² 
+(l  
+"  4B(¯ 
+*2(  
+(³ 
+*0 É  £  r« psp  
+
+od  
+(  
+oh  
+od  
+(< 
+"333?(‰  
+o´ 
+o1  +}7 {7 oµ 
+{7 "  €?"ÍÌ?"®Ga>s¶ 
+o· 
+{7 "  PAo¸ 
+{7 "ÍÌÌ?o¹ 
+{7 oº 
+{7 o© 
+(' -*(l  
+o2  +}6 {6 o² 
+{6 o» 
+(¼ 
+(½ 
+"   B(¾ 
+"  ğA"   Bs¿ 
+(À 
+"ff¦?"ffæ?s¿ 
+(Á 
+"š™™?"ÍÌ@s¿ 
+(Â 
+"    "ÛÉ@s¿ 
+(Ã 
+"R¸?"R¸?"
+×#?"{®>sÄ 
+(Å 
+(Æ 
+Z(Ç 
+(È 
+{6 oÉ 
+"   @(Ê 
+(Ë 
+{6 oÌ 
+(Í 
+"  €@(Î 
+"  €>(Ï 
+"  ´Â"    "    s 
+(Ğ 
+{6 oÑ 
+(Ò 
+"  €?"    "   ?"  €?"  À@(Ó 
+sÔ 
+(Õ 
+{6 oÖ 
+(× 
+(Ø 
+"  €?"    "    "  €?"33³?(Ù 
+sÔ 
+(Ú 
+"  €?"    "    "  €?"    (Ó 
+sÔ 
+(Û 
+"  €?"    "    "  €?"333?(Ù 
+sÔ 
+(Ü 
+{6 oİ 
+(Ş 
+sß 
+> %"  €?"ÍÌL?"š™?s¶ 
+"    sà 
+¤> %(á 
+"Âõ=sà 
+¤> ? %"    "    sâ 
+¤? %"  €?"
+×£=sâ 
+¤? %"š™?"š™?sâ 
+¤? %"    "  €?sâ 
+¤? oã 
+(ä 
+(å 
+{6 o3  +%oç 
+%o‹  
+%oè 
+"   @oé 
+{6 oê 
+*   0 È   ¤  {8 -(˜ 
+{9 2{7 (€  
+-*(˜ 
+"ìQ¸=X}9 ~µ 
+%-&+(¶ 
+%-&+o¼ 
+
+{7 (€  
+,"{ 
+{5 (  
+(÷  
+"  ıEş+o© 
+{7 oë 
+,2{7 "ÍÌ¬?"   ?(˜ 
+"33@Z|5 {! 
+(ì 
+ZXo¹ 
+*0 j  ¥  ~4 ,~3 (€  
+,~3 *~4 ,	~3 -*€4 ~í 
+oî 
+~F %-&~E şn sï 
+%€F (4  +~G %-&~E şo sğ 
+%€G (‰ 
+(5  +oò 
+
+8­   oó 
+o6  +8   	šsp oõ 
+-uoö 
+}H {H ,^{H (€  
+,P~2 şq so 
+(	  +,7rµ po÷ 
+r· p{H o÷ 
+(¾  
+(» 
+{H %€3 Ş6	X	i?iÿÿÿo  
+:HÿÿÿŞ
+,o  
+Üré p(» 
+%€3 **     Œ ¿K
+    (ø 
+*R»  %rl p¢€2 *z}: }; }< }= *{: *"}: *{; *"}; *{< *"}< *{= *"}= *0 @     sJ  
+
+rx poK  
+&rù  poK  
+&(4 ,	 oL  
+&}oL  
+&oM  
+*0 ‚     r‚ poK  
+&(+ oÚ  
+&r” poK  
+&(- 
+ ş¾  oM  
+oK  
+&rª poK  
+&(/ oÚ  
+&rÀ poK  
+&(1 
+ ş¾  oM  
+oK  
+&*.(6 ş*& (9 *0 V       (Û  
+{: oÜ  
+ )UU¥Z(U  
+{; oV  
+X )UU¥Z(Û  
+{< oÜ  
+X )UU¥Z(U  
+{= oV  
+X*^uH  ,¥H  (9 **  0 a       (Û  
+{: {: oİ  
+,G(U  
+{; {; oZ  
+,/(Û  
+{< {< oİ  
+,(U  
+{= {= oZ  
+**Š(+ Q(- T(/ Q(1 T*j-~A +~@ (= ]š*~~>  ï  X(= ~> i]£H  ** ±y7Zd*r(H 
+"ÛI?["   AX(ù 
+i]*b2"  HB[(ù 
+i2Z( 
+*0 a   ¦  1
+..&+<şM  
++Eo[  
+"  ˆAZiXsÖ 
+
++-o[  
+"  PAZiXsÖ 
+
++o[  
+"  à@ZiXsÖ 
+
+*N"  À@7	"  €Aş**   0      "  A/"  °@4
++
+*‚o[  
+"  À?ZiX<şşX(ß  
+*²o[  
+"   @Z"  €?Y"  ğB"  pB"   AkZX(„ 
+Z*  0 Ô      
+H  %rØ prø ps* ¤H  %r pr< ps* ¤H  %r^ pr† ps* ¤H  %r´ p
+rĞ ps* ¤H  %rô pr  ps* ¤H  %rø pr.  ps* ¤H  %rF  prd  ps* ¤H  %r  pr®  ps* ¤H  %rÌ  pr< ps* ¤H  %	rê  pr! ps* ¤H  €> Š  %rø psT 
+¤Š  %r† psT 
+¤Š  %rÌ  psT 
+¤Š  %r"! psT 
+¤Š  %r.  psT 
+¤Š  €? »  %rR! p¢%r\! p¢%rh! p¢%rr! p¢%r|! p¢%r‚! p¢%rŒ! p¢%r–! p¢%r ! p¢%	rª! p¢%
+r´! p¢%r¾! p¢%rÈ! p¢%rÒ! p¢%rÜ! p¢%ræ! p¢%rğ! p¢%rú! p¢%r" p¢%r" p¢€@ »  %r" p¢%r" p¢%r&" p¢%r0" p¢%r:" p¢%rB" p¢%rL" p¢%rV" p¢%r`" p¢%	rj" p¢%
+rt" p¢%r~" p¢%r†" p¢%r" p¢%rš" p¢%r¤" p¢%r¬" p¢%r¶" p¢%r¾" p¢%rÈ" p¢€A *®}J }K }L }M }N (?  
+*{J *{K *"}K *{L *{M *{N *"}N *{O *"}O * 0    §  (N 
+Y5+*   0 %   ¨  (L ş
+,(N ,3+
+*z(L 3(K HjX2(M *0 r   ©  (N 
+Y5+,-(M (O (L (N .(Q ,
+şm  *(N 3	(L .,
+şm  *(L sú 
+*  0 p       rÔ" pD %(G jŸ%(H jŸ%(J jŸ%(K Ÿ%(L jŸ%(N jŸ~J %-&~I şt sû 
+%€J (7  +(Ş 
+*0 ö   ª  ;oG  
+
+D i.*+š(E  
+D (ü 
+-*X2ß–	j2		 ş   j1+-"–(ı 
+  N  j0–(ı 
+  N  jş+-–j2j1+-–j2j1+,*–i–i–i–sF %–ioM %–ioO *r}Q }R }T (?  
+*{Q *{R *"}R *{S *"}S *{T *"}T *{U *"}U *^(Z (W oè  şş*–(W oè  (Z "  À?ZX(„ 
+([ *Z}^ }_ }` *{^ *"}^ *{_ *"}_ *{` *"}` * 0 @     sJ  
+
+rØ" poK  
+&rù  poK  
+&(j ,	 oL  
+&}oL  
+&oM  
+*0 w   «  ræ" poK  
+&(c 
+ şM  oM  
+oK  
+&rø" poK  
+&(e ş¾  oM  
+oK  
+&r
+# poK  
+&(g ş¾  oM  
+oK  
+&*.(l ş*& (o *ş(ş 
+{^ oÿ 
+ )UU¥Z(U  
+{_ oV  
+X )UU¥Z(U  
+{` oV  
+X*^uN  ,¥N  (o **   0 I       (ş 
+{^ {^ o  
+,/(U  
+{_ {_ oZ  
+,(U  
+{` {` oZ  
+**f(c T(e T(g T*2{ 
+t5  *{ 
+|¨ 
+{© 
+-{ 
+oN 
+ş**j(Â 
+}ú 
+"ÍÌÌ=}û 
+* 0 m       {b "ÍÌL=Y}b {b "    0${ 
+os 
+,~: 
+{ 
+{s  
+o| 
+,*"ÍÌL?"ÍÌÌ>(r 
+ZXZ}b { 
+(«  *2"    }b *(ù 
+*  0   ¬  }d {c oR 
+{ 
+{ü  
+Ğ¤  (@  
+{ 
+{ 
+"  ĞA"   A"  ĞA( 
+{c oS 
+&"ÿÿ
+{c oT 
+8‹   (U 
+u¤  ,{{ 
+-suF -ko{ 
+,c{ 
+o 
+oz 
+u5  ş	/B-	"  DC06	"  A6!-{ 
+o 
++{ 
+o 
+,	}d 
+(V 
+:iÿÿÿŞş/  o  
+Ü{d (v  
+*      d     ¢{ 
+{d  È   o1 
+{ 
+{d o 
+*
+*JsI 
+}c (ù 
+*Z(r ,(q o^ **oü 
+*  0 h       (q oz { 
+o 
+~e ş„ s 
+s.  }f "    }i "    }j }g { 
+(›  { 
+(ª  *0 ^  ­  { 
+oz 
+
+-*{g (v  
+,}g (q |Ï  s	 
+(
+ 
+{ 
+o 
+{j "ÍÌL=Y}j {i "    6p{i "ÍÌL=Y}i {h { 
+o 
+"  À?(t {h { 
+{ 
+(™ "š™?4"    }i {i "    5L"ÍÌÌ?}j +?"  @4{j "    5	(€ +!{ 
+(ª  { 
+{ 
+"  ğAo 
+{i "    5~e o
+  5{ 
+o 
++{ 
+,{f o5  ş+(˜  ,{ 
+o 
+o 
++	,	( +(q {i "    0O-0{ 
+o 
+,,	,r# p+5r@# p+.rP# p+'r`# p+ {f o5  -rp# p+r|# p+r# p}Ø  {f "ÍÌL=o6  ,(q o{ {f o/  ,(q o{ {f o1  ,{ 
+(™  {f o3  ,{ 
+(š  *  0 s       (q o{ { 
+(˜  { 
+(š  (q |Ï  ( 
+{ 
+(i  
+oL 
+{ 
+(ª  (q oz (q r— p}Ø  }g * 0 œ   ®  { 
+{ 
+(®  "  4CX
+¸  %Ğ“ (} 
++\˜{ 
+{ 
+{ 
+	X"  À@(·  ( 
+,+( 
+"   @}h }i (u *Xi2"  €?}j *0   ¯  { 
+o 
+
+o 
+{ 
+{ü  
+{! 
+{" 
+o# 
++>($ 
+	(€  
+,.	oN 
+-&	o 
+(œ  -	o 
+(œ  ,İ   (& 
+-¹Şş`  o  
+Ü(S %-&+
+(X o %-&(8  +o 
++6o 
+(€  
+,${ 
+(v  
+,o 
+(œ  ,Şo  
+-ÁŞ,o  
+Ü**      . Ky      ­ Cğ     (v *0 7       "  °A"ÍÌL?"ÍÌL>"ÍÌÌ>"ÍÌŒ?"ffæ?#"  ÈA"   @s  €e *(r 
+*f(r ,(q o^ ş**oü 
+*{k -{ 
+s°  }k }l (u *   0 >  °  (˜ 
+(q {Ö  4A(q {×  s 
+(Š { 
+(q {×  (< 
+"ÍÌÌ?(‰  
+(ù  
+oL 
+*(q {Ó  ( 
+,d( 
+
+{ 
+{ 
+(™ "š™™?6D{l ,}l {k o²  (u { 
+o 
+{ 
+ot 
+"  @@(t *(q {Ô  (Š (q {Ô  ( 
+,5( 
+{ 
+o 
+{ 
+(< 
+"š™™>(‰  
+(ù  
+oL 
+*{k Ğ5  (@  
+o´  *¦{ 
+o 
+{k %-&+(²  { 
+(ª  *0 W     { 
+(ª  {l -<{k ( 
+,
+( 
+
++{ 
+|# 
+{$ 
++{ 
+(®  o±  }l *(v * 0 «  ±  r# p(
+ }x s' }y s& }z s¤ 
+}} s 
+}~ s 
+} s 
+}€ s 
+} j}„ "   B}Š }Œ (?  
+s| 
+{z r´# ps* s• }w }‘ 	}{ }ƒ { 
+%-&+{ 
+u¥  9©   { 
+9™   { 
+}Q {Q 9   { 
+}R {R 1k{Q | 
+{ 
+{R Z{Q | 
+{ 
+{R Z{Q { 
+{R Z{Q {  
+{R Zş} s! 
+sØ  }| +
+rÖ# p(» 
+~" 
+ş© s# 
+o$ 
+*{‘ *{~ *{’ *"}’ *0 K   ²  {~ o% 
+1{~ o& 
+(€  
+-( 
+-(i  
+*( *{~ o& 
+{ 
+*N{w {X 
+ è  j\*F{w o 
+oK 
+*J{w o 
+oe 
+*0 ¢   ³  {| ,oÙ  -{| oÛ  +{‚ ,(š ( 
+,{~ o% 
+1( {ˆ 2+{ 1" –   jX}ˆ { Y} (¨ {… /* è  jX}… (– *  0 °  ´  (ª {~ o' 
+++(( 
+(€  
+,oN 
+-o^ -o€ () 
+-ÌŞş¶  o  
+Ü{{ {| ,$oÙ  ,( -{x o ş++o+ ( 
+-(— *{w (¤ o^ -(B ,(¤ 8Ÿ   o^ 9   (B ,
+oL .~oL 3oM (’ oR o_ {~ o' 
++0(( 
+(€  
+,		|Ó  ş-  |Ô  ş-  () 
+-ÇŞş¶  o  
+Ü{ -(˜ 
+
+( 
+,o] {w (‘ (š "  ‘C5{ƒ (‘ o– +{~ o% 
+-{ƒ o— {~ o% 
+-_o^ -"  ¾B6"  €?oa ,o` ,o^ -(£ *"  ¾B6!"  pC5	(€  
+,{† 2(Ÿ *"  ‡C6(  *,o` ,o^ -"  ÒB6(£ *o\ ,6o^ -."  \C4&{Š "  €?Y%}Š "    5	(§ *    8K      "=_    0 ‚  µ  {x o ş“ s 
+(@ (U 
+,%(S 
+
+{| ,oÙ  ,{‚ ,*{„ j/(’ [jX}„ {„ (’ ZjX1(’ jX}„ (˜ ( 
+, {„ (’ jX1(’ jX}„ (’ {„ 2{w (¤ (A ,{w (£ ,*{w {! 
+{" 
+~L %-&~K şw sn 
+%€L (9  +(:  +o^ 
+1Ws~ ( 
+,( 
+}S +o^ 
+(” o* 
++ş s+ 
+(;  +(<  +{ 
+(™ *  0 Y   ¶  s€ 
+|T ş-  {y rs$ p(‘ ( 
+ş s- 
+o=  +,0ş-  *{T *ş{| (˜ "   B"  –Cş” s. 
+ş± s	 
+oİ  o  
+}‚ *   0 n   ·  {} oº 
++={‚ o  
+
+,}‚ (› *{} o/ 
+(0 
+#       @6*{‚ o  
+-¶}‚ (’ jX}„ *  0 ²       { o1 
+{€ o2 
+} } } (“ "ÍÌÌ>2+(“ "š™™>şsV ( "  ÈA"  pB(“ ZX}Š r$ p( oX Œ¾  oè  iŒ¾  ( o\ -rı p+ré$ p(— 
+(» 
+*  0 î   ¸  {| ,oÙ  -r% p*( ,r#% p*{| (˜ "    "  Cş” s. 
+ş² s	 
+oİ  ~M %-&~K şx su 
+%€M (  +
+-rK% p*}‚ (› ( o] "   @}Š ( "    (˜ oí  "  CY(ƒ 
+o[ re% p( oX Œ¾  (¶ 
+*  0 {   ¹  o^ 
+,'oG k"   ?XoH koJ k"   ?Xs 
+*oW oZ "ff&@oì  (Ê  {w (Ê  (Ì  oİ 
+"  €?X(Ì  s 
+* 0 2  º  s‚ 
+}U }V {~ şƒ s3 
+o4 
+&( {V 3{~ o% 
+-*{‡ 27~- 
+(€  
+,+ Ü  jX}‡ ~- 
+{~ o& 
+{ 
+Lo. 
+(« {V o^ ,(¦ *{~ o& 
+{V oZ +	"  €?X	{V oW oè  41{V oW 	"ff&@oì  { 
+(˜ (Î  "  à@2´	{V oZ 6{V 	o[ }‰ +[o^ -S(˜ 
+{Ö  6F{‰ Y @  j16{V {V oW oè  	"   @X(„ 
+o[ }‰ 8…   {V oW {V oZ k"  À?ZY"ff&@k"ÍÌŒ?ZXoì  {~ o& 
+(Ê  {w (Ê  (Ì  oİ 
+"  €?X(Ì  s 
+s 
+}Ó  X{~ o% 
+?iÿÿÿ*  0   »   Ü  jX}† ( 
+{w (Ÿ ,o^ ,
+oN .*oX 8
+  o^ -*oW oZ 	k"  À?ZY"ff&@	k"ÍÌŒ?ZXoì  +	(¥ {w (  
+
+( 
+9«   
+( 
+{w (› :   oW oZ oë  %{C  
+{D  
+(“ "   ?2r¿ p+r§ p(x 
+"    (E 
+"á.eBZ"    s 
+( 
+u5  		,"	o 
+{w 	o 
+{~ 	o5 
+	X	?ïşÿÿ{~ o% 
+-o^ -"  €@oa }‰ * 0 `   ¼  {~ o' 
+
++ (( 
+{w (¥  () 
+-ãŞ ş¶  o  
+Ü{~ o6 
+{ o7 
+} } *    !-     0	   ½  oX Y( 
+oY {s  
+(< 
+~? {s  
+(= ~? i]£Š  %{ 
+{ 
+~µ 
+r…% p{ 
+(< 
+"   ?(‰  
+(ù  
+€  % (/ (Ñ 
+ (1 sÓ 
+¢%(Ñ 
+sÓ 
+¢ş-  	o8 
+oX -bo^ ,oM o_ ( (’ {x o ş“ s 
+(@ (9 
+jX}„ {ƒ o— *Z}‚ ( ,(£ * 0 j   ¾  (  {ƒ o— ( %-&+(^ 
+,oM ( (’ {x o ş“ s 
+(@ (9 
+jX}„ *  0 9  ¿  
+8*  oW oW oè  oZ "  €@X"   @kZX(„ 
+],"  €¿+"  €?"  PA"  @@(“ ZXZoì  {w ((¡ 9¾   (Ê  (g 
+(Ì  (g 
+{w (Ê  (Ì  oİ 
+(g 
+X{w (  ( 
+,9( 
+{! 
+(g 
+{$ 
+(g 
+{" 
+(g 
+	(’ sF o_ ( o^ o> "    }‹ *X
+?Ïşÿÿ*   0 h     oG ZoJ X(= ]k"ÛI@Z"  €@[k"ff@ZX
+oG k"   ?X( 
+"   @ZXoJ k"   ?X( 
+"   @ZXsÉ  *0 $  À   oG k"   ?XoH koJ k"   ?X( 
+8‹   (¥ {~ o& 
+(Ê  oH k(Ì  s 
+s 
+}Ó  {~ o& 
+s 
+}Ô  {~ o& 
+{ 
+(™ "  `@4{~ o& 
+o^ ş+`X{~ o% 
+?dÿÿÿ,S,PoN -HoL 3?{‹ "ÍÌL=X%}‹ "  à@6!( o? -oM ( o_ *0 h       (€  
+,{w (£ -"   ?(: 
+-*o] } og 
+ş“ s 
+(C } r¯% p{ Œ¾  (¶ 
+(» 
+*0 ù  Á  {~ o% 
+,l{~ o& 
+(€  
+,Y"   ?(: 
+,M{w (‘  (š "  ‡C03(€  
+,+rù% p(; 
+,og 
+o< 
+%-&+(= 
+-*"    ( ,5o^ -,oW oZ oë  %{C  
+{D  
+(E 
+8&  	ş“ s 
+(D "5ú<ZX"  °A"  `A(“ ZX	{w (‘ {! 
+(W 
+	ZX(‘ {" 
+(X 
+	ZXsÉ  (  ( 
+9¥  ( 
+
+{w 
+(› :Š  {w 
+(Ÿ 9x  {> 
+~? 
+|Œ (@ 
+.
+(A 
+u¤  -*o 
+{w o 
+{™ 
+%-&+(>  +%-&sC 
+oD 
++>(E 
+{F 
+,,oG 
+1"ş«  Ğ5  (@  
+}H 
+oI 
+(J 
+-¹Şş»  o  
+Ü{™ 
+%-&+($  +%-&s 
+o  
++>(! 
+{" 
+%-&+,şŠ  Ğ5  (@  
+}# 
+"  pB}$ 
+(% 
+(& 
+-¹Şş  o  
+Ü{~ {~ o% 
+(” o& 
+ `	  o1 
+{ oK 
+*X
+?Ñıÿÿ*      ŞK)     ZK¥    0 ®   Â  {L 
+u_  
+,%(€  
+,{M 
+u¤  ,{ oN 
+-*} {~ ~N %-&~K şy s3 
+%€N oO 
+-*o€ { {s  
+oP 
+,*{ {s  
+{s  
+oQ 
+r& po} 
+( *  0 :  Ã  { oR 
+Y8’   { oS 
+(€  
+,ZoN 
+-R{~ o% 
+,d{ 
+(‘ (™ "  pB2L{w { 
+(› -{w (¥ { oT 
++{ oT 
+{ (€  
+`} Y<gÿÿÿ{ ,{ 0{ oR 
+1*} {~ ~O %-&~K şz s3 
+%€O oO 
+
+,8{ -{w { 
+(š "  4B4{{ { 
+( 
+o, *  0 X   Ä  {~ o' 
+
++0 (( 
+{Õ  , {Õ  }Õ  {w { 
+(  () 
+-ÇŞ ş¶  o  
+Ü*    =I     0 Î  Å  s„ 
+{~ oU 
+,0oN 
+-(o{ 
+, { 
+{ 
+(  
+(÷  
+"  €B6*o^ ,sb (® *(˜ 
+"   AX{ 
+	}Ö  }×  3_{€ {s  
+{s  
+sV 
+oW 
+-sb (® *u`  ,{s  
+( *(  +{s  
+o (¯ *{ {s  
+|W oX 
+9½   {~ ş… s3 
+oY 
+9¡   { {s  
+oZ 
+&~? {s  
+(= ~? i]£Š  %{ 
+{ 
+{ 
+{ 
+"š™?( 
+(< 
+"ÍÌL?(‰  
+(ù  
+~µ 
+(Ñ 
+sÓ 
+(i  
+"  DoÖ 
+sb (® *(­ (® *  0 õ  Æ  s† 
+{ 
+}X s[ 
+}Y oo 
++(op 
+o· 1oµ "  Do‡ Şo  
+-ÏŞ,o  
+Ü|Z ş]  {y r'& p{X ( 
+		şˆ s- 
+o=  +,,|Z ( 
+,|Z ( 
+(\ 
+" €»Do‡ {y rE& p{X ( 
+		~P %-&~K ş{ s- 
+%€P o=  +,10/{Y sb o] 
+{w o^ 
+	,U	o_ 
+1L	ş‰ s` 
+(?  +(@  +
+
+|a 
+(` 
+
+|b 
+(` 
+"   @() 
+(ù  
+" €;Eo‡ {s  
+(’ j[iX(= {Y oc 
+X]{Y oc 
+2{s  
+(’ iX(= ]sb *{Y od 
+*      % 5Z     0 0   M  u`  
+,{s  
+( *(  +{s  
+o (¯ *0	 $   Ç  ~· 
+{s  
+ ş-   À   of 
+*0 b   c  ~" 
+ş© s# 
+oe 
+( %-&+(^ 
+,oM (  {ƒ o— {y o) {z o% ( *š{w (Ê  "  pB(Ì  s 
+((¢ *–{w (Ê  "  pB(Ì  s 
+(¢ *:(?  
+}f 
+*2{f 
+o  
+*&{f 
+i*
+*
+*:{f 
+o#  
+*J{f 
+£$  Œ$  *sg 
+z
+*
+*sg 
+zsg 
+z6{f 
+o*  
+*6{f 
+o+  
+*sg 
+zsg 
+zsg 
+z2{f 
+o/  
+*&{f 
+i*6{f 
+£$  *&{f 
+i*
+*sg 
+zsg 
+z6{f 
+o6  
+*:{f 
+o7  
+*sg 
+z6{f 
+£$  *sg 
+z6{f 
+o;  
+*sg 
+zsg 
+zf(?  
+}› (h 
+} *&ş}› *  0
+ T  È  {› 
+{  E      o   Ğ   *}› { oC  €`  
+{  (i 
+€j 
+{!  (€  
+,{!  (k 
+{  {   ~l 
+(m 
+(?  }œ }› *}› { oC  €`  
+{  (i 
+€j 
+{  {   ~n 
+{ oD  (o 
+(?  }œ }› *}› { oC  €`  
+{  {   ~n 
+{ oE  { oF  { oG  { oH  (p 
+(>  *{œ *sg 
+z2{œ Œ¿  *0 C   É  {› ş3{ (h 
+3}› 
++sÓ 
+{  }  {Ÿ } *(Ù *f(?  
+}¡ (h 
+}£ *   0 1     {¡ 
+ı.3
+ Ş(Ş Ü}¥ }¦ ş}¡ *            0 û   Ê  {¡ {¤ ,;Œ   
+İÚ   }¡ {  od  
+oq 
+}¥ ı}¡ 8ˆ   {¥ o  
+t!  	o÷ 
+rµ p(¶  
+,e	oA  +}¦ }§ +8{¦ {§ š}¢ }¡ 
+ŞUı}¡ {§ X}§ {§ {¦ i2¸}¦ {¥ o  
+:hÿÿÿ(Ş }¥ 
+Ş(Ü Ü*      òò     0    Ë  }¡ {¥ u(  
+,o  
+*{¢ *sg 
+z{¢ *0 7   Ì  {¡ ş3{£ (h 
+3}¡ 
++sÛ 
+{¤ }¤ *(â *Ê}¨ }© oI  }ª (˜ 
+"  pAX}¬ (?  
+*ò{ª ~\ %-&~[ şŒ sr 
+%€\ os 
+-(˜ 
+{¬ ş**.sç €­ *(?  
+**{« ş*oå *:(?  
+}° *&ş}° * 0 |     {° 
+,.%*}° +3(Ç  
+€+  }± }° *}° {² ~,  3(R  ~*  ot 
+1{² ~,  .³{² ~,  3ö€+  *{± *sg 
+z{± *Z}¸ }¹ }º *{¸ *"}¸ *{¹ *"}¹ *{º *"}º *   0 @     sJ  
+
+ra& poK  
+&rù  poK  
+&(ø ,	 oL  
+&}oL  
+&oM  
+*0 w   Í  rm& poK  
+&(ñ 
+ ş<  oM  
+oK  
+&r& poK  
+&(ó 
+ ş<  oM  
+oK  
+&r& poK  
+&(õ ş¿  oM  
+oK  
+&*.(ú ş*& (ı *ş(u 
+{¸ ov 
+ )UU¥Z(u 
+{¹ ov 
+X )UU¥Z(w 
+{º ox 
+X*^u_  ,¥_  (ı **   0 I       (u 
+{¸ {¸ oy 
+,/(u 
+{¹ {¹ oy 
+,(w 
+{º {º oz 
+**†(ñ <  (ó <  (õ R*(?  
+*:{½ o¿ 
+*(?  
+*:{¾ o¿ 
+*.s €¿ *(?  
+*ş*ş*z({ 
+{| 
+k"ÍÌL?Z"  ¯Cşş*"(} 
+*
+*(?  
+*0 K     {Å {s  ‘-*{Æ  oc 
+-%{Æ {Ç {Å (à  oJ 
+%
+od 
+ş*(?  
+* 0 K     {È {s  ‘-*{É  oc 
+-%{É {Ê {È (à  oJ 
+%
+od 
+ş* 0 }  Î  s 
+}Í }Ì s~ 
+{Ë "   A[iX|Ì (Ê  {È {d  kY"   A[(w 
+i|Ì (Ì  {È {e  kY"   A[(w 
+iY( 
+8   	Y( 
++o{È {s  {È {q  ZX‘,J{È {È {q  ZX(à  {Ì (Î  {Ë 5{È {q  ZXo 
+X{È {q  Y	X(R 
+>uÿÿÿX{È {r  YX(R 
+>Eÿÿÿş s€ 
+(B  +~Ä %-&~¿ ş	 s. 
+%€Ä (C  +(D  +*(?  
+*   0     w  {Í {È (à  
+ {Ì (Î  *(?  
+*b{Î .{Ï o‚ 
+**f(?  
+}Ğ (h 
+}Ò * 0 8     {Ğ 
+ı.3
+ Ş( Ü}Ü }Ş }ß ş}Ğ *         0   Ï  {Ğ {Õ ,;Š   
+İõ   }Ğ {Ó }Ü }İ 8±   {Ü {İ š{Ö {Ø {Ú 	(ß  o  
+}Ş ı}Ğ +C{Ş o  
+}ß {ß }Ñ }Ğ 
+Şrı}Ğ {ß ,
++}ß {Ş o  
+-°( +( Ş:}Ş {İ X}İ {İ {Ü i?<ÿÿÿ}Ü 
+Ş( Ü*  A                    n}Ğ {Ş ,{Ş o  
+*{Ñ *sg 
+z{Ñ * 0 g   Ğ  {Ğ ş3{Ò (h 
+3}Ğ 
++s 
+{Õ }Õ {× }Ö {Ù }Ø {Û }Ú {Ô }Ó *( *f(?  
+}à (h 
+}â *   0 F     {à 
+ı.3
+ Ş( Ü}ì }í }î }ï }ó ş}à *           0 :  Ñ  {à {ã E      ®   Â  ¿  
+İ  }à s }ì {ì {ã }È {ì {ä }Ê {ì {æ }Ë (Ù  -
+İ¹  {ì sn 
+}É {ì {è o }î {ì {ê o }ï }á }à 
+İf  }à "  zE|è {ê (Î  "   @Z"  DX(„ 
+}ğ }ñ }ò 8ç  s }í {í {î {ñ oƒ 
+}Î {ì {í {Î o 9“  {ò X}ò {í s„ 
+}Ï {í {Î {ğ {ì ş s… 
+{í {Ï (á  o  
+}ó ı}à +){ó o  
+&}á }à 
+İR  ı}à {ó o  
+-Ê( }ó {ï {í {Ï %ş‚ 
+s† 
+o‡ 
+	/{î {í ş s† 
+oˆ 
+&	?›   sx 
+{ï 	oƒ 
++.(à  (â  oz 
+{í {Ï o‰ 
+{Š 
+/Ío‹ 
+(ä  (ä  (ã  (ä  sæ  o{ 
+/
+Şh}á }à 
+ŞU}à 
+ŞJ{ñ X}ñ {ñ {î oŒ 
+/{ò /{ï oŒ 
+=ìıÿÿ
+Ş( Ü*  A         1  1         n}à {ó ,{ó o  
+*{á *sg 
+z{á * 0 g   Ò  {à ş3{â (h 
+3}à 
++s 
+{ã }ã {é }è {ë }ê {ç }æ {å }ä *(# *f(?  
+}ô (h 
+}ö *^} } ş}ô *   0 ü  Ó  {ô 
+{ı ,	;u  *}ô {÷ "ÍÌL?[i}  {ù {û sV 
+o 
+ Æ  } +{ s~ 
+¢X 2ê{ š{û o 
+} } } 8@  { {  ]š} } 8ä  { { oƒ 
+{ Y} {ù 	o‰ 
+{| 
+{ @’  8Q  ]Y[Y	{q  ]X	{q  [X	;  ?  	?	  {q  <ü   	{r  <ï   	{q  ZX
+{ş 
+o 
+9Ï   ,(,${s  	X‘-{s  	{q  ZX‘9£   ,-
++{s  	‘3{s  
+‘ş+{ -+Z[X{  0V{ù 
+o 
+,{| 
+1:{ù 
+	sV 
+o 
+{  ]š
+o 
+{ X} X	?¦şÿÿ{ X}  ]-}õ }ô *}ô { X} { { oŒ 
+?şÿÿ{ o 
+} { X} { 1{ {  >¦ıÿÿ*{õ *sg 
+z2{õ Œ¿  *0 g   Ô  {ô ş3{ö (h 
+3}ô 
++s% 
+{ı }ı {ü }û {ø }÷ {ÿ }ş {ú }ù *(+ *f(?  
+} (h 
+}	 *   0 n     { 
+üYE                        + Ş(0 Ü Ş(1 Ü} } } } } ş} *     / 1      9 ;     0 a  Õ  { {
+ E      %  /  Í  ê  
+İ0  } s
+ } { {
+ }Å { { }Ç (Ù  -
+İí  { sn 
+}Æ s~ 
+} { "   A[iX| (Ê  {d  kY"   A[(w 
+i| (Ì  {e  kY"   A[(w 
+i	Y( 
+8‚   	Y( 
++Y{q  ZX{s  ‘,:(à  
+
+{ (Î  		{ 7	{ 5{ o 
+X{q  Y	X(R 
+1’X{r  Y	X(R 
+>fÿÿÿ} 8£  { { oŒ 
+o0 
+{ oƒ 
+} { o‘ 
+{ { o 9C  s„ 
+} { " €;D{ ş s… 
+{ (á  o  
+} ı} +){ o  
+&} } 
+İ  ı} { o  
+-Ê(0 } { ~Â %-&~¿ ş s’ 
+%€Â (E  +~Ã %-&~¿ ş s“ 
+%€Ã (F  +(D  +oŒ 
+9W  o” 
+{ oŒ 
+o0 
+oƒ 
+s„ 
+} " €ÔD{ ş s… 
+{ (á  o  
+} ü} +){ o  
+&} } 
+İ  ü} { o  
+-Ê(1 } { { o 
+9–  { o• 
+8…   (– 
+(— 
+{| 
+{| 
+Yk"ÍÌL?Z"  zC7H{ o 
+,7{| 
+Y0){| 
+0{| 
+3/{| 
+(˜ 
+:oÿÿÿŞşÍ  o  
+Ü?Õ   sx 
++)(à  (â  oz 
+{ o‰ 
+{Š 
+/Òo‹ 
+(ä  (ä  (ã  (ä  sæ  { (à  oí  oê  
+
+(Î  "  ÀA4} } 
+Şj} 
+Ş_} } 
+ŞM} } } { X} { /{ oŒ 
+=Büÿÿ
+Ş(. Ü*   A4     ¤  ˜   <                X  X         n} { ,{ o  
+*n} { ,{ o  
+*{ *sg 
+z{ * 0 s   Ö  { ş3{	 (h 
+3} 
++s- 
+{
+ }
+ { } { } { } { } { } *(5 *(?  
+*Z{ {3 
+%-&*(™ 
+*Z{ {+ 
+%-&*(5 
+*F{ "    oš 
+*(?  
+*2{ o *(?  
+*J{ 
+{ ( 
+*(?  
+*Z{  s 
+o› 
+*(?  
+*6{@ 
+oœ 
+*.sH €$ *(?  
+**oL ş*oQ *oM  
+*.sM €( *(?  
+*(€  
+*.sP €* *(?  
+*o 
+*6r£& po¿ 
+*.sT €. *(?  
+*.( († *.sW €0 *(?  
+**{ 
+ş*{ 
+*>{¢ 
+uQ ş*(?  
+*ş{4 (¡ ,-{4 (Ê  (g 
+(Ì  (g 
+s 
+oh 
+ş**.s^ €5 *(?  
+*oà *(?  
+*0 +   ×  oÚ {8 %-&şb s 
+%
+}8 (G  +*6{7 o  
+*.sd €9 *(?  
+*oº *o¸ *o¸ *(?  
+*zoµ {= { 
+(™ "  \Cş*(?  
+*0 P       ~’ 
+(x 
+oy 
+,<{> ,2{> o¡ 
+-#{> rŞ p(æ  
+,rÉ& po¢ 
+ş****.sm €E *(?  
+*(€  
+*o÷ 
+*(?  
+*N{H o÷ 
+o¹  
+*.ss €I *(?  
+*6(E  
+(£ 
+*.sv €K *(?  
+*f(€  
+,o] 
+,o{ 
+**ş*R(€  
+,
+oN 
+ş**R(€  
+,
+oN 
+ş**
+*(?  
+*î{Q {R [{R [o¤ 
+-*{Q {R [{R [o¥ 
+*(?  
+*J{ 
+{S (™ *(?  
+*  0 /     |T ( 
+
+|T ( 
+-(\ 
+
+s 
+}T *(?  
+*(€  
+,oN 
+,{U {V (¡ ***(?  
+*>{s  
+{W ş*(?  
+* 0 R     {X (™ 
+4@{Y {! 
+|X {! 
+Y{" 
+|X {" 
+Y(> (? sb o] 
+*:s  
+}Z *^|a 
+(` 
+{X (™ *.s‹ €[ *(?  
+*oJ  *   BSJB         v4.0.30319     l   ô¬  #~  `­  Db  #Strings    ¤ Ğ&  #US t6    #GUID   „6 ø>  #Blob         WŸ¢+	   ú3      Q  Œ   \  Œ    3   ¥  ‹   Ğ     ×   )   ‘   Ó   N   Ğ         
+   7      G        H5      * I Ä* I W+ I r)œG  I   ß)’/ >+>: r*>: /*>: L*>: ä*>: ˜)>: ?) I k+ô6 oOô6 Z)ô6 3Rô6 õ7ô6 ôô6 'ô6 p	ô6 w	ô6 ©* I  @÷\ ¶ô6
+ Í)v0 Ú'  
+  Rv% DL  w ı0   ı   åN  
+ Ó7v% ¯) I Ñ „N   
+ \Bv%
+ Hv% ÿ ô6 =EM ó M *œG +'    w   » .J  · ‚F  
+ 3Rv% n@  Ë /   Õ;ô6 ô6 dA    }&ô6 \,   Ì  ë ·  
+ l
+v%
+ ^^v% …2   ×+   )   E   ¯a   Æô6 #B   ½'   ÿa   37   Ê	 ¨3   *+ I E
+ô6 +ô6 ª	#‚F   (:ô6 9ô6 U@   /\   a   M1œG •9   ±@   ×O  _b  _u  _Ğ   Qô6 L
+ô6 ¹
+ô6 ¨5n 4D   4   À
+ô6 Bô6 ó •	ô6 ™(ô6 ø)áH ëTô6 ±2ô6 O$œG Ï'>: ' ó-   çQ   ƒ=   ö   é   _   7  Ø&   Ó   å>  ×4   …   î+   ¶      LJ      ?   Ê+   ä`   Õ2   ˜2   !  _   ¤@  ÔC  ×”2   =V   ña·1 ˆR  'ÇN   İ^   	ô6    ¿?   ©B   Œ@   »=  #\:  K‚F   šÒ= >Ò= &v% ÄBv%
+ :Gv%
+ h4v% ì6v%
+ ÊSv%k¼"  kÇ"  kx"  k."  k]"  kE"  
+ ÒUv% pBv% V`   ]   ©   8ô6 ¨:  £ñ>   «[  «ÇN  _P   7   œ   P:M º^ô6 )\M h Z  +ô6 q!ô6 l= : »!ô6 ÎI : ğ?ô6 >0ô6 (Mô6 =N I ¡ô6 ı7ô6 ‹" İAv%
+ `Vv%
+ \9v% ,    õL   ÄS  Ë Û>  w ÷J   yA  
+ 2av%
+ ~Bv%
+ ¯ğ/ »A   ”I   ½N   F<ô6 a1  Ë Ê3  
+ ‘$v% `@  
+ ‘%v% y_>: 	$>: x=>:& ù0   µA   ©1ô6 Í;ô6 ı`   ş4   •=  
+ '.v% Å'   $3  ‹¨^   Mô6 «(·1 À·1 &   O   é   qL   „3   ô ? MBô6 Š „	   ÍO  Wl&  _ı  _Å   ¬   i;n ±;ô6 Ô!n x   ø1n $Gš. Êš. ¿2š. …5š. ÛUô6 c=n ¦n ıNn @'n /÷\ ¬5n *Y   ¹	   YœG Ş! I z@   û!   Ğ@   JO   /&   XL   Ñ   ³&   K   :   .4  * ":5 bL  W#  W!#   ıU      S   2   Ï   NL  w6&   üF   @O   <O   <   ÷;   É`   2   z4   Ã@   ¼:   K   K   ^!ô6 F   Å?n u;n ¯Bn#l:   Ö@Ò= 39  
+ >Gv% c>v% ³Dv%
+ Î&v%
+ ùDv%
+ ÈPv%k-  kÌU   v% F&v%
+ ó,v%
+ 9_v%
+ (_v% úQ   ß? ~ ×v% ‚
+ô6 kL   =T   PS   pa   !C   á?   |2  £   ƒ <J   ùM   Š;ô6 N   (@              -)KK9     †) I9     ı* I9     ‘* I9   € ‰T IE     ö!LPI     K>LPI 	   ?BLPE    æ@LPE  .  »\LPm  9   _TLPE " B €  $[LPE ( J   LP4 ( M € œ0LPE ) P  É\LPÙ - T  ²3LPE - X  |SLPE 9 |  àLPE = “ € ^LPE F ˜ € i%LPE F œ € WCLPE F ¡  TLPE G ¤ € wLPE J ¨   -LPE N ° € ËHLPE U ¶   Ä/LPI X À  +TLPE \ À  \LPE ` Æ 	 [Qá b É  ¯GQE d Ø  +QE u æ   |gNE w î € ¹TgNE € õ    Û3gN  € û   O\gNE € ı € AMgNE ‡   $"gNE ˆ € 2<gNE    Â!gNE ’ € ‰gNE    !LgNE    gNE ¤ "  €gNE ¦ '  {IgNE ¨ *€ G8gNE ¬ -€ |(gNE ® 4   èCÕI ¯ 5  ŞÕE ³ 5  ÏMÕE ¶ < ËÕµÃ K  	GÕE Ä S TAÕ½Ê ^  Æ3ÕI Ú € v(ÕE İ  aÕE İ “  G1ÕE İ •€ ÕE á ˜  uÕâ ¦  ¾ÕE ä ²  GÕI ò Ç ¾ÕE ø Ç °ÕE Ø 'HÕE î  ¶HÕE ö  T3Õı  .Õ   q3Õ# °0Õ5'€ ’LÕE -  ¢ Õa1"	 A4Õá :* ¦IÕE >;  k1ÕI CF œ>ÕE HF Z_ÕE PV  „ÕI Vb	 HGÕá ^b  ñ3Õaq rJÕcw ²SÕ<e{ `3Õ<k…  <LÕE mŒ   –  E “³  '  E •³  ÷'  I –Ó _  E ›Ó 
+   E ¡Û B  E ¨ä! W  E ­æ ?  E °ê Š  á ³ğ   á ´ğ   á ·ğ /  á ¸ğ 4   á »ÿ k  E ½ÿ ò  E ¾! W  E ¿ S  E Å
+ i  E È ø  E Ì Ú  E Î É
+  E Ğ   E à k  E ô% t
+  E - ò  E 7 Š  E ; ™  E =  ½  • ? k  E  C Ô  E !Eƒ j  E "G! W  E $G! W  E (L! W  E *Oƒ j  E -S! W  E .S! W  E 0V È   E 4[! W  E 5]   E 7`! W  E 9c €  E =h /  E >j  ¬Q  I ?l! W  E El /  E Hp! W  E Ir! W  E Ku   E Q| ƒ  E S~   E T€ û   E U‚   E W„ ¥  E X†  €  á [Š     á [Š! W  E [Š& 'KÏ)& F.Ó)& s9µ'µV€|Ö)V€BÖ)V€¸?Ö)V€ÃUÖ)'µV€·Ú)V€>(Ú)! ÍÖ)! ˆ…! ¶…! …! V…! ÷…! =…! Ÿµ! ı…! µ! ƒ… #Ş) â) ı'é) §S… jVµ Ì7 ³7 ›7 ‡.î) #Jò) @î)! *A! äö)! „g! šg! ‹g! ?g! 4NQ€ê…1 n0 * ”Qµ ¬Sµ! Vg! ^µ! ,g! „g! šg! šg! ‹g! ?g! Fg! g! Ïg! .g! ä
+*! ¢
+*! ®µ! µ6 ÂHÀ!V€ÄOµ6 òJÀ!6 wDÀ!6 €DÀ!6 ™NÀ!6 <IÀ!6 éMÀ!6 ¤HÀ!Q€uIµQ€Ñ…Q€f5…Q€!\…Q€™QµQ€ç…Q€b<…Q€… Ô^Q€-H… ]… x`… ‹.… ö@°! •?*Q€rµQ€W1µ1 Ó<*'µV€r%*V€ë%*V€®T%* ˜µ -7 â) ç[%*6 fJ
+*6 5K
+*! 3…! Y… µ ‡µ äµ íµ §)*V€X5µQ€ÖSµQ€£4µQ€G\…Q€€OµQ€uIµQ€dµQ€VGµ! •µ! )>µ! ZJÏ) t]µ! K3*! æ7* ¯gS€„\…S€ñ[…S€+7…S€¼3gQ€$agQ€#Hµ 	5… ˆ(… şg @*! ğ$K* r 4P* ñ7 k<µS€$agS€$agS€Ô!g! V_g! ’Zµ ZµS€$agS€0µS€ıAµS€Q9µS€Cµ şg ÜgQ€]GµQ€uIµQ€eGµ! ³(U* n0g \g -a7 k7 Ñ7 Ó<7S€$agS€µS€ÈHµS€,µ# GX*# )Ns*! ‡%ƒ*! v’*! v’*! İ—* Ê¢* g ç[§* ±?µS€5?…S€(?…Q€k\µ'µV€.#±*V€!T±*V€QC±* ¾…! ^/« `…S€²ZgS€FIgQ€Ô!g! r! Ù!¶*! ÕM»*! #Å* Û/Ê* ñµ! ¶Zµ! LIµ ¼Ï* ]5Õ*Q€ïg ÊØ* ç[Õ* àÕ*! Íİ*! tâ*! [ç*S€:/…Q€°µQ€š5µQ€og# _ì*# 7ö*! Ì +! _ + 1/7 ¬4+ ]'+ áOµ ŠL… *A6 <g1 &+'µV€O3+V€$>+ r 7µ # ç[6S€)8… ö
+
+! ‚ +Q€§J…Q€b_…! r! ^/+! N! _N! L-+! #Å* =Y… ·3… öP…! ı6+! ;+ 6'µV€×0@+V€K/@+V€B/@+V€Œ0@+V€/@+ â)V€+7…Q€\… §S… ¿`… ’.… )@+ +E+ áµ …I+ mQ+! BÀ!! ûµ! µ! wµ! ûgV€LµV€D'µV€WNµ1 J@6+1 J]6+1 D(6+1 @<6+1 .>6+Q€0µQ€Cµ rQ€5?…! ´8Z+! ¼H_+! ¢+i+ ]Õ* _Õ* ®3Õ* ¶r+ µ ±46 8µ &T… C[… ¶r+Q€Í… ]… ¶r+ ±46 &T… C[…Q€bJµ ±Qw+ bµ 4+ OG|+ ÒHÏ*Q€5?…Q€p…Q€ˆ<g1 íL+Q€T…1 nÀ! C3+ A7 6 J9“+ k]˜+ H7 ]…! ¸g! lµ! ıg! ãµ6 L+6 ˆK£+6 %8À!6 ]8À!V€.Cµ'µV€ &¬+V€´/¬+V€²¬+V€û%¬+V€¿MµV€k\µ! 3µ Fµ! Yµ! ƒÕ* ¸¬+ µ¬+V€ó…! C±+ ãµ q… ´7 BÊ*'µV€§Q¶+V€¾¶+V€–`¶+V€Ú?¶+V€ë7¶+V€ˆK¶+V€d¶+! l¶+! pµ! XµT€3… ô1…! •?* ö^1 ¡5Ş) î@»+  S^ 6 Ğ0… H… -¿+ /7Q€H`…Q€k\…Q€û%…Q€` …Q€.…Q€|`…Q€Y\…Q€7µQ€QµQ€çUÃ+! r! ´8Z+! °PÆ+! )L¢*! ¥Ë+! µGĞ+! 03K*! "Ô+! )JŞ+! âè+! «õ+ @1ş+! #Å* ¢+Õ* àÕ* (Õ* v^Õ* &Õ* I3Õ* C!… e0… ‹ µ ^/µ T7 ­87 Ó7! tâ* (,3,3µ,! ƒL°!'µV€7é)V€—\é)V€ì[é)V€çé) ×(µ Y7 Pµ kT, fT, AK, ×(µ Y, Pµ AK, B$, ã	), _
+µ# Ö4,# _T,# 9P/, ÅM8,! 	5…6 ‰@, éE, E, ×(µ YU* ‡%µ Ü(O, 6.^ T76 ä^6 6.^! æ6! 6! Ë7 r 5'7 *3g *3g6 ‰R, Ş W, –_, i, À|, ü	, AKĞ+ °\* ;-+ AKĞ+ °\* ;-+ '1… E+ M—, Š\µ öPœ, ×(µ Y±+ Pµ ÈIª, ÃIª, AKĞ+ T7E+ O7E+ ø=E+ ó=E+ '1… "1… Bª, ã	µ _
+ş+ ğ
+±+ ×(µ Y±+ Pµ AKĞ+ ;-+ 6-+ '1… "1… T7E+ O7E+ ø=E+ ó=E+ d—, 1	´, 	¹, -
+¹, –
+… ü
+µ µ J8, ×(µ Y7 Pµ Ÿ?… š?… öœ, ñœ, C[µ 6[µ AKĞ+ y8Á, t8Á, %	µ 
+É,  
+µ å
+µ 5µ U¹, µ ×(µ Y±+ Pµ AKĞ+ ;-+ 6-+ z\… u\… •?E+ ‰?E+ á[… Ü[… C7, >7, dÒ, 		¹, %
+µ ˆ
+µ Ø
+œ, *œ, J8, &^ 
+#Z+ ÏQŞ ±×, İæ, -1Æ £ñ, K!û,6 ‰- 1- I- ®-6 ‰ - »%-6 ‰/- í4- Î>- c8@*6 ‰F- ¢ K-6 ‰U- –Z- Ák- ax- r6 ‰‚- $‡- Ó<>- 8	‘-6 ‰™- 9- ¨- §¨- AD  J$g'Ó)V€Æ3w+V€b^w+V€gw+V€fJw+V€áOw+6 ‰²- ·- tÁ- q4+6 ‰Ë- r Ğ-6 ‰Ø- i%- :_, Qİ- Ùİ- ğç-  >¯ ß µ 6 ÏQ+ AKç* v>, Ê=µ T76 Ó<ï- `§*6 ‰ù- éş-P     †ÎF  X     †ÎF p     †ÎF.      †ÎF      †ÎF        †ÎF. !    ÒQ¬ !    †é!#. !    †ò!(. %!    †1S -!    †10. 6!    †û6S >!    †70. G!    †à8S O!    †í80. X!    †Ò]S `!    †ß]0. i!    †È8S q!    †Ô80. z!    †º]S ‚!    †Æ]0. ‹!    †|1¹  “!    ††17. œ!    †xPS ¤!    †ˆP0. ­!    †›%¹  µ!    †¨%7. ¾!    †ØS Æ!    †ã0. Ï!    †–O.  à!    †P.  "    – ¨>. T#    † ò\I. h#    ‘ ª?P. œ#    ‘ ‹DV. ô#    Æ 0¶  @$     Nb.  N&    –bah.! Z&    –>ah.# p&    Æ š¹ % Š'    Æ 1LÕ % ˜'    æ1Lp.& á(    †  v.' ì(    ÎF{.' „)    † MR.( ñ)    †ÎFœ.3 *    †. 5  *    ’5 )*    †÷. 6 1*    ’6 :*    †N. 7 B*    Y’7 K*    †«.. 8 X*    † 3§.8 ˆ+     š. : ñ+     N8c: ,    Æ Ğ4­.< -    “ f7Ó> m-    Æ !ä> š-    † Œ` @ Ò-    ƒ O¶.@ ì-     1 A `/     m’A ¬/     9PÁ.B ¼/    †ÎF B Ä/    ƒÎFÌ.B š1    ƒW<Ô.D ¢1    ƒRIÚ.D ª1    ƒeD¶D ²1    ƒq ¶D º1    ƒÛM¶D Â1    ƒ\¶D Ì1    ƒ D@å.D       Ãü^. D       Ãï' D |3    „ÎF D „3    †ÎF D 3    Ã
+ü^. E ª3    Ãï' E Ğ3    “ 5ï.E 4    ‘ Á3÷.G 04    ‘ K>ÓH 5    ‘çFÓH £5    Æ +(ş.H ¥5    Æ u/. J ¨5    ƒ JT J Ñ5    †ÎF J Ü5    †ÎF/J L6    ÒQ¬V X6    †ø¶V `6    †/V i6    †U¹ W q6    †'U7.W z6    †åJ¶X ‚6    †îJ/X ‹6    †eD¶Y “6    †nD/Y œ6    †ÔD¶Z ¤6    †âD/Z ­6    †q ¶[ µ6    †~ /[ ¾6    †ÛM¶\ Æ6    †åM/\ Ï6    †\¶] ×6    †f/] à6    †PT¶^ è6    †[T/^ ñ6    †ÏJ¶_ ù6    †ÚJ/_ 7    †ùO¶` 
+7    †P/` 7    †S¶a 7    † S/a $7    Æ 0¶b p7     Nb.b ½8    –ba/c É8    –>a/e à8    Æ š¹ g :    Æ 1LÕ g  :    æ1L#/h „;    †  )/i Œ;    ÎF./i 0<    † MR4/j ¦<    †ÎFP/v Ë<    ÒQ¬z ×<    †RIb/z ß<    †^Ik/z è<    †*Ob/{ ğ<    †3Ok/{ ù<    †¥U¹ | =    †´U7.| 
+=    †ƒU¹ } =    †”U7.} =    – ¨w/~ y=    ‘ =\» „=    ‘ »U€ ¨=    Æ 0¶ ô=     Nb. ‡>    –ba‚/‚ “>    –>a‚/„ ¨>    Æ š¹ † !?    Æ 1LÕ † 0?    æ1LŠ/‡ ¹?    †  /ˆ Á?    ÎF•/ˆ ù?    † MR›/‰ @    – 3±/ €A    – "@ê
+ ÜA    ‘çFÓ’  D    “ Ÿº/’ vD    “ RÃ/“ ŠD    “ 7Ñ/” ÂD    “ çÙ/– úD    “  _Ù/— 4E    “ 63Ù/˜ ”E    “ 9à/™  F    “ rí/œ ÄF    ‘ «\÷/  G    “ o80¡ ÙG    “ &0¥ H    “ §0¥ °H    “ ã^0© 8I    “ )8.0­ €I    – ğ-;0° J    – Ñ(G0´ @J    – ¼/n¶ ‰J    – óM0· ¤J    “ Ÿ[R0¸ 0K    “ ;MÙ/º K    “ ¹TÙ/» ¸K    “ Ü<\0¼ pL    ‘ -í/À ÀL    “ f<j0Â .M    “ ğ<r0Ä `M    “ 4|0Æ »M    †ÎFŒÇ ÕM    ƒ îÅÈ N    ƒ ì] É $N    ƒ …QlÉ @N    ƒ 3‡0Ê tP     l`( Ì hQ    “ ü0Í ”Q    “ ˆ0Ñ DR    “ ²3¡0Õ \S    ‘ p2²0× ¨S    ‘ n'¹0Ø ˆT    “ Ë0Û ŒU    “ :Û0İ V    ‘ P!å0à 8V    ‘çFÓá DV    “ J î0á V    †ÎFù0â ³V    †wL. å ĞV    † ò\1å VW    †ïM¹ æ xW    † Æ^
+1æ X     N8cç X    – f7é HX    – ú7ê ˆX    ‘çFÓë ~Y    †ÎFùë Y    †[Sí –Y    †a0.í ŸY    †’Sî §Y    †˜0.î °Y    † z^1ï ıY    – N81ğ 8Z    Æ 0¶ó „Z     Nb.ó àZ    –ba 1ô ìZ    –>a 1ö öZ    Æ š¹ ø [    Æ 1LÕ ø 7[    æ1L(1ù i[    † MR.1ú |[    †ÎF61ü ì[    †ü^. ÿ[    †^Z¹ ,\    † ¨ ]    † 8F1?]    † 91]1t]    † N8y1¡]    † N8‘1Î]     P!¨1^     Q®14^     'Ë18_     HÒ1œ_    ‘ c2ã1ø_      Ë1 <`    †ÎFô1!¥`    †Pÿ1"­`    †2S"»`    † ¬2	2"Ô`    † …Q2"Œa    † ­2#b    † ‡2%\b    † 
+\1'©b    †ÎF (Ãb    ƒ ?P&2)Ğb    ƒ T+2*0c    “ °`52.lc    “É<C22¬c    ‘ Ÿ[M22ˆd    ‘ ëW26 d    “ Æ=\27Xe    “ Tc28ˆe    “ ?Pq2<˜e    ‘ f5Ù/=f    ‘ µ>x2>lf    ‘ N`2?      ÆK>†2@      Æ>( B”f    †ÎF2B¸f    ƒ C. Dœg    “ ”0›2Dèg      _¡2E˜h     ’(©2Fi     O0±2Gi    ƒ 5¹2H8i     º> IÀi    “ ò\kIj    “ …QI.j    ƒ¶+¹ J6j    À+ J@j    ÎFÀ2Kpj    “ o8Ç2N¤k    “ D'Ğ2Qôk     ]R Um    ‘ W'FV)m    ‘ Já2VGm     » 3Vdm    “N]æ2W¬m    “ º8ï2Wàm    “ D'ö2Zÿm    “ >(Ó\n    ‘ ¨3\mn    †ÎFÿ]n    ƒ`. _Ôn    ƒ ¨"3_|o    ƒ õ('3`p    ƒ >( aØp     ~ ar     Á3 bäs     HÚ bìs    “ x>c t    ÎF13fHt    “ o8\3hÈt    “ 'b3h0u    ƒ (l3i¬u    ƒ ]Rt3kÌv    ƒ ƒ?l3o8w    ƒ ƒ?~3q°w    ƒ >( rów    †ÎF rx    ƒÎF…3rxx    ƒ ù[’3sz    ƒ >( y)z    †ÎF©3y?z    ƒ o8’{tz    ƒ X9~3|ôz    “ …Q±3}à{    “ 1»3€”|    “ ĞSM0ƒ¨|    ‘ ƒ?Å3„ä|    “ -Ô3ˆd}    “ _ä3œ}    “ %ë3ü}    “ ğ-4’£~    †ÎFÅ“½~    ƒ^Z¹ ”Ì~    ƒ ğ-Ê”ı~    ƒ 5•    ƒ ƒ? –    ƒ ò\Ù–p    ƒ µNÅ—°    ƒÎF4˜<    ƒ54™D    ƒ 5#4™¡    ƒ ÊS*4š¸    ƒ ƒ? ›”‚    ƒ K>14›øƒ     E> œĞ„     §\64œ<…     :*4…    ‘ P!@4Ÿ¸…     a514 l†     7, ¡£†    ƒ >( ¡Á†     ^ *4¡ì†     E*4¢)‡    Æã4¹ £,‡    Æ ôG"3£<‡    Æ ß;¶£C‡    Æ ‡>¶£L‡    Æ x+I4£8‰    ‘ f]V4¥d‹    ‘ b^·¦q‹    †ÎF §y‹    “ûX]4§€‹    ‘YV4§ˆ‹    ÎF4¨º‹    ƒ²Hc4©Â‹    ƒËMi4©Ê‹    ƒ8Lo4©Ô‹    “ o8u4©4Œ    æK>†2«’Œ    ƒ èC}4­­Œ    ƒ º> °ĞŒ    æ>( °    ƒ¸. °+    Æ$¶°M    Æ%$¶°U    Æ÷&Š4°X    Æ ù` °o    Æ ÓN °¨    Æ ¥T °Ø    Æ ô °ç    Æ Ë!. °ê    Æ ¡<. °í    Æ å. °ø    Æ –S°ÿ    Æ ş24°:    Æp<. ²=    Æ~<’²@    Æ ‹S³t    Æ á=S³¥    Æ îFZ³Ñ    Æ W^l³ä    Æ àRy³     Æ ÃRy´@    Æ QôµL    Æ =’·€    Æ aS–4¹¼    Æ ºa ½    Æ ¬K ½T     ~3 ½    Æ G, ½$‘    ƒ A]’½P‘    ƒ › ’¾l‘    Æ ¦6¥¿à‘    Æ  YÊÁ’    Æ •aÙÃd’    Æ . Ç’    ƒ } Ç+“    Æ ØG 4Ç\“     5?¬4È““    Æ (³4ÉĞ“    Æ NÀ4Ë‰”    “ Ú˜Í²”    “ SÓÎÀ”     O@¶Î,•    Æ ]¶Îß•     5Ê4Îğ•    †ÎF ÑF–    ‘çFÓÑR–     Æ¶Ñ\–     § Ñ®–     W¶Ñ¸–     æ Ñ—    “ 8$ÉÑ(—    “ vGÕ4Òl—    “ gß4Ô˜    æé4Öt˜    †ÎF ×|˜    †ÎFğ4×”˜    ƒ ·lÙô˜    ƒ ï' Ú9™    “ ğ-÷4ÚL™    “ ¶QWÛp™    “ 
+\ÿ4İğ™    “ B85àš    “ ' 5âš    “ >(5ä;š    “ ü5æLš    “ ]5è»š    “ r5êÜš    “ ›-5ìœ    “ %65ïLœ    “ ÿ›2ò£œ    “ 0G@5ó¼œ    “ ì,F5ô¸    †ÎFO5öØ    Æ ©TŒ÷    Æ u+. ø8    Æ .,. øR    Æ £P. ø_    Æ Wøm    Æ 0[ ù‡    Æ ’( ù¤    Æ JS ùè     Æ3V5ù,Ÿ     Ù<_5úlŸ     ì[¹2ûœŸ    ƒÎFf5üè     ƒ¬5ğ     ƒµ‡5ø     ƒQZ ¡    Ql	¡    ƒ^Z¹ A¡    ƒjI¹ f¡    ƒSN¹ s¡    ƒHC. ~¡     77S¡    ƒ h,. ¬¡     õ$5£    ƒ K>Å8§    ƒ :'lX§    ƒ ì, ä§     <,5\¨    ‘ ê©5©     u'·5p©    ‘ À5
+è©    ‘ 5Ê5ª    ‘ P!Õ5€ª    †ÎFã5ıª    †:ô5«    Cú5«    †€'6«    ‹'6«    †8¹ '«    8 0«    †Ë^68«    Ô^6A«    †‡B6I«    †‘B)6T«    † K>46 ­    † k7C6¬®    † ºZ¨1H¯     *b&2 ”¯    ‘ ¤`[ !Ì¯     -9K6"°    †ÎFU6%1°    ÒQ¬*=°    †	L"3*E°    †L_6*N°    †È[¹ +V°    †Ò[7.+_°    †^\¹ ,g°    †g\7.,p°    †kU¹ -x°    †wU7.-°    †3#¶.‰°    †<#/.”°    Æ 0¶/à°     Nb./š±    –bag60¦±    –>ag62¼±    Æ š¹ 4L²    Æ 1LÕ 4\²    æ1Lq65³    †  56³    ÎFx66[³    † MR67ˆ³    – 36<¾´    – £? 6@×´    – -¨6Bü´    – 
+C´6DÊµ    – J7Ê6Iäµ    – ‚(Ò6MP¶    ‘ ‚(è6Qä¶    ‘çFÓT¦·    †ÎF4Tİ·    ƒ5ø6Uå·     77SUø·    ƒ K>14UL¹     ²37V¨º    ƒ 0[7X<¿    ƒ >( Z˜¿    †ÎF7Zµ¿    Æ ©TŒ\È¿    Æ u+. ]ˆÁ    Æ 0[ ]ÄÁ    Æ .,. ]MÂ    Æ JS ]|Â    †ÎF7]‹Â    Æ ©TŒ^¨Â    Æ u+. _üÂ    GM. _NÃ    Æ 0[ _pÃ    Æ .,. _xÃ    Æ ’( _œÄ    Æ JS _®Ä    †ÎF7_½Ä    Æ ©TŒ`ĞÄ    Æ u+. a_Æ    Æ 0[ aœÆ    Æ .,. aèÆ    Æ JS aÇ    ƒ ü>$7a@Ç    ƒ ü>.7chÇ    ƒ g87eˆÇ    ƒ fJ?7f¨Ç    ƒ áOI7gÜÇ    Æ ÓS7i|È    Æ û(‡jTÉ    Æ „Z7kpÊ    “ b^c7m4Ë    “ ?n7paË    †ÎF rtË    “ fJv7rÌ    “ ƒ?ÓsŒÌ    “ a5~7shÍ    “ áOˆ7vêÎ    ‘ OnxÏ    ‘çFÓyÏ    “ LC7yxÏ    ƒ £\ zÏÏ     Œ` zÜÏ     ¬ z´Ó     ’( zˆÔ    ‘ =3™7zÖ    †ÎF zÖ    ‘çFÓz-Ö    †ÎFŸ7zLÖ    †°O¶~TÖ    †ºO/~]Ö    †u¹ eÖ    †7.nÖ    †®J¶€vÖ    †¸J/€Ö    †˜Z¹ ‡Ö    †£Z7.Ö    Æ 0¶‚ÜÖ     Nb.‚j×    –ba§7ƒv×    –>a§7…€×    Æ š¹ ‡â×    Æ 1LÕ ‡ü×    æ1L±7ˆiØ    † MR¸7‰ŒØ    – 8$Ä7§Ø    – $>Ê7ÇØ    – 2^ÒØ    – ˆ:G0‘ïØ    – µ\“Ù    – ‚(Ñ7”uÙ    – jO[ –ŒÙ    – m/[ —°Ù    – ;!à7˜ÑÙ    – œ1ê7š Ú    ‘çFÓœàÜ    †ÎFô7œİ    †[¹  İ    †w¹  İ    †}  %İ    †’¹ ¡-İ    †ü¹
+¡5İ    †°Oü7¡=İ    †ºO8¡Fİ    † Hü7¢Nİ    †H8¢Xİ    †S. £|İ    †Ï%. £­İ    † t14£Ìİ    † ò\	8¤LŞ    Æ 0¶¦ÈŞ    – ¨8¦Êß    †ÎF8¨çß    †‰+	2«ïß    †"¹ «÷ß    †" « à    †ß0S¬à    †é0Å¬à    †+!. ­à    †7!’­"à    †>&8®*à    †˜>#4®3à    †k. ¯Kà    † Ü<Å¯qà    †ÎF,8°ˆà    †m58³à    †w;8³™à    †f^¹ ´¡à    †n^7.´ªà    †?¹ µ²à    †$?7.µ¼à    Æ 0¶¶á     Nb.¶‹á    –baD8·—á    –>aD8¹¡á    Æ š¹ »áá    Æ 1LÕ »üá    æ1LN8¼Qâ    † MRU8½kâ    ‚-.a8Àxâ    ‚ê . Àœâ    Æ ©TŒÀ¸â    ‚ é<g8Á1ã    ‚ ^] Ä>ã    „ÎF ÄHã    Æ u+. Ä„ä    Æ 0[ Ä­ä    Æ .,. Ä°ä    †ÎF ÄÃä    Æ u+. ÄÚä    Æ .,. Äää    Æ 0[ ÄXå    Æ ’( ÄÄç    Æ JS ÄDè     ¬2ŒÄìè     ƒ?ÈÅê    †ÎF Æ ê    ‘çFÓÆcê     SÆkê    Æ u+. Æ…ê    Æ .,. Æê    Æ 0[ Æ¸ê    Æ ’( Æì    Æ JS Æ,ì     º>p8Æì    †ÎF Ç˜ì    ƒÎF|8ÇOî    ƒËMi4ÉWî    ƒ"…8É_î    ƒN]8Égî    V]–8Épî    ƒQZÊÇî    ,G¹
+ÊÛî     77SÊíî     jåÊ ï    ƒ K>14Ë°ï     ä14Ìˆò     )[ Íô     g8Í}ô     91lÍÀô     ²3 Î<õ     -9¨8Îüõ    ƒ x¯8Ïøö     ·8Ñ€÷     À8ÒÀù     (À8ÔLû     âC ÖÈû     V8È8Öğü    ƒ º> Øı      Ø€ı     ì[–8ØÈş    ‘ ‡Ò8Ù<ÿ     T#4Ûl     ;!Û8Üà     & Ş    ©å8ŞÀ    ¾S ß    áO ß|   ƒ èCí8ßX    p9ãl
+   ‘ a59æ¨
+   ‘ B,#9éØ
+   ƒ >( ëF    •(1ëm    |(1ì“   †ÎF_í¢   á`FS î¯   á	?Z¹ î¹   á	í. î¼   á	çZ> î¿   á'=½ îÎ   á	6Å ğá   á	d6Ê ñè   á	H-. óë   á	`. óî   áĞ óõ   áj? ôü   áËLÕ ô
+   áÒ-Ğ õ   áz[Ê ö   áÂ,Ú ø&   áOQ ù-   áIEI ú:   á	Z¹ úD   á	à5÷ úR   á	ÏY¹ û\   á	Û_. û_   áîûf   á:? üm   á˜Lü{   áö<ıŠ   á‘,ÿ‘   á	³5÷  Ÿ   á	76!¦   á¦-(´   áO[!»   á"Q Â   †ÎF Ü   áJ( è   áî\. H   á	X. P   á+S W   á	ÜX> d   áÅE-9	³   á`FS 
+»   †ÎF Ø   áJ( (   áî\. @    ] i   á	FX69q   á+S x   á	ÜX> €   á
+F<9Ã   á`FS Ë   †ÎFG9ş   ƒü^. ;   ‘çFÓG   †ÎF O   ƒ òO9Z   ƒ O9b   †ÎF q   áJ( |   áî\.    á	šX>    á+S    á	ÜX>    †ÎFV92   †dZ:   †na9C   †QZK   †Qa9T   †Y7. \   †b7j9h   Æ 0¶´    Nb.7   –baq9C   –>aq9M   Æ š¹ !   Æ 1LÕ !¨   æ1L{9"ı   † MR‚9#   †ÎF &'   ƒ û3&6   †ÎF '>   ƒ 3'M   ‘çFÓ(Y   †ÎF (a   ƒ è 9(g   ƒ  •9)m   ƒ —œ9*Œ   ƒ Ê¬9+•   ƒ 
+å,˜   †ÎF -    ƒ O;-÷   †ÎF .    ƒ a;.X   ƒ k¼9/á   †ÎF 0ì   ƒ b	Ç90   †ÎF 1    ƒ «
+;19   †ÎF 2T   áJ( 3¨   áî\. 3è    ] 3   á	ÁW	23   á+S 4   á	ÜX> 4   áEÌ95   á`FS 6—   †ÎF 7´   áJ( 8   áî\. 8|    ] 8˜   á	ÁW	28    á+S 9§   á	ÜX> 9°   áEÌ9:#   á`FS ;+   †ÎF <E   áJ( =`   áî\. =h!   á	X. =p!   á+S =w!   á	ÜX> =„!   áÅE-9>÷!   á`FS ?ÿ!   †ÎF @"   áJ( A´"   áî\. AX(    ] At(    î	 A(   á	ÁW	2A˜(   á+S BŸ(   á	ÜX> B¨(   áEÌ9C')   á`FS D/)   †ÎF E7)   ƒ ï EN)   ƒ w Ee)   ƒ V	 Ew)   †ÎF E)   ƒ ¹ EŒ)   †ÎF E”)   ƒ ×9E     †ÎF¿F     Æ· ›H     Æ² ã9J     Æ¨ ö9N§)   †ÎF P¯)   ƒ 3:PÆ)   †ÎF TÎ)   ƒ ĞTÜ)   ‘çFÓUè)   †ÎF Uğ)   ƒ ;*4Uû)   ƒ S*4V*   ƒ ¸:W*   ‘çFÓX*   †ÎF X*   ƒ Ä¬4X'*   ‘çFÓY3*   †ÎF Y;*   ƒ ÷:YC*   ƒ Ø3ZQ*   ‘çFÓ[]*   †ÎF [e*   ƒ « ±2[q*   ‘çFÓ\}*   †ÎF \…*   ƒ ®:\*   ƒ Ë':]˜*   ƒ k0:^¨*   †ÎF _°*   ƒ 3(1_ğ*   ‘çFÓ`ü*   †ÎF `+   ƒ -7:`+   †ÎF a+   ƒ Ùq6aK+   ƒ ?	3bY+   ‘çFÓce+   †ÎF cm+   ƒ C>:cu+   ƒ  E:d}+   ƒ ±E:e…+   †ÎF f+   ƒ ä>:f¬+   †ÎF g´+   ƒ 3g,   ‘çFÓh,   †ÎF h$,   ƒ ;h,,   ƒ ~L:i4,   †ÎF j<,   ƒ J	3jP,   ‘çFÓk\,   †ÎF kd,   ƒ | S:kr,   ‘çFÓl~,   †ÎF l†,   ƒ s¬4l ,   ƒ D•9m¦,   ƒ [X:n»,   ƒ ãX:oĞ,   ƒ ú_:pÓ,   †ÎF rÛ,   ƒ 3r-   †ÎF t-   ƒ ƒh:t2-   †ÎF u<-   ƒ Ã_:uw-   †ÎF w-   ƒ ¸X:w§-   †ÎF x¯-   ƒ &X:x¿-   †ÎF yÈ-   ƒ ?o:y&.   ƒ k_:|5.   ƒ 9
+z:~M.   ‘çFÓY.   †ÎF a.   ƒ ÿ:   ö!   1   7   ñ8   ã]   Ø8   Ê]   Š1  	 ŒP
+ ¬% ç   (,   (,   (,   (,   (,   (,   (,   (,   (,   (,   (,   !b   Æ   7I   ]   (         ]   l]   \1   @   §S    T   §S    T   ¨2   ö@   š4  ö!  1  7  ñ8  ã]  Ø8  Ê]  Š1 	 ŒP 
+ ¬%  ç   FB   C7   (,   (,   (,   [H   ÷R   l]   \1      0'   Ã< N   kT   08   0'   0   2   İ4   kT   ‡%   `( 4>      +U   òJ   †D   æD   ‚    éM   j  	 _T  
+ ŞJ   P   $S   (,   (,   (,   (,   (,   (,   (,   (,   (,   (,   (,   (,   @   §S    T   §S    T   ¨2   ö@   š4    +U  òJ  †D  æD  ‚   éM  j 	 _T 
+ ŞJ  P  $S   bI   7O   ¸U   ˜U   (,   (,   (,   (,   !b   ]   ]   @   §S    T   §S    T   ¨2   ö@   š4  bI  7O  ¸U  ˜U      å    ƒS   D   4   ’Z   ÙH   6.   /   6.   6.   6.   T7   ø=   _   6.   ø=      T7   ø=   6.   ö@   T7   ø=   6.    Q   •?   Ÿ?   6.    Q   •?   Ÿ?   6.    Q            @^   Ab   F]   ¶   m   /I   0   6.   ä^   6.   6.   6.      ±   4   6.      6.   F]   6.      ÏQ   6.   F]      „` I[   Ç   6.   T7   •?   Ÿ?   6.   T7   F]   ä^   6.   \   *3   6.   ÏQ   x7      ÏQ      aR 5'   aR   ÏQ   0   «H   C7   ,?   Ê/   l]   \1   *3   *3   u   §   (,   (,   ö@   T7   ø=   J'   @   §S    T   §S    T   ¨2   ö@  u  §   r   ¤   2   j2   Ç   áP         •?   á[   z\   C7   ;         •?   á[   z\   C7   ;         T7   ø=   '1   ÈI         T7   ø=   '1   ;   P'   C[   Ÿ?   y8   ö   [   "P   "P   [   "P   ó0         ó0   ó0    T   ø=   6   p]   /^   ±Q   Ê=   p]   6   ±Q   Ê=   P>   6   /^   ±Q   Ê=   òI   &   ‚   /^   ±Q   &   ‚   &   B\   P>      p]   Ê4   y8   B   .   .   .   /^   p\   (,   V_   ’Z   (,   V_   ’Z   Ä4   V_   ’Z   
+S   šS   (,   ‚%   @^   0b   Ab   p]   Á8         Ê4   2         J   ]   -   AD   V_   (,   •G   3N   Š   Š   ÏQ   Š   ÏQ   (, a;   Š   ÏQ   ÏQ İ   Š   T7  B     (,  a;   `   Š   "!   ÏQ      aR Ÿ?      ÏQ   z\   ½I      AD   T7   ø=      Â^   2   & ö@   &   ÒH   z\   C7   «O   /^   ó   -1   &   %   [H      ¡>   ¡>   p]   ¡>   ±Q   ¡>   ¡>   p]   ¡>   ¡>   <K   =@   G   ]   (,                  p]   AD   &   4   Æ   e/   (,  íR  ÕR   ä^   {K   ’:   €+   g         uS   <   &   7:   &   0' ×`   `   $2   4 #(   9   AD   J$   AD   W   AD   0   B\   ~a   4   ç6   AD   F4   AD   F4   Ş      ½I   ÏQ   ÏQ   &   ö@      ø=  \      ÏQ      ÏQ      ÏQ      ÏQ      ÏQ      [      [   '7      ÏQ   '7            &   4   ‡4   2   î;   P>   /^      Ç   ÒH   C   38      (,   &   [H   T7   B\   &   T7   £B   ‡4   4   ‡4   ~a   4   ÒH   C[   C7    (,   (,   (,         (,   (,   [H   5G   W!   L   T7   W!   ±?   5G   5G   W   –'   [H   L   Ö[   k\   »U   8$   (,   (,   (,   (,   (,   @   §S    T   §S    T   ¨2   ö@   š4  L  Ö[  k\  »U  8$         #%   Ó<   C7   Ç   ±?   Ç   C7         #%   !    C7 9<   ‡%   {'   Á0   xT   
+#   Š\   C7 9<   
+#   Š\   C7      p]   AD   p]   AD   J$   Ã   ±?   ‡4   Ã   ‡4   Ã   ‡4   0   —1   0   °P   0   lJ   T7   ’Z   Ò?   ¼B      pK   AD   0   °P   AD   0   ÒH      T7   ’Z   T7   ’Z   Ÿ?      ¾O   ƒ   ¼J   §Z   (,   (,   (,   (,   @   §S    T   §S    T   ¨2   ö@  ¾O  ƒ  ¼J  §Z   0   å    0   0   â[   v2   LN   
+#   C7   5G   5G   !    C7   …I   C7   @^   0b   Ab      (,   (,   (,   5G   I8   ‡%         ‚%   “+   "   C!   (,   (,   (,   (,   [H   „   z^   (?   (,   (,   (,   @   §S    T   §S    T   ¨2   ö@  „  z^  (?   b      ±   Ã`   b`   b`   
+      ÕM   (,   z\   p]   p]   •?   “+   •?   úS   v>   v>   p]   v>   p]   v>   &   v>   ¡>   ±?   ¡>   v>   AD   ı1   AD   &   4   ¼H   AD   &   ¼H   AD   &   OG   AD   S   [   [   „L   À^   ,^   ,^   ,^   (,   (,   (,   (,   ,^   (,   (,   ,^   ,^   ç6   ç6   À^   !^   ç6   ,^   ,^   (,   ç6   ,^   ç6   ,^   ×(                     ×(                     İ4   kT   &   &   ×(               r   …Q   f7   (,   (,   (,   @   §S    T   §S    T   ¨2   ö@  r  …Q  f7   J$   J$   P'   “+   •D   •D   P'   P'   P'      P'   P'   ×(                           ×(                           ×(                     ×(                           ø7   :R   /  B   7Y  B   7Y   Ì2   :R  B   øT   Š   @^   0b   Ab   &   ½   ¡>   ¡>   AD   ".   J$   -   &   &   a   [   Ç   Ç   ‡4   Ã   Ã   Ã   Ã   ‡4   	R   	R   È   +[   AD   &   &   &  -   -   @^   Ab   AD  -      &   ‚   Š   ÏQ   z\  -   ÏQ   B   +[	     "  * 4 Œ 8 ? 6 H : N > U © U ½U ÅU B U F U J U N U R W  W © W 
+ W ¡ W ¥ X  X © X  X ¡ X ¥ [  [ ¡ [ ¥ _ & h 2 h © h . h ¡ h ¥ i 2 i © i . i ¡ i ¥ j  j © j 
+ j ¡ j ¥ k 2 k © k . k ¡ k ¥ 	 ÎF  ÎF  ÎF ! ÎF
+ 1 ÎF 9 ÎF A ÎF I ÎF Q ÎF Y ÎF a ÎF i ÎF  ÎF ¹ ÎF" Ñ ÎF ÎF( A]( Iî\.  ûX9 IJS IûX>  FI QFS YÎF $ ûX9 , FI 4 ûX9 QÎF aÎF \ ûX9 d FI y^Z¹ y. y[> yF=½ ‰.6Å ‰}6Ê ‰a-. ‰-`. ‰5Ğ ‰ƒ? ‰äLÕ ‰ë-Ğ ‰“[Ê ‰ì,Ú ‰hQ „ FI Œ ^Z¹ ” .6÷ œ ^Z¹ œ -`. œ 5œ ƒ? œ äLœ F=œ ì,¤ .6÷ ¤ }6!¤ ë-(¤ “[!¤ hQ q ÎF ‰ ÎF ¡ ƒ!.¬ · c‘ e(j´ <´ ×	ƒ¹¨'‹Áe(‘ÙrT¥´ ÎF®Ù&7¶Á ÎF Á  ¿Á  Å‰ 0¶éß2Ó¼ ¾Tß¼ š(Ä ¾TßÄ š(Ì ¾TßÌ š(Ô ¾TßÔ š(¡ >aÿÄ 1LÌ 1LÔ 1LÜ · 9 Ù pV(‰>a-¾ 7aÎF:é ('Aé <Fé  AJé S.Pá İ7aÙ Ÿ#g‰F$ K. 	…VjáØ=rbx	Å9~+Rˆ)V1R7)ËG¡á ÎF ]C¬Ù b°1µ‘”S¿Ù !. ‰ba-é !İÙ !äé \.êé 8bİAˆO Ù Œ` –8Ù ‘AÙ š7(‰1Tİ7a1Ja 1Va&YpH-;.3Ù }7(1Â%8á&rá<`?9ÎFIYÁSÙ º7(1µ%a9íBZ	ì:Zá/:`9øBlY€HsÙ ˜T Ù ~T Ù ÌAzá ZV1JS Y.’Ù ÎF ä ÎF ›Iµq;0º¬ ÎF¿yºNÅyGÍä 5q¦&Òq &Òaga+UµaÑ#ga†DgaæDga_#gaŞ#gaE#gì ÎF é %Fô ÎF ì 5é ¸Fé Fü ÎF ä FûX9 é ÙbÙba$q $gÙ1L*ÙäL*ÎF î\. Ù2¹ é íFÙˆQ:é ÙFé ıFé ÈF4N‘â%. ŠS9 ï' ,5™hZk¡Œ%o4ÎF¿,§”¡ u_ ±ø#¦¹3#¶¡Æ&¬Á3#¶ÙˆQ±É¬/·,ì,ì F<ûX9 <î\. ,ÎF Ñ‹7(±š7(±ÎF Á  ÄD¾TßDš(D1Lñe(ØÙ¦>ßL¾TßLš(L1LT^Z¹ áÎFÿÙˆQÙ>a$Ù3U¶\.6÷ 1Ü4io1µiz5i¹. il5’Éa*é¢/ÑÅ5d.6÷ Ùy7Ù‘7Ùu7ÙÑ.7Ùã.7áSá®ZWáœ:`ÉW^lé:9Z1rÉïC¹ ÉıCvñ¥=~ùO.gÙ623áS
+UñÎF¢Ùè]©áÏ>¯ù M¼ñ>aÅ	!3ÏùšD. ù . ù3Ø€MŞ²Mã	¬aïÈ0. '	m8. á°ZéÎFIñÀ[1Q;6l,. lÊT9 lÎF1Ì:ZáÎF`!¦[n!ö8s!ú8n!PMn!ŠGná@^…áAb…1÷96á0b…1–…1E…1É(µ1‡µ1DU…1»G É4B!ƒ,7Éä/. 1S/71ÁF. ÉÔF…![D…•!sÉ3E“)ì1. !º> ù iM˜1Z;6É®1¡¦>­1á´1®1¹áÔ>rá<`Ôñÿ>Şñœ:ãŠGn1 !…1
+…1p$…1™]…İ	s)&õ9#9. /útÎF 1_9ÂQSÉÜ:l¡ baÿ1—. ÷A&á²r<`/tƒ? ù HQtF|ûX9 |î\. ú8nPMnñ@^µñ0bµñAbµÉ¥…„ÎF „^Z¹ ’#¶ñj
+Z„5ù'¹ Œ,ÇŒ}6®9J åÿTQ#E	TMÿù ˆIßSIğS	›Bñ¾<ŞŒÎF ”ÎF¿ah`;œÎF_¤ÎF¿aŒZm¬· –´ÎF¿aÜT¨!En¼ÎF ¼.6÷ ¼5¼^Z¹ ¼ÎFà¼}6!Ä^Z¹ Ì.6÷ an(	a;\	31.	Ùè]sÙö8sy·  Ô· 9 9n	ñt	i4	ÜÎF‡	ù’	Ü,ÇÜ^Z¹ Ü}6®Ù»Q¤	É-E·‰ Æ&¬B\²	1ñNµä,Çè#g1%$¶Ù»QÇ	™–$Õ	É˜@ß	‰ñKä	‰ıKä	yÎF¿‘ÊKñ	ì¸^
+ìƒ? ‘ŸKñ	™¤07™7:
+
+)JS ¡ÎF ”9
+©q&
+©ÎDµ©	Eµ©¬µ¹í%
+ôÎF¿ü2A¹(@
+ÎF¿2A¹¬<a
+ÎF¿2A¡³¬	). áˆ
+Á
+$á±°C. ,· c¡A[ É£\·¡5H¹
+¡JS ÙˆQê
+Ù62*ÙE0ğ
+<ÎF¿DÎF¿LÎF‡	TÎFJL}6®aW'^Ù»Qwa ~a¸^’¹J ¹EP¹§¹Œ,®ÁLDFÉn%ê
+b´¹J»\,. \ÊT9 d<<· 9 lÎFd×	ƒt· FdÎF®\ÎFÑ×B„Ñ´T‹Ù?>˜ÙE9¤áÎF¿éÅ6¯ñwZkÙö8½Ñ!TÃÉl#ÉùÎF ù2¹
+Ùë-×ÙäLÜ¹øIáa„\ëñ0¶¹«`®Ñ5‹ñÎFx“J!õ( ñ£1’{>.@>„ÎF‡	ŒÎF ”2¹ ”.6ŞŒ^Z¹ Œ.6÷ œ· ÿŒì,Ù1T*„,Ç¤ÎF „5®¬ÎFJ¤,Ç´ÎF®¼äL¤^Z¹ Ä<Ä×	ƒÄÎF®¤}6®¼5¼ì,¤ì,ÌÎF¿´<´×	ƒ¼ÎF œÎF¿Œ5¤F;ÔûX[Ü _9 ¬<¬×	ƒ¬Y
+{¬ß<Ü¶+ä· ›Ôî\. ñÜ=Şì,. ìÊT9 ìÎFù ‘NÖôB\ëüFûX9 ù¥F. î\. ùÔC)7µág9?ñÀ[)ùá7(Ù ¨7a	œ-;ÎF ^Z¹ · c.6÷ }6!· c5¡ ;v9ÎF|9ÛI„I%‹Q>a‘Á&¬$¾…,ÎF $^/«,^Z¹ 4ÎF 4-1Æ4Ğ<ÎF¿,®+,ƒ? ,¦+9 D· c$`…LÎF Ô+TÎF¿aAR a‡&Aa– ULA àLF\ûX9 \î\. L5L^Z¹ dÎF¿L§”Iï.—I¨9—ù f$¾l,. lÊT9 L(5ÊLäLLì,ü^Z¹ a1TíùHDö	 ûtÎF¿|ÎF¿a¶4=I“P±x\„ÎF¿Œ^Z¹ Œ.6÷ qµ= ù o¹ ‰µ	üa¥”ÎF¿œFI ¤ûX9 ¬^Z¹ ´FI ¼ûX9 ÄáQç\ iÎF 	G. 0äJ_É£R1T,. ä.6cÉ$¶éÎFyÓN ÔÎF¿É¥T Éô Éµ6’É~]…ÉfR…É˜…Y,;É¨]…É!;6á>a\ÉîFZ‘UPfÉàRyÉÃRyába\1)7‰UPÉ=’qbKnÉºa ÉD ÉÑ …É¬K ÉG, 171µF7iäé^¹ éò] É¦6¥ÉºÑø+¿ÁåIÅÁ3 É YÊá‚¹ É•aÙÉ. É”. ÉÜãyŒ<èÉ!Kí‰KòÔÎF¿‰.ÉA2¹ ÉV2¹ ÉL2 éÎFÜ· ääLéeg‘YR9Ù»Q@{>F±sCQä^Z¹ äƒ? ä5	#Dg×\m™â(s©!0x™ M†Áâ(s)©TŒ‘Ó3“ìÎF’ôÎF’yÎF äÎF 6gÉçO É­Éâ+¿éß6³y©#¶aÂÑ 2ÇÙé`Íy×6Òù…ZÚÎFçù›6ïù†6ö€Cı,ÎF¿ù ¢@!½C)0;l!ÎCI. ù |Qcù qQiù ;}ñ/:ãéú$©ù /ù G½ù&VÂ9o,. 	UÈéæPÏé¤NÏ	Öaàù ‹IêHRÿJ_ì,ù â,ù ÂJì,1¡371M=Ş	«.I‹3ù 6C6	ì,;1Ï7(‰`E)ÎF )¡Oµ)ƒ^…)u+. ÎF¿).,. )£P. )W)0[ )’( · 9 )¢a^$ÎFÅÎF Ü ÎF¿,ÎF4ÎF¿<.6÷ DÎFJ$5L^Z¹ T<T×	ƒ^Z¹ \ÎF¿$ğ-Ê$^Z¹ 	07ÁdÎF¿$ò\ÙD×	ƒD<!	Éa÷1Dù áDY
+{5‰ÙKlÎF lFtûX9 I…J.Q0'8QŒ]…|5tî\. $µNÅ„ÎF¿=5‚FŒûX9 Œî\. 9	áŸ9	ˆ9¤”,. ”ÎFÉ³R$ƒ? aˆQÂœFI ¤ûX9 ƒ? .6÷ hQ ÉUUµ‘¸K!ìF¬ûX9 Yb`^¬î\. ÉwR‘•K!´ÎF¿™~aµ‘æ3Y¼FI ÄûX9 ,,. ,ÊT9 !İ	s”ÊT9 4· cÌ¾TßÌš(Ì1LÔÎF¿5üÜÎF¿añ7Ùö8©lÊT9 TÎF®l,. äÎF ìÎF äFôûX9 ôî\. üÎF¿ä(5ÊÉÇ. ìJ_ìì,ì,Çì}6®äEP’Ùè]½ÎF¿ù %A	x#gù ¹ I	UÎF ¦[n5^Z¹ á$O`l¶+9 ä5äƒ? Éû=. )ÂQSÉÀ1. É‹S!Z$…)Q%. )Ş@ß	‰|$…ÉD É)%…1¤D 1Ğ1;é˜^@a	z:J	›B[É[Si	™+i	¹ i	ƒq	ÎF i	·!Siû(‡y	õ(y	õ( y	õ(“y	õ(Åi2@ª‰Ø%7‰W07iÎF ûPÕa[Â.6cì,,Ç}6®œJòF
+$ûX$î\. ƒ? ‰	çR,,Ç¡U>g©¾#g©O#g‰	Î=m‘	Q;6	M;l±;%S¦>ß±F%Å±‰Å±¬>’ZVá V™	T’Ï>­¹è^Å‰	U}±m>„¡	2S‰`ŠÎF ‘	5Ñº>¦‘	ì,®	ş:lÙ'Ø¹	ÎF`ÙÿDßÙV ÅÙ‡aÅÙÕPæÑş8óá¬>’áq7’á¸9ÅÉ	ÎFùáã$ÿá¢ÿá…-ÿáá9ÿ¹	ÎFÑ	1TáğDá¬I á;Ñ{9%É	1T+é…$ÿÑ%&2ñ^&8ñ­!Åñ˜PÅñó9lÑŸ$?ùT’é	“?EÉ	ÎFOù“-ÿÑÊ$WT’Oé	\Ex]ÿQ^ÿ2bÿÑ´$]	T’ÎF ñ	ÎFc¹	ë(kù	ÎFùQqÑ	1T}	ÿD]VY^4ŒYµP’q-ÅÑ~^ ™	H. (s
+mG¸4œJò<ÎF¿DÎF¿aI^åLFI TûX9 ~8ğ'YK4-‰=$¶ÁÎF !ënlÎF\ÎF¿!
+e(zÙŠG‡d¾Tßdš(d1L16^°)
+cHµÉĞ/71?ÁÉ'ÈÉ78ÏÉ$ŒÉ#/’‘ÎFáôoPë1ºÁÉá=S1¥MôÉÒ[ôdPü1<;ZlFI tûX9 |ÎF „ÎF ŒÎF ”ÎF 	f  I
+â?¥)Äª1’2¯1Æ µœM¾Y
+@^µY
+0bµœmµœƒµ¬ÎF¿¹£Ã¤ÎF¿¬2A|^Z¹ |.6÷ |F´ûX9 ´î\. ü.6÷ ¼ÎF¿aI^MÄÎF¿ÎF¿¡B“9MH™”ƒ? Œƒ? ÌÎF¿|(5Ê|5|ƒ? „ƒ? C lÊT' ù˜<[ Aõ¢ A « a
+î>² IÇ#g!	A¹ q
+ü@¾ !	ÉaÍ ‰âKÔÎF ÔFÜûX9 Q…Jï ä^Z¹ Y0'8ä5Üî\. „5aãa°ag_°„äL|§””J_”}6®„^Z¹ „.6÷ „hQ |äLìÎF®Œ5”,Ç|EP’”ì,ôÎF ñİBZô5ù zGs!ü^Z¹ ÎF¿iD;Şi-Şô^Z¹ ô.6÷ ¬BAƒL°!y
+ÎF ñ5ké s.êé B»!‰¸(Eé 5PÀ!é å'Ä!é (PÀ!é îUÏ!é YOã!	FS ÎF¿ì 25’,^Z¹ ¾Tßš($¾Tß$š(1L$1L,¶+ì<, _9 4ÎF 45<ÎF¿aB^m"DJ_4.6÷ DÎF LÎF¿TÎF¿4^Ê4(5ÊD.6cì×	ƒ¼n( 4^Z¹ D}6®L· cD,Ç4ƒ? 4hQ \ÎF¿dÎF¿4š[ DF;lûX[,MR#lî\. )â1 É£Åt· ®|· ñ…#¶„ÎF¿25Ï#”· cÙ-2*ÙäL3!
+0Ş#œäLå#œñë#  û#   $  $   
+$ ( û# ) û# ,  $ - Å) ¤ $ ø $ ı ») $ $  #$ $($ %») (-$ ,2$ 07$ 4<$ <A$ TF$ X$ dû# h $ l$ ¤K$ ¨P$ ¬$ °U$ ´Z$ ¸_$ ¼Z$ Àd$ ài$ än$ ès$ ìx$ ğ‡$ ô®$ ³$  ü$ $3% 4P% 8û# < $ @$ D
+$ P% TP$ X„% x‰% |º% €¿% „Ä% °É% ´s$ ¸K$ Àû# Ä $ È$ ØÎ% Üë% à& 1& (-) ,û# -») 0 $ 42) lû# p $ }½) „7) <) ”A) Ìû# Ğ $ Ô$ Ø
+$ Ü$ äÉ% èF)  K) $P) ($ @û# D
+$ LU) „($ œK$ ´Z) ¸_) ¼d) Ä{) €) û#  $ $ 
+$  …) $_$ @Š) \û# ` $ d$ h
+$ l$ p) t€) „A$ ´”) ¸™) ¹û# ¼) À£) Ä¨) ÈA) Éû# Ìs$ Ğ­) Ô$ Ø²) ıs$ 1û# \û# ` $ d$ h
+$ 	½) Ê) Iû#  	») 	½) 	¿) 	Á) 	Ã) !	û# A	û#%  .' * í>) c  $.   $.  ‰;.  ’;. # ±;. + º;. 3 <. ; <. C  <. K -<. S <. [ <3  .C c  $C 
+  $E  .S  8<c c  $c 
+  $c k !>e  .ƒ c  $ƒ 
+  $ƒ k H>“  8<£ c  $£ 
+  $£ k o>¥  .³  8<Ó  8<à c  $å  .ó  8< c  $ . c  $#" 5=# .@c  $C" 5=C .`c  $c" 5=c .c{  $€c  $c  $ƒ" 5=ƒ . c  $¡c  $Àc  $Ác  $Ã" 5=Ã .àc  $ác  $ã" 5=ã . c  $c  ${  $ c  $!c  $#" 5=# .@c  $Ac  $C" 5=C .E .`c  $ac  $c" 5=c .e .€c  $c  $ƒ" 5=ƒ .… . c  $¡c  $£" 5=£ .¥ .Àc  $Ác  $Ã" 5=Ã .Å .àc  $ác  $å . c  $c  $" 5= . . c  $#" 5=# .% .@c  $C" 5=C .E .`c  $e .ic  $€c  $c  $ƒ" 5=ƒ .„s –>… . c  $¡c  $£" 5=£ .¤ 5=¥ .Ác  $Ãã  $Å .á 8<ã" 5=ã . 8<" 5= . .! 8<#" 5=# .% .Ac  $C" 5=C .C  $E .`" .ac  $c" 5=e .€c  $c  $ƒ" 5=ƒ .… . c  $¡c  $¥ .© 8<À" 8<Àc  $Ác  $Ã" 5=Ã .Å .à" 8<àc  $ác  $ã" 5=ã .å .é 8< c  $" 5= . .	c  $ " 8< c  $% .@" 8<@c  $C" 5=C .E .`c  $c" 5=c .e .€c  $… . c  $¡c  $£" 5=£ .¥ .Ác  $Ã" 5=Ã .Å .àc  $ác  $å . c  $c  $ . c  $!c  $#" 5=# .% .@c  $Ac  $C" 5=C .E .`c  $ac  $c" 5=c .c{  $e .€c  $c  $ƒ" 5=ƒ .¡c  $£" 5=£ .£{  $Á 8<Ác  $ác  $ã" 5=ã . 8<c  ${  $!c  $#" 5=# .Ac  $C" 5=C .ac  $c" 5=c .c{  $c  $ƒ" 5=ƒ .‰ 8< ƒ ><ã" 5=ã . ƒ f<" 5= .#" 5=# .C" 5=C .C{  $`c  $c" 5=c .c{  $€c  $ƒ" 5=ƒ .ƒ{  $ c  $£" 5=£ .£{  $Àc  $Ã" 5=Ã .àc  $ã" 8<ã . 	c  $	" 5=	 .	ã  $#	" 5=#	 .c	" 5=c	 .ƒ	" 5=ƒ	 .Á	c  $Ã	ã  $ã	" 5=ã	 .é	s µ=
+{  $ 
+ƒ <#
+" 5=#
+ .#
+{  $)
+c  $C
+{  $a
+ 8<c
+" 5=c
+ .d
+ 8<ƒ
+c  $£
+c  $¤
+ 8<Ã
+" .ã
+c  $c  $ c  $# .@c  $Cc  $`c  $cc  $€c  $c  $ƒc  $ c  $¡c  $£c  $Àc  $Ác  $Ãc  $àc  $ã" .ãã  $ c  $c  $ c  $#c  $@c  $Ac  $Cc  $`c  $ac  $cc  $€c  $c  $ƒc  $ c  $¡c  $£c  $Àc  $Ác  $Ãc  $àc  $ác  $ãc  $ c  $c  $c  $ c  $#c  $) 8<@c  $Cc  $`c  $cc  $€" 8<€c  $ƒc  $ " 8< c  $£c  $Àc  $Ãc  $àc  $ " 8< c  $c  $ " 8< c  $#c  $@c  $Cc  $I 8<`c  $cc  $d 8<€" 8<€c  $ƒc  $ " 8< c  $£c  $¤ 8<Àc  $Ác  $Ãc  $à" 8<àc  $ác  $ãc  $ " 8< c  $c  $ c  $#c  $@c  $Cc  $`c  $cc  $ƒc  $ c  $£c  $Àc  $Ãc  $àc  $ã" . c  $c  $c  $ c  $! ;=!c  $#c  $@c  $Cc  $`c  $a 8<cc  $€c  $ 8<ƒc  $ c  $£c  $Ãc  $á 5=ãc  $c  $ c  $#c  $@c  $`" 8<`c  $€" 8<€c  $c  $ƒc  $ c  $À" 8<Àc  $à" 8<àc  $ c  $ c  $@c  $Ac  $ac  $Àc  $àc  $ 8<! 8< c  $As G=A d=s s= …=¡ 8<Á 8<á ‘=c  $!c  $àc  $s ¨>ac  $€" 8<¡ 8<àc  $ 8<c  $ác  $c  $!c  $@c  $`c  $€c  $ c  $Á .á . c  $ c  $@c  $`c  $€c  $ c  $Àc  $àc  $ ƒ °<¡c  $Àƒ Ñ<Ác  $àƒ ó<á 8< ƒ =Ac  $ c  $àc  $ás œ=á …=`" .ác  $c  $!c  $À  $à  $ 5=c  $ " 8<Ác  $à" 8<ác  $ c  $! s µ=! c  $A c  $D  8<a c  $ c  $¡ c  $Á c  $à c  $á c  $ !c  $! À>Ä! À>à!" .à!c  $A"c  $D"ë  $d" À>A#c  $a#c  $€#" .€#c  $„#s ì=„# Ö= #" 5=à#" 8< $" .$c  $a$c  $d$s µ= %" 5=A& 5=€&" 5=A'c  $a'c  $'c  $¡'c  $á's Â=á' …=d( ;= )c  $@)" .@)c  $A)c  $a)c  $)c  $¡)c  $Á)c  $á)c  $!*c  $A*c  $`*" 8<`*c  $a*c  $€*" 8<€*c  $*c  $¡* 8<¡*c  $À*c  $à*c  $ +c  $„+ Ë>Á+c  $á+c  $ä+ ‘=,c  $a, 5=, 8<Á, 8<Ä, d=á, 8<a- 8<Ä- 8<D. ‘=¤.ã  $/ 8</ 8<0 Ö=A0 8<`0" .€1c  $„1 8< 1c  $À1c  $à1c  $!2c  $A2 8<A2c  $`2" 5=¡2c  $Á3 .á3 .4 .4 .¡4 .Á4 á=$5 8<a5 8<¡5 .Á5 á=á5 á=!6 .`6c  $€6c  $6 . 6c  $À6c  $á6 .7c  $!7c  $A7c  $a7 .¡7 .Á7 .á7 .8 .!8 .A8s ì=A8 .a8s ì=a8 .8 .¡8 .Á8 .à8" 5=á8 . 9c  $9 . 9c  $!9 .@9c  $A9 .D9 5=`9c  $€9c  $ 9c  $¡9 .À9c  $à9c  $á9s ì=á9 . :c  $ :c  $!: 8<@:" 5=a: á=: á=¡: . ;c  $@;c  $`;c  $€;c  $; á= ;c  $À;c  $Á; ş=à;c  $á; .ä; 8< <c  $ <c  $!< 8<@<c  $`<c  $a< .€<c  $< . <c  $¡< .À<" 8<À<c  $à<" 8<à<c  $ =c  $ =" 8< =c  $@=" 8<@=c  $`=c  $€=c  $= . =c  $¡= .Á= .á= .a> .!?s ì=!? .A?s ì=A? .`?" 8<¡? .Á? .á? .ä?s ×>ä? á=!@ á=d@s œ=d@ á=¡@ .A 8<AA .aA .A .aB .B .¡B .ÁB .ÄBs µ=äBs µ=!Cs ì=!C .ACs ì=AC .aC .C .¡C .áCs s=áC .D á=!D á=@D" 5=AD .aD .D .¡D á=ÁD á=áD .E .!E .AE .`Ec  $aE .€Ec  $E . Ec  $¡E 	>ÀEc  $àEc  $ Fc  $F . Fc  $!Fs œ=!F >@Fc  $AF á=`F" .`Fc  $aF .€F" .€Fc  $F . Fc  $¡F .ÀFc  $ÁF .àFc  $áF á= G" . Gc  $G . Gc  $!G .@Gc  $AG á=aG .G .„G 8<¡G .ÁG .„Hs ×>„H á=¡H .ÁH .àHc  $áH . Ic  $I . Ic  $!I .@Ic  $AI .`Ic  $aI .€Ic  $I . Ic  $¡I .ÀIc  $ÁI á=àIc  $áI á=J .!J .¡J .ÁJ .àJc  $ Kc  $K 5= Kc  $!K .@Kc  $`Kc  $aK .€Kc  $K á= Kc  $ÀK" 8<ÀKc  $àK" 8<àKc  $`Lc  $€Lc  $ Lc  $ÀLc  $àLc  $ Mc  $ Mc  $@Mc  $`Mc  $€Mc  $ Mc  $ÀMc  $àMc  $ Nc  $€Pc  $ Qc  $àQ" 8<àQc  $ R" 8< Rc  $ÄT 8< Vc  $@Vc  $`ZÃ  $€ZÃ  $ÀZÃ  $àZÃ  $ [Ã  $ [Ã  $@[Ã  $`[Ã  $€[Ã  $¤[ 8<à[Ã  $ \Ã  $ \Ã  $@\Ã  $`\Ã  $@]Ã  $`]Ã  $ ]Ã  $À]Ã  $à]Ã  $ ^c  $@^c  $`^c  $€^c  $ ^c  $À^c  $à^c  $ _c  $ _c  $@_c  $`_c  $€_c  $ _c  $À_c  $ `" .@`" .À`" .à`" . a" .a .$a .Da .„a .¤a .Äa .`bÃ  $€bÃ  $„b .¤b .àbÃ  $ cÃ  $ cÃ  $@cÃ  $`cÃ  $€cÃ  $ cÃ  $ dÃ  $ dÃ  $@dÃ  $`dÃ  $€dÃ  $ dÃ  $ÀdÃ  $ eÃ  $ eÃ  $@eÃ  $Des ì=`eÃ  $des ì=€eÃ  $ eÃ  $ÀeÃ  $@fÃ  $`fÃ  $df 8<€fÃ  $„f . fÃ  $¤f .ÀfÃ  $Äf .g 8<$g .Dg .dg .¤g .Àg" .Äg .äg . h" 5=$h 8<Dh .dh .€h" 5=„h .¤hs s=Àh" .iã  $Diã  $Di 5=`i" .Ài" .Äiã  $Äi 5= j" .@j" .@k" .„ks œ=„k á=àk" . l" .@l" .Àl" .àl" .Àm" .àm" .nã  $ n" .€n" .¤nã  $àn" . o" .„oã  $ào" . q" .    Š     ‹ 6<‡ºË!¸ò‡—×xÑò#Haƒş;WgyˆËï;rŒºĞê&.R„ÂÍëï<	D	K	T	a	˜	«	Ï	Ù	é	
+‚
+›
+­
+½
+Æ
+Ò
+Ø
+TÁQ~¶Îø(GqÊèo…¿Ğß¨À$5Bg´×çq€Õâ‡»'š«Ò+Y_¼á%*=E ·ÔLcæE´óı5;`f‰’§¸ÄÈÚ);[ƒ'-bipw˜°¸á";’µ“œ3BIQlŒœ×Rcäêò%nŠ¥­Êêø. : P ` !!!*!F!!µ!ö!ü!""#"G"™"§"­"Ï"Õ"í"ó"§#¿#	  
+           (  -  /  1   3 ! 5 & 6 ' 7 ( 8 1 9 2 : 3 ; 4 < 5 @ < E > L ? Q A W C X H Y K ] L e N k O n S p U u W € X ‚ Y „ [ … _ ‡ h Š i Œ j  k    ÖQ‡:  ö!Œ:  1‘:  7‘:  ñ8‘:  ã]‘:  Ø8‘:  Ê]‘:  Š1•:  ŒP‘:  ¬%•:  ç‘:  šO™:  P™:  ™:  ™:  ]™:  å.™:  [<:  bI£:  †D®:  ‚ ®:  éM®:  j®:   _™:   _™:  ÖQ‡:  ®:  +U•:  òJ®:  †D®:  æD®:  ‚ ®:  éM®:  j®:  _T®:  ŞJ®:  P®:  $S®:  ÖQ‡:  bI²:  7O²:  ¸U•:  ˜U•:  {L™:  óM•:  u‘:  §‘:   _™:  ŒZ•:  P»:  2‘:  Í<Å:  ",•:  b]Ï:  d™:  ŒZ•:  D5Ø:  ç4•:  Yã:  ¶Hé:  ÏMï:  <Lõ:  ¼™:  2$®:  )$®:  û&û:  ‚<™:  °;  Â;  …Q;  ŒZ•:  nI•:  WN•:  LC™:  G;  ';  8•:  ã^;  B';  ÖQ‡:  L1;  Ö[•:  k\•:  »U•:  8$®:  D56;  KM™:  ¾O®:  ƒ•:  ¼J®:  §Z•:  u•:  †•:  §•:   A;  ¾OE;  HE;  ¢S™:  ö%™:  +K;  "•:  í0‘:  ;!™:  œ>Q;  o™:  „W;  z^•:  (?•:  1.];  î ™:  ÏMï:  "c;  b]n;  …Q;  0GA;  ªY•:  ¿™:  ¿Zt;  x;  #-™:  ·_™:  rY•:  Ô};  BY•:  ‚_™:  ©};  ÍV™:  šWt;  Wƒ;  šWt;   _™:  \Wt;  šWt;  r;  …Q;  f7™:  VK;  šWt;  VK;  šWt;  ÍV™:  šWt;  VK;  šWt;       	   
+       	   	                                                        /   0   1 !  2 !  3 #  4 #  5 %  C '  D )  E +  F -  G /  H 1  J 3  N 5  Y 7  Z 9  [ 9  \ ;  ] ;  ^ =  _ =  ` ?  a ?  b A  c A  d C  e C  f E  g E  h G  i G  j I  k I  l K  m K  n M  o M  p O  q O  } Q  ~ S   S  € U   U  ‚ W  ƒ W  „ Y  … Y  Á [  Ã ]  Ê _  Ë _  Ì a  Í a  Ù c  Ú e  ç g  è i  ò k  m  m  o  q  6s  =u  Kw  Sy  Ty  V{  W}  X  ^  _ƒ  `…  a‡  k‰  l‰  ³‹  ´  µ  ¶  ·‘  ¸“  ¹•  º—  È™  É™  Ê›  Ë›  Ì  Í  ÎŸ  ÏŸ  Ğ¡  Ñ¡  Ù£  Ú¥  Û¥  Ü§  İ§  Ş©  ß©  à«  á«  â­  ã­  ÷¯  ±  +³  ,³  -µ  .µ  /·  0·  1¹  2¹  G»  H½  I½  J¿  KÁ  LÃ  MÃ  NÅ  OÅ  PÇ  QÉ  WË  XÍ  YÍ  ZÏ  [Ï  \Ñ  ]Ñ  ^Ó  _Ó  `Õ  c×  d×  eÙ  fÙ  gÛ  hÛ  qİ  rß  á  ã  å  å  ‘ç  ’é  µë  ¶í  ·ï  ¹ñ  ºñ  »ó  ¼õ  Å÷  Æù  Çû  Èı  Îÿ  Ïÿ  Ö Ø ß á å	 í ï ñ ò ó ô õ ö     " ( * 2! 4#U h/ U jA U lC U nE U pG U rI U tK U vM U xO U zQ U |S U ~U U €W U ‚Y U „[ U †] U ˆ_ U Ša U Œc U e U g U ’i U ”k U –m U ˜o U šq U œs U u U  w U ¢y U ¤{ W ¨# W ª% W ¬' W ®) W °+ W ²- W ´/ X ¸# X º% X ¾3 X À) X Â+ X Ä5 X Æ/ [ Ö# [ Ø% [ Ú7 [ Ü) [ Ş+ h (# h *% h .= h 0) h 2+ h 4? h 6/ i :# i <% i @= i B) i D+ i F? i H/ j L# j N% j P' j R) j T+ j V- j X/ k \# k ^% k d= k f) k h+ k j? k l/  2 B Y b k r y € ˆ  ˜ ¡ © ± ß ç ï ı \x×éñø¬íõü2GW_b‹¼Êæø?-
+i±¿4XfŸØõı[	y	½	û	)
+2
+J
+S
+k
+t
+’
+£
+Ï
+ö
+ü
+ 8çÿ<{¡»×õ4HQZh¦Gg“·áôıPX_›£¾Ïİ hwÁ )q™¬×àéòû2ü$›¤oõ
+%Qn~…–¡ª±Ç%<v–¬áê,Jw€ÒóJSqzõÉş]ÃÍÜ`“@IzƒŒ˜·ÍÖDÁİ æ ù ?!j!~!‡!¨!"*"3":"Z"a"Œ"Á"È"M#n##­#·#È#`¤ “x¤ ”€               Õ             ò#N                  „"                  ¿>               ò#ô6               ò#b'                  ò"                  ›"                  Ö"                  ´`                  5    V 
+ W  X  Y  Z  [  \  ]  ^  _  `  a  b  c  d  e  f  g  h  i  j  k  l " m & n + o , p , q 1 r 2 s 2 t 3 u 5 v 8 w 8 x < y < z @ { @ | A } A ~ A  E € G  G ‚ K ƒ S „ S … S † S ‡ S ˆ S ‰ S Š T ‹ T Œ Y      Y    b Y    ª Y    Ş Y    â Y    QY    gY… sÛ •Û ›é Øû -›é B#øáNç€í¼		8	N‘N“N¡NÕN´“´çB¡	—:™O›OO—4“	É	ËV—zíµ—… 3=S	gÛS“S¡íŸí£í£ş!	OwQwQ˜QÒQíÍ†Öãé†—g¡:µµYgÕµP†…× Y!Õ—!é	"Yh"	‡"†_#—€#?	N Å    <Clone>$ <Parts>d__10 __StaticArrayInitTypeSize=20 <>c__DisplayClass10_0 <Free>g__Empty|10_0 <Sweep>g__Fits|20_0 <>9__30_0 <ToString>b__30_0 <Bends>g__Back|30_0 <>9__0_0 <InitMod>b__0_0 <Set>b__11_0 <>c__DisplayClass11_0 <>9__21_0 <get_Count>b__21_0 <>c__DisplayClass61_0 <>c__DisplayClass1_0 <Walled>g__Hit|1_0 <>9__12_0 <Step>b__12_0 <>9__72_0 <Killed>b__72_0 <>c__DisplayClass2_0 <>c__DisplayClass13_0 <>9__23_0 <Plan>b__23_0 <get_Count>b__23_0 <>9__33_0 <Step>b__33_0 <>9__73_0 <Fight>b__73_0 <>c__DisplayClass3_0 <>9__14_0 <Stock>b__14_0 <Start>b__14_0 <>c__DisplayClass14_0 <Tell>b__24_0 <>c__DisplayClass24_0 <>9__54_0 <Depart>b__54_0 <>c__DisplayClass54_0 <>c__DisplayClass4_0 <>9__25_0 <Save>b__25_0 <CopyPropertiesFromEntityClass>b__25_0 <>9__55_0 <Tend>b__55_0 <>c__DisplayClass55_0 <>c__DisplayClass75_0 <>9__16_0 <Add>b__16_0 <Write>b__16_0 <PostInit>b__26_0 <>c__DisplayClass26_0 <>c__DisplayClass36_0 <Search>b__56_0 <>c__DisplayClass76_0 <>9__6_0 <Execute>b__6_0 <>c__DisplayClass6_0 <>9__7_0 <Step>b__7_0 <get_Ready>b__7_0 <Start>b__8_0 <>c__DisplayClass8_0 <Solid>g__Blocks|8_0 <>9__19_0 <Step>b__19_0 <>9__39_0 <Replace>b__39_0 <Send>b__59_0 <>c__DisplayClass9_0 <Pick>g__Next|9_0 <>9__0 <Lead>b__0 <Wanted>b__0 <Of>b__0 <Pick>b__0 <Look>b__0 <Still>b__0 <Warm>b__0 <In>b__0 <Open>b__0 <Clear>b__0 <Answer>b__0 <.ctor>b__0 <Heard>g__Add|0 <Search>g__Open|0 <Between>g__Open|0 <>9__14_1 <Stock>b__14_1 <>9__24_1 <Search>b__24_1 <CopyPropertiesFromEntityClass>b__25_1 <>9__55_1 <Tend>b__55_1 <PostInit>b__26_1 <>c__DisplayClass26_1 <>9__7_1 <Step>b__7_1 <>9__8_1 <Pick>b__8_1 <>9__59_1 <Send>b__59_1 <Pick>g__From|9_1 <>8__1 <Heard>b__1 <Still>b__1 <Depart>b__1 <Start>b__1 WorldGridCompressedData`1 Func`1 Inside`1 Nullable`1 IEnumerable`1 IOrderedEnumerable`1 IEquatable`1 Predicate`1 ModEventHandlerDelegate`1 Queue`1 AssetRequestTask`1 ReadOnlySpan`1 Action`1 ICollection`1 IReadOnlyCollection`1 IComparer`1 IEqualityComparer`1 IEnumerator`1 SingletonMonoBehaviour`1 ModEventAbs`1 FastTags`1 Arrivals`1 AIFocus`1 HashSet`1 ModEvent`1 Part`1 IList`1 IReadOnlyList`1 <>z__ReadOnlyArray`1 Item1 <>7__wrap1 CS$<>8__locals1 <>m__Finally1 <Between>g__Around|1 __StaticArrayInitTypeSize=12 ReadInt32 <>9__14_2 <Start>b__14_2 <>9__24_2 <Search>b__24_2 <>c__DisplayClass26_2 <>9__76_2 <Heard>b__76_2 <meetings>5__2 <starts>5__2 <limit>5__2 <>8__2 <>9__2 <Pick>b__2 <Stock>b__2 <Still>b__2 <Between>b__2 Func`2 ValueTuple`2 DictionarySave`2 Action`2 Converter`2 KeyValuePair`2 DictionaryList`2 Dictionary`2 Item2 Atan2 <>7__wrap2 <>m__Finally2 <>9__26_3 <Between>b__26_3 <waiting>5__3 <i>5__3 <goals>5__3 <Heard>b__3 Func`3 ValueTuple`3 Item3 <>7__wrap3 ToVector3 <Search>d__24 Int64 <meeting>5__4 <far>5__4 <left>5__4 <Between>b__4 Func`4 Action`4 <Between>d__25 <around>5__5 <done>5__5 <route>5__5 <i>5__5 ReadUInt16 <Between>d__26 <tries>5__6 <ways>5__6 <way>5__6 <Work>d__6 <>7__wrap6 <now>5__7 <Dress>d__7 <Flood>d__28 get_UTF8 <i>5__8 <>9 <Module> <PrivateImplementationDetails> 9D75467994B1A52512460275142DC1474CCD3158C3D289718D2AAB09B9E0CF1A EntityNPC SetBlockRPC 73BAE0E3022C3451DED83E9C335E163D61B3AC96550871DBFEDDD9E9C84D5EDF MathF LocalPlayerUI playerUI <>O System.IO GameIO <minX>P <minZ>P <topic>P <id>P <world>P <kind>P <mod>P <herd>P <patience>P <source>P <self>P <path>P <width>P <depth>P <task>P <label>P <random>P <open>P <number>P <temper>P <guards>P <tiles>P ShowTooltipMP EModelSDCS T get_X set_X moveX DimX minX get_Y set_Y DimY toBlockXZ get_Z set_Z moveZ minZ System.Collections.Generic.IList<T>.this[] System.Collections.Generic.IReadOnlyList<T>.this[] System.Collections.IList.this[] value__ IsWithinTraderArea area SDCSData SEntityKilledData SGameStartDoneData SGameUpdateData ItemActionAttackData XmlData get_holdingItemData ItemActionData actionData SWorldShuttingDownData audioData GetData SetData GetPathForSlotData invData ItemInventoryData data set_Meta get_baseRigPrefab mscorlib <>c GetMoveSpeedPanic get_Topic set_Topic MaxTopic topic System.Collections.Generic GetChunkSync get_baseHeadLoc get_baseBeardLoc get_baseMustacheLoc get_baseHairLoc get_baseChopsLoc get_baseEyeColorMatLoc get_baseBodyLoc get_CurrentManagedThreadId <>l__initialThreadId commandId GetPrimaryPlayerId getEntityId entityId IsDead Lead <0>__Read Ahead IsMainThread PathFinderThread unread get_Reload set_Reload System.Collections.Generic.ICollection<T>.Add System.Collections.IList.Add add MoveEntityHeaded get_Loaded set_Loaded Traded get_Ended EAIGuarded SignalFeed GetMoveSpeed moveSpeed set_startSpeed speed ItemActionDataRanged ItemActionRanged changed CanBePushed tried get_Emptied set_Emptied get_IsLocked IsPathUsageBlocked IsMovementBlocked looked get_enabled set_enabled get_Failed failed Walled isWeaponReloadCancelled isReloadCancelled EntityKilled Unarmed get_Threatened get_Spawned helped Swapped swapped Scared registered Covered desired get_Released set_Released released raised <>3__closed get_Elapsed OnEntityActivated waited Wanted wanted isReloadRequested ticksExisted get_Electrocuted saved owed get_normalized System.Collections.ICollection.IsSynchronized System.Collections.ICollection.get_IsSynchronized IsAttackValid Solid <X>k__BackingField <Y>k__BackingField <Z>k__BackingField <Topic>k__BackingField <Reload>k__BackingField <Loaded>k__BackingField <Emptied>k__BackingField <Released>k__BackingField <Stand>k__BackingField <Kind>k__BackingField <Mind>k__BackingField <Mood>k__BackingField <Beard>k__BackingField <Race>k__BackingField <Price>k__BackingField <Since>k__BackingField <Mustache>k__BackingField <Trouble>k__BackingField <Role>k__BackingField <People>k__BackingField <Name>k__BackingField <Magazine>k__BackingField <Centre>k__BackingField <Route>k__BackingField <Value>k__BackingField <Along>k__BackingField <Reach>k__BackingField <Leash>k__BackingField <Aim>k__BackingField <Warm>k__BackingField <Plan>k__BackingField <RestMin>k__BackingField <BurstMin>k__BackingField <Person>k__BackingField <Camp>k__BackingField <Far>k__BackingField <Water>k__BackingField <Hair>k__BackingField <HairColor>k__BackingField <Stands>k__BackingField <Herds>k__BackingField <Clothes>k__BackingField <Gives>k__BackingField <Gloves>k__BackingField <Eyes>k__BackingField <Animals>k__BackingField <Travels>k__BackingField <Camps>k__BackingField <Chops>k__BackingField <Hats>k__BackingField <Wants>k__BackingField <Boots>k__BackingField <Spots>k__BackingField <AlarmRadius>k__BackingField <At>k__BackingField <Helmet>k__BackingField <Outfit>k__BackingField <Variant>k__BackingField <Percent>k__BackingField <GlovePercent>k__BackingField <HatPercent>k__BackingField <Current>k__BackingField <Amount>k__BackingField <Least>k__BackingField <Most>k__BackingField <Now>k__BackingField <RestMax>k__BackingField <BurstMax>k__BackingField <Way>k__BackingField <Away>k__BackingField Wild get_ischild Build Cold Hold told get_World ConsoleCmdLivingWorld SpawnEntityInWorld OnAddedToWorld _world yawSeekAngleEnd get_Hand land AllowActivationCommand EntityActivationCommand command rand get_Stand set_Stand Send Tend friend set_spatialBlend Spend Append Find get_Kind get_Mind HerdMind kind mind TicksPerSecond nextSecond Round <>3__found Around SetFallAndGround onGround InitMod GetMethod method mod get_Mood set_Mood good Flood mood get_Beard set_Beard Heard board Guard guard Toward toward speedForward SetMoveForward get_forward Herd herd word Loud IsInFrontOfMe Wardrobe BlockFace Pace get_Race set_Race face Place Replace ParticleSystemSimulationSpace set_simulationSpace set_space StackTrace Piece Dice Voice get_Price set_Price PlayerNotice GetSeeDistance isWithinHomeDistance GetDistance distance PrefabInstance modInstance Patience patience get_Since since DamageSource SignalSource AudioSource EnumSpawnerSource SetSpawnerSource PlaySource source Trade Hide Wide Stride PutAside Beside inside wide GetHashCode FileMode ShadowCastingMode set_shadowCastingMode ParticleSystemRenderMode get_renderMode Horde get_sqrMagnitude get_magnitude SetCanSee EAIHerdFlee Free Agree speedStrafe updateSpeedForwardAndStrafe strafe Age SendPackage ProcessPackage GetPackage NetPackage WorldDecoratorPOIFromImage poiFromImage BodyDamage bodyDamage Average Usage TryGetGameStage get_PartyGameStage GetStage stage Edge AnimationEventBridge AddRange RandomRange set_range Verge ChunkCache get_Mustache set_Mustache lastZombie Take Strike Smoke EndInvoke BeginInvoke bIsMale worldScale aiActiveScale scale male get_Able IEnumerable IDisposable SetVisible get_visible possible get_Trouble set_Trouble trouble <1>__Middle middle RuntimeFieldHandle RuntimeTypeHandle GetTypeFromHandle DeltaAngle yawSeekAngle set_angle ReadSingle SaveFile IsSavedToFile file IsVolatile get_Role set_Role SdtdConsole get_People set_People people WorldRule SizeOverLifetimeModule ColorOverLifetimeModule VelocityOverLifetimeModule ShapeModule UnityEngine.CoreModule UnityEngine.ParticleSystemModule MainModule EmissionModule UnityEngine.AnimationModule UnityEngine.AudioModule rule EmptyBindingStyle DisplayStyle Came get_Name set_Name BeardName audioSourceName MustacheName GetFileName m_sBiomeName get_BuffName GetBlockName modelName GetLocalizedItemName clipName groupName EyeColorName ChopsName entityClassName GetName PartName AssemblyName get_EntityName get_LocalizedEntityName get_name set_name StackFrame BlockedTime worldTime yawSeekTime lookTime set_rateOverTime get_time get_sizeOverLifetime get_colorOverLifetime get_velocityOverLifetime set_startLifetime Come CheckForAnyPlayerHome Some come GetBiome biome noisePlayerVolume get_volume set_volume noPathAndNotPlanningOne Line Combine UnityEngine line mine StartCoroutine get_Magazine set_Magazine get_rootBone set_rootBone get_Done loginDone get_IsDone GameStartDone Gone None get_one done nextFoe BlockShape get_shape Recipe EPlayerHomeType ParticleSystemShapeType set_shapeType EGameReleaseType ValueType OfType get_DeclaringType FacialHairMaskType EnumEntityStunType GetType LightType EnumPositionUpdateMovementType get_positionUpdateMovementType get_type set_type tmpArchetype bare Scare FileShare share square Where Fire System.Core Before Shore more get_Centre set_Centre centre GetFeature get_InvariantCulture EAIBase WorldBase MethodBase EModelBase setupBase Release Phase phase nextRaise PerlinNoise otherwise impulse TriggerSleeperPose Close moose System.IDisposable.Dispose TryParse Reverse Purse Cause Pause pause GameUpdate MulticastDelegate PathNavigate DestroyImmediate MovementState <>1__state Activate get_white Write write TileEntityComposite IsRemote isEntityRemote EmbeddedAttribute CompilerGeneratedAttribute AttributeUsageAttribute DebuggableAttribute NullableAttribute AssemblyTitleAttribute IteratorStateMachineAttribute PreserveAttribute TargetFrameworkAttribute InAttribute DebuggerHiddenAttribute ExtensionAttribute AssemblyFileVersionAttribute AssemblyInformationalVersionAttribute AssemblyConfigurationAttribute RefSafetyRulesAttribute TupleElementNamesAttribute CompilationRelaxationsAttribute AssemblyProductAttribute NullableContextAttribute ParamArrayAttribute IsReadOnlyAttribute AssemblyCompanyAttribute RuntimeCompatibilityAttribute CanExecute absolute get_Route route ReadByte due Dequeue Enqueue get_Value set_Value BuffValue GetBlockValue get_BareHandItemValue get_itemValue get_HasValue TryGetValue MaxValue value Continue Save Leave Give OnUpdateLive IsAlive EntityAlive Arrive get_BloodMoonActive IsActive Move System.Collections.Generic.ICollection<T>.Remove System.Collections.IList.Remove TickEntityRemove AnimationCurve MinMaxCurve Gaze gaze PrefabSize System.Collections.IList.IsFixedSize System.Collections.IList.get_IsFixedSize set_maxParticleSize set_startSize set_size IsChildOf System.Collections.Generic.IList<T>.IndexOf System.Collections.IList.IndexOf BlockValueRef set_forceRenderingOff RemoveBuff buff Mathf get_Self self CompareTag Flag set_tag setupRig RemoveAssetOwnerForRig GetAssetOwnerForRig rig facing heading System.Threading get_Reloading StartAnimationReloading isWeaponReloading isReloading InProgressUnloading standing Encoding Fleeing Thing set_Crouching striking Talking Drinking Roaming isSwimming coming zooming Evening IsAnimationWithMotionRunning System.Runtime.Versioning Warning Burning Turning Doing doing IsSleeping sweeping get_Jumping UnityEngine.Rendering Spring FromString ToString GetBindingXuiMarkupString GetString Substring Closing disconnecting lighting waiting UnityEngine.Scripting Resting Hosting Fitting isExecuting NetPackageLiving living get_IsRemoving Grazing get_Along set_Along along Log TransformCatalog get_Reach set_Reach <>3__reach which BinarySearch search Patch Stopwatch High high MeshMorph Ash isAimingHash get_Leash set_Leash Finish wish Ambush Flush Math FindPath GamePath CanNavigatePath IsCalculatingPath clearPath HasPath nextPath death path width get_Length get_length strength EndsWith StartsWith get_Health AddHealth GetMaxHealth Smooth depth Worth north Vector2i Vector3i XUi m_Poi IModApi get_xui obj Back AsyncCallback WaitCallback callback ItemStack EnsureSufficientExecutionStack VisiblityCheck Pick Tick get_Block GetBlock block clock Unlock Stock stock stuck Talk EAIHerdWalk EAITravellerWalk EAIHerdStalk Think IChunk RemoveEntityFromChunk addedToChunk nextLook look Mark Work Ask LoadTask AddTask IWorldTask RemoveTask EAITravellerTask mask task Global critical EntityPlayerLocal PlayerActionsLocal Deal deal get_sharedMaterial set_sharedMaterial material EntityAnimal animal get_Ordinal original Diagonal Goal goal SequenceEqual usual label createModel emodel get_DefaultPermissionLevel Voxel Fail until get_All FindAll PulseAll RemoveAll TrueForAll ConvertAll LivingWorld.dll Cell nextTell Still SetReloadBool UpdateBool ThreadPool InControl Pistol pistol FileStream System.Collections.Generic.IList<T>.get_Item System.Collections.Generic.IReadOnlyList<T>.get_Item System.Collections.IList.get_Item System.Collections.Generic.IList<T>.set_Item System.Collections.IList.set_Item AddItem PropHandItem RemoveItem UseHoldingItem ShowHoldingItem QueueUserWorkItem GetItem SetItem item ParticleSystem get_Aim set_Aim AIFocusAim viewDim HomeRim Trim Calm GetGameRandom <>3__random Room <>3__from get_Warm set_Warm Alarm set_prewarm headTransform bipedTransform meshTransform GetModelTransform bipedPelvisTransform RootTransform get_transform Storm Sum Enum In Boolean get_Plan set_Plan plan TimeSpan Men Hidden hidden CanEntityBeSeen Unseen Between Fallen Women <0>__Open IsOpen <>3__open GetComponentsInChildren GetComponentInChildren beaten often Frozen frozen get_RestMin set_RestMin get_BurstMin set_BurstMin Sin get_main AppDomain get_CurrentDomain IsTerrain Begin Origin get_origin Join column Autumn Won Quaternion op_Division Version get_emission AddLocation cVersionInformation NeedsDecoration set_duration SetLocalPositionAndRotation set_startRotation set_rotation System.Globalization Localization PlayerAction op_Subtraction System.Reflection ICollection ValueCollection KeyCollection CalcPositionInDirection direction op_Addition GameStageDefinition BiomeDefinition getHeadPosition SetLookPosition get_localPosition set_localPosition GetPOIAtPosition lookAtPosition SetPosition getChestPosition set_position motion caption IOException InvalidDataException NotSupportedException GetBaseException UnauthorizedAccessException ArgumentException getDescription question NetEntityDistribution Weapon weapon EnumRemoveEntityReason Season season bison StringComparison get_Person StepTurn turn get_AimingGun set_AimingGun CurrentStun CanSpawn canDespawn WorldShuttingDown down shown get_Known known Do Go CompareTo WalkTo YawTo System.Collections.Generic.ICollection<T>.CopyTo System.Collections.ICollection.CopyTo chunkPosAddedEntityTo FileInfo CultureInfo MemberInfo CommandSenderInfo WorldRayHitInfo voxelRayHitInfo RemoteClientInfo Who who LoadAudio get_zero GetMoveSpeedAggro <>3__to get_sleepingOrWakingUp ClipSourceMap map Swap deep sheep returningToSleep Sweep Step step GetRandomClip AudioClip get_clip trip ShowTooltip getHelp get_Camp set_Camp camp Clamp set_loop Drop Stop Assembly-CSharp Lerp get_up LoadGroup TagGroup GetSpawnGroup Setup GetDistanceSq System.Linq get_Far set_Far somethingNear System.Collections.Generic.ICollection<T>.Clear System.Collections.IList.Clear <>3__near Linear <>3__far Member Number number Leader PooledBinaryReader _reader Trader IChunkProvider IFormatProvider StringBuilder builder placeholder Under EAIWander get_Sender sender Order deer Offer EAIManager ThreadManager LoadManager NetPackageManager GameManager aiManager m_ChunkManager ConnectionManager AstarManager EffectManager manager Trigger trigger other GetRandomEntityFromGroupMaxTier MaxEntityTier Speaker RegisterHandler UnregisterHandler EntityTraveller AvatarSDCSController CharacterGazeController gazeController get_TPAnimController LegacyAvatarController avatarController RuntimeAnimatorController Euler Summer Customer Gunner tmpAssetsOwner EntityMoveHelper moveHelper Temper temper StringComparer SkinnedMeshRenderer ParticleSystemRenderer get_Water set_Water IsWater water PooledBinaryWriter _writer AudioLowPassFilter Enter ToVector3Center get_center set_center Winter Hunter hunter Register ChunkCluster Chatter entityDistributer get_Over Never Cover get_IsDedicatedServer SendToServer ItemDropServer DropContentInLootContainerServer get_IsServer AddChunkObserver RemoveChunkObserver Lower Answer GetModelLayer SetModelLayer noisePlayer smellPlayer GetPrimaryPlayer EntityPlayer player Air GetSaveGameDir moveToDir get_Hair set_Hair MaleHair FemaleHair Pair hair pair get_isair RemovePathsFor ParticleSystemStopBehavior Major get_HairColor set_HairColor set_startColor set_color Minor TEFeatureDoor Floor Fastfloor Error navigator IEnumerator System.Collections.Generic.IEnumerable<T>.GetEnumerator System.Collections.Generic.IEnumerable<Convoys.Route>.GetEnumerator System.Collections.Generic.IEnumerable<System.Boolean>.GetEnumerator System.Collections.Generic.IEnumerable<UnityEngine.SkinnedMeshRenderer>.GetEnumerator System.Collections.IEnumerable.GetEnumerator RandomPositionGenerator get_IsSpectator bInElevator IsInElevator .ctor landMovementFactor .cctor GetLookVector AIDirector aiDirector director IsEditor Monitor get_Hour hour MonoBehaviour Rumour rumour Detour CloseMs PauseMs loadedTs Has get_TraderAreas Abs Topics topics System.Diagnostics Roads roads ReplicateSpeeds FindInChilds InitLocalActivationCommands getCommands get_Stands set_Stands stands Bends MostKinds Seconds get_ElapsedMilliseconds get_TotalMilliseconds ExpandBounds get_localBounds set_localBounds GetEntitiesInBounds Beards guards get_Herds herds Races MaxPlaces places choices System.Runtime.InteropServices System.Runtime.CompilerServices DebuggingModes degrees sees Mustaches Ashes ashes get_Clothes set_Clothes get_Bodies Tries Victories tries Entities DynamicProperties Tales set_maxParticles tiles <>3__rules NumberStyles GetFrames set_UseTimes times ReadLines ReadAllLines WriteAllLines lines bones foes HairMaskTypes EntityTierTypes MinEventTypes squares MostFires fires EAITravellerSenses targetClasses GetBytes get_Values Leaves get_Gives set_Gives EntityAlives get_Gloves set_Gloves get_Eyes set_Eyes AssetRefs EnumGamePrefs ActiveBuffs EntityBuffs NullableFlags Things args <>4__this Microsoft.CodeAnalysis NormalizeAxis _callbacks partialTicks Thanks marks get_Tasks startedTasks updateTasks GetExecutingTasks executingTasks GetTasks GetTargetTasks targetTasks tasks Deals get_Animals set_Animals Signals signals Equals get_Travels SDCSUtils GameUtils MathUtils XUiUtils BoundsUtils get_Patrols _items Listens Signs System.Collections.Generic.ICollection<T>.Contains System.Collections.IList.Contains columns Extensions get_PermanentActions System.Collections StringSplitOptions SlowInTurns get_Runs Cos GetChunkFromWorldPos FindSupportingBlockPos multiBlockPos worldToBlockPos MinPos SeekYawToPos GetParentPos Keeps Steps get_Camps camps get_Chops set_Chops get_Stops EntityGroups PrintMembers members keepColliders Listeners listeners RuntimeHelpers meters get_Hunters hunters IndustrialAge.ServerAdapters UpdateLightOnPlayers HairColors WorldTimeToHours Pass GetItemClass TargetClass CopyPropertiesFromEntityClass entityClass FileAccess IBlockAccess Loudness Dress Cross get_Hats set_Hats EnumGameStats PassiveEffects setupHairObjects Sets AttributeTargets Buckets ReleaseAssets get_Fights MutexBits fits get_Wants set_Wants Variants Constants ModEvents Shots SetInventorySlots get_Boots set_Boots get_Shoots get_Spots spots ignoredParts baseParts Rests Exists Holdouts GetActiveFocus ClearFocus SetFocus get_AlarmRadius set_AlarmRadius set_radius IsContinuous news set_receiveShadows LightShadows set_shadows rows WorldTimeToDays ways get_Keys SetKeys Convoys get_At set_At System.Collections.Generic.IList<T>.RemoveAt System.Collections.IList.RemoveAt GetWaterAt GetHeightAt Concat Seat beat Repeat threat Chat What what Flat Format get_RandomFloat get_EqualityContract ConsoleCmdAbstract ParticleEffect effect IsDynamicObject GameObject get_gameObject object Select dict Deconstruct Get Set feet renderFadeTarget GetRevengeTarget EAIApproachAndAttackTarget GetAttackTarget SetAttackTarget GetHeadLookTarget lookTarget GetAimTarget aimTarget onTarget target Forget packet get_Helmet set_Helmet System.Collections.IEnumerator.Reset AIAimFocusOffset CalcStrafeYawOffset offset Closet closet get_Asset LoadAsset get_Left left shift EAITravellerFight UpdateLight Sight Straight GetTerrainHeight GetHeight fight right Caught fought Lit Sit Gait Wait wait Habit op_Implicit EntityBandit Refit get_Outfit set_Outfit <>3__outfit Split limit JiggleInit IsExternalInit ClothSimInit PostInit Visit Exit Halt get_Default GetValueOrDefault FirstOrDefault IAsyncResult result RoundToInt CeilToInt GetInt get_Variant set_Variant ToLowerInvariant speedForwardSent ticksNoPlayerAdjacent get_Percent set_Percent get_GlovePercent set_GlovePercent get_HatPercent set_HatPercent Resident MinMaxGradient Environment Moment setupEquipment PlayerActionsPermanent GetOrAddComponent get_BloodMoonComponent AIDirectorBloodMoonComponent TryGetComponent spent modelTransformParent SetParent System.Collections.Generic.IEnumerator<Convoys.Route>.Current System.Collections.Generic.IEnumerator<System.Boolean>.Current System.Collections.Generic.IEnumerator<UnityEngine.SkinnedMeshRenderer>.Current System.Collections.Generic.IEnumerator<System.Object>.Current System.Collections.IEnumerator.Current System.Collections.Generic.IEnumerator<Convoys.Route>.get_Current System.Collections.Generic.IEnumerator<System.Boolean>.get_Current System.Collections.Generic.IEnumerator<UnityEngine.SkinnedMeshRenderer>.get_Current System.Collections.Generic.IEnumerator<System.Object>.get_Current System.Collections.IEnumerator.get_Current set_Current <>2__current FireEvent ToolTipEvent point hunt System.Collections.Generic.ICollection<T>.Count System.Collections.Generic.IReadOnlyCollection<T>.Count System.Collections.ICollection.Count System.Collections.Generic.ICollection<T>.get_Count System.Collections.Generic.IReadOnlyCollection<T>.get_Count System.Collections.ICollection.get_Count get_frameCount get_TickCount GetItemCount count get_Amount set_Amount Dot Hot hot Slot System.Collections.ICollection.SyncRoot System.Collections.ICollection.get_SyncRoot Spot spot Except Part Depart Start <>3__start Restart alert System.Collections.Generic.IList<T>.Insert System.Collections.IList.Insert Sort Report Sqrt EAISetAsTargetIfHurt Raycast get_Least set_Least <>3__least last Rest Longest Nearest Interest Closest closest latest Fastest IList EAITaskList ToList list PerCost WorldHost Lost get_Most set_Most host <>3__most post First first Thirst Burst EaseInOut Put Shut shut About EModelHoldout AvatarHoldout get_playerInput Output MoveNext System.Text GetActivationText next text ChunkProviderGenerateWorldFromRaw Draw yaw few get_Now set_Now WalkNow Show glow now row set_x renderFadeMax chaseTimeMax yawSeekTimeMax moveSpeedAggroMax get_RestMax set_RestMax get_BurstMax set_BurstMax Relax SetHoldingItemIdx get_holdingItemIdx FindIndex arrayIndex index Mix boundingBox ThenBy OrderBy set_y GetLookRay Say get_Way set_Way nextWay Play executeDelay Gunplay InitializeArray MultiBlockArray ToArray array Stay get_Away set_Away EAIRunAway set_cutoffFrequency get_Ready AIFocusBody nextBody body get_Key GradientAlphaKey GradientColorKey ContainsKey key Journey Prey KilledEntitiy get_Assembly System.Collections.Generic.ICollection<T>.IsReadOnly System.Collections.IList.IsReadOnly System.Collections.Generic.ICollection<T>.get_IsReadOnly System.Collections.IList.get_IsReadOnly op_Multiply Early Quietly EntityEnemy enemy Any FindCompany nextCompany company OnDestroy Convoy convoy Sleepy Copy Try LogLibrary dry every EntityFactory useInventory XUiM_PlayerInventory InitInventory inventory EAITaskEntry entry Registry busy SkinQuality op_Equality get_quality set_quality op_Inequality FocusPriority priority set_intensity DamageEntity theEntity GetTileEntity OnUpdateEntity CreateEntity RemoveEntity KillingEntity PathEntity GetEntity get_identity IsNullOrEmpty property Thirsty set_z DestroyViz   H o l d o u t R o l e  H o l d o u t B u r s t  H o l d o u t R e s t  H o l d o u t R e a c h  H o l d o u t A i m  H o l d o u t L e a s h  H o l d o u t A l a r m  H o l d o u t M a g a z i n e  H o l d o u t R e l o a d  T e m p e r    {    R o l e   =    ,   R e a c h   =    ,   A i m   =    ,   B u r s t M i n   =    ,   B u r s t M a x   =    ,   R e s t M i n   =    ,   R e s t M a x   =    ,   L e a s h   =    !,   A l a r m R a d i u s   =    ,   M a g a z i n e   =    ,   R e l o a d   =    ,   F i g h t s   =    ,   S h o o t s   =    H o l d o u t  )p l a y e r _ F e m a l e R a g d o l l  %p l a y e r _ M a l e R a g d o l l  E _ B P _ B o d y  O r i g i n  E _ B P _ B i p e d R o o t  	b o d y  E _ B P _ E y e   	h e a d  'H e a d G e a r M o r p h M a t r i x  / h a i r _  . a s s e t  +/ h a i r _ f a c i a l _ m u s t a c h e  -/ h a i r _ f a c i a l _ s i d e b u r n s  %/ h a i r _ f a c i a l _ b e a r d  [  C]   S o m e b o d y   c o u l d   n o t   b e   d r e s s e d   (  ) .  	L o o k  R a c e   =    ,   V a r i a n t   =    ,   E y e s   =    ,   H a i r   =    ,   H a i r C o l o r   =    ,   M u s t a c h e   =    ,   C h o p s   =    ,   B e a r d   =    ,   O u t f i t   =    ,   G l o v e s   =    ,   B o o t s   =    ,   H e l m e t   =    H o l d o u t C l o t h e s  H o l d o u t H a t s  #H o l d o u t H a t P e r c e n t  'H o l d o u t G l o v e P e r c e n t  C l o s e t  C l o t h e s   =    ,   H a t s   =    ,   H a t P e r c e n t   =    #,   G l o v e P e r c e n t   =    SA   p e r s o n   n e e d s   a t   l e a s t   o n e   c l o t h i n g   s e t .  c l o s e t  a r m o r  O u t f i t  G l o v e s  B o o t s  H e l m e t  	N o n e  	F u l l  _  W h i t e  N a t i v e  B l a c k  A s i a n  B l u e 0 2  B l u e 0 5  B r o w n 0 1  B r o w n 0 2  B r o w n 0 5  B r o w n 0 7  G r a y 0 2  G r e e n 0 1  G r e e n 0 5  H a z e l 0 1  H a z e l 0 3  b u z z c u t  c o m b _ o v e r  s l i c k e d _ b a c k  #s l i c k e d _ b a c k _ l o n g  !m i d p a r t _ s h o u l d e r  p i x i e _ c u t  s m a l l _ f r o  d r e a d s  p o n y t a i l  s i d e p a r t _ s h o r t  s i d e p a r t _ m i d  s i d e p a r t _ l o n g  m i d p a r t _ s h o r t  m i d p a r t _ m i d  m i d p a r t _ l o n g  a f r o _ c u r l y  0 2   D a r k   B l o n d  0 3   L i g h t B r o w n  0 4   B r o w n  0 5   D a r k B r o w n  0 6   B l a c k  0 7   G r a y  1 0   R e d   1  1  2  3  5  4  E _  c a m p f i r e  )c n t C o l l a p s e d C a m p f i r e  b u r n i n g B a r r e l  e m b e r P i l e  !c n t C h a r c o a l G r i l l  c n t G a s G r i l l  'c n t W o o d B u r n i n g S t o v e  w o r k b e n c h  +c n t C o l l a p s e d W o r k b e n c h  c n t W o r k b e n c h  f o r g e  c n t F o r g e  !c h e m i s t r y S t a t i o n  c e m e n t M i x e r  r a d i o H a m  c n t W o o d e n C h e s t  c n t F o o t l o c k e r  c n t L o o t C r a t e  c n t A m m o P i l e  c n t W e a p o n s B a g  c n t G u n S a f e  c n t S t o v e  c n t C o o l e r  c n t D e s k  	S p o t  	X   =    ,   Z   =    'I n d u s t r i a l A g e . G u a r d  ,    :    o t h e r s  €İ{ 0 }   { 1 } :   a n   e r r o r   i n   { 2 }   o f   { 3 } .   O n l y   t h i s   o n e   r e s t s ,   t h e   w o r l d   g o e s   o n .   R e p e a t s   a r e   c o u n t e d ,   n o t   w r i t t e n . 
+ { 4 }  [ G u a r d ]  G{ 0 }   { 1 }   t i m e s   b y   n o w ,   l a s t   { 2 } :   { 3 }  1{ 0 }   { 1 }   " { 2 } "   { 3 }   a t   { 4 }  ?  { 0 }   { 1 }   a t   { 2 }  €[ { 0 } ]   I n a c t i v e .   T h i s   b u i l d   i s   f o r   V 3 . 5 0   b 1 6 ,   t h e   g a m e   i s   V { 1 } . { 2 }   b { 3 } .  e]   I n a c t i v e .   T h e   m o d ' s   b l o c k s   o r   i t e m s   a r e   m i s s i n g . ]   H o s t   r e a d y  Y]   S t o p p e d   u n t i l   t h e   n e x t   w o r l d   s t a r t .   c a u s e =  %]   C l e a n u p   f a i l e d   (  II n d u s t r i a l A g e . S e r v e r A d a p t e r s . T u r n s . 1  =  [ W o r l d R u l e ]    )  c o u l d   n o t   b e   r e a d   (  %) .   I t   i s   a s   u s u a l .  7I n d u s t r i a l A g e . W o r l d R u l e s . v 1  { 0 } = { 1 }  	. t m p  !  w a s   n o t   s a v e d   (  W o r l d R u l e s . t x t  /I n d u s t r i a l A g e . S e a s o n . v 1  
+  3]   T h e   d i s k   i s   v e r y   s l o w ,    1  i s   s t i l l   b e i n g   w r i t t e n .  	. o l d  ]    E  c o u l d   n o t   b e   u s e d .   I t   i s   k e p t   a s    /,   a n d   a   n e w   o n e   b e g i n s .  K) .   T r y i n g   a g a i n   w i t h   t h e   n e x t   c h a n g e .  1I n d u s t r i a l A g e . S i g n a l s . v 1    <    	  a t    .  L i v i n g W o r l d  )L i v i n g W o r l d C a m p s . t x t  e m b e r P i l e D e c o 1  e m b e r P i l e D e c o 5  W[ L i v i n g W o r l d ]   T h e   c a m p s   c o u l d   n o t   b e   r e a d   (  l i v i n g w o r l d  IS h o w s   o r   b r i n g s   h e r d s   a n d   t r a v e l l e r s  ‚ûl i v i n g w o r l d 
+         S a y s   w h a t   i s   o u t   t h e r e   a n d   w h e r e . 
+ l i v i n g w o r l d   h e r d   [ d e e r | m o o s e | b i s o n | b i g h o r n ] 
+         A   h e r d   c o m e s   n e a r   y o u ,   o u t   o f   s i g h t .   A n s w e r s   w i t h   i t s   p l a c e   o r   " N o   r o o m   h e r e " . 
+ l i v i n g w o r l d   t r a v e l   [ f i g h t ] 
+         S o m e b o d y   s e t s   o u t   o n   a   r o a d   n e a r   y o u ,   w i t h   z o m b i e s   a f t e r   t h e m   i f   y o u   l i k e . 
+ l i v i n g w o r l d   s t o p 
+         T a k e s   a l l   h e r d s ,   t r a v e l l e r s   a n d   c a m p s   a w a y .   N e w   o n e s   c o m e   b y   t h e   w o r l d   r u l e s .  aT h i s   o n l y   w o r k s   o n   t h e   h o s t ,   i n   a   r u n n i n g   w o r l d .  	s t o p  S t o p p e d  N o   p l a y e r   h e r e .  	h e r d  t r a v e l  	d e e r  	D e e r  { 0 }   a t   { 1 }   { 2 }  N o   r o o m   h e r e  f i g h t  gH e r d :   { 0 } ,   { 1 }   a n i m a l s ,   { 2 }   h u n t e r s ,   { 3 }   a t   { 4 }   { 5 }  €‹R o a d :   { 0 }   p e o p l e ,   { 1 }   o f   { 2 }   b l o c k s ,   { 3 }   i n   t h e   w o r l d ,   { 4 }   a t   { 5 }   { 6 }  a t   a   f i r e  w a l k i n g  R o a d :   n o b o d y  GC a m p :   { 0 } ,   w a n t s   { 1 }   a t   { 2 }   { 3 }   { 4 }  l w T r a v e l l e r  l w T r a v e l l e r F  t h e   h a b i t s  t h e   h a n d s  t h e   b o d y  t h e   m i n d  l w T a l k  	t a l k  l w S w a p  	h a n d  l w  l w S w a p M i s s i n g  l w O f f e r  l w M e e t  	d o w n  [[ L i v i n g W o r l d ]   { 0 }   d i d   n o t   l e a v e   c l e a n l y   ( { 1 } )  	K i n d  A n i m a l s   =    ,   L e a s t   =    ,   M o s t   =    ,   P e r c e n t   =    ,   N a m e   =    w a s t e l a n d  b u r n t _ f o r e s t  d e s e r t  	s n o w  %a n i m a l M o u n t a i n L i o n  a n i m a l C o y o t e  a n i m a l W o l f  a n i m a l S t a g  a n i m a l D o e  a n i m a l F c M o o s e  M o o s e  a n i m a l F c B i s o n  B i s o n  a n i m a l F c B i g h o r n  B i g h o r n  h e r d s  ][ L i v i n g W o r l d ]   { 0 } :   { 1 }   a n i m a l s   a n d   { 2 }   h u n t e r s  T o o   m a n y   p l a c e s  l w S a y  l w W a y  l w S w a p p e d  P i s t o l _ F i r e  !L i v i n g W o r l d S m o k e  	G l o w  3[ L i v i n g W o r l d ]   S m o k e   f r o m    €[ L i v i n g W o r l d ]   N o   s m o k e   f o u n d ,   s o   f i r e s   h a v e   n o n e   i n   t h e   d i s t a n c e  s m o k e  	D e a l  W a n t s   =    ,   P r i c e   =    ,   G i v e s   =    ,   A m o u n t   =    f o o d C h a r r e d M e a t  #a m m o 9 m m B u l l e t B a l l  r e s o u r c e L e a t h e r  !r e s o u r c e D u c t T a p e  'd r i n k J a r B o i l e d W a t e r  -m e d i c a l F i r s t A i d B a n d a g e  r e s o u r c e C l o t h  #r e s o u r c e S e w i n g K i t  f o o d C a n C h i l i  d r u g P a i n k i l l e r s  f o o d C a n B e e f  m e d i c a l B a n d a g e  )d r i n k J a r G o l d e n R o d T e a  f o o d G r i l l e d M e a t  r e s o u r c e S p r i n g  d r i n k J a r C o f f e e  m e d i c a l S p l i n t  f o o d C o r n B r e a d  /r e s o u r c e M e c h a n i c a l P a r t s  	A b e l  B r u n o  	C o l e  	D e a n  E d  	F i n n  	G l e n  	H u g o  	I g o r  	J o e l  	K u r t  	L a r s  	M a t s  	N i l s  	O m a r  	P i e t  	R a l f  S a m  	T i l l  W e s  A m y  	B e t t  	C o r a  	D o r a  E v e  	F r a n  	G w e n  	H o p e  	I l s e  	J u n e  	K a t e  L o u  	M i n a  	N e l l  	O t t i  P i a  	R i t a  S u e  	T i n a  W i l m a  ;  R u m o u r  T o p i c   =    ,   W a y   =    ,   F a r   =    #f r i e n d   i n   t h e   w a y  t u r n i n g  t o o   f a r  n o   v i e w  r e a d y  r e l o a d i n g  m o v i n g  t r a v e l l e r s  !t r a v e l . s a v e d . w o n  €›[ L i v i n g W o r l d ]   T h i s   m a p   h a s   n o   p i c t u r e   o f   i t s   r o a d s ,   s o   n o b o d y   t r a v e l s   o n   t h e m  t r a v e l . w a n t e d  Y[ L i v i n g W o r l d ]   { 0 }   o n   t h e   r o a d ,   { 1 }   b l o c k s { 2 }  ',   a n d   t r o u b l e   a h e a d  N o   r o a d s  'A l r e a d y   o n   t h e   r o a d  N o   r o a d   h e r e  { 0 }   o n   t h e   r o a d  )D r o p p e d L o o t C o n t a i n e r  I[ L i v i n g W o r l d ]   { 0 }   z o m b i e s   a f t e r   t h e m  W a n d e r i n g H o r d e  l w W a v e s  b a n d i t s . c o n v o y  w e a t h e r . h o u r s  T h i n g  S t a n d   =    ,   A t   =    ,   W a r m   =    %b u f f I n j u r y B l e e d i n g  F c   "Í•AK×OƒF1ş±¾lJ       =M$  Q  €•     €	  €•   €¥€•€™€€™€•MDMHM|Mx€•€€€€€M€üM M8   ‚Á     € ‚É €İ   ‚Í       ‚Ñ      Q‚ÙYYU   
+Y   ‚İ ‚å‚é ‚ñ    a a a  ƒQ	  ƒ ƒƒƒ QQ   Xe€…€…	 €Å€Å €±    ƒ qy€…ƒ  €… €…  €ñ  ƒ	 €ñƒ  q q
+ƒ
+€‘
+ €…€…  €Í m ƒ
+q q  ƒ!q@€‘€•€™€™€0  
+ƒ%ƒ% €Å  ƒ) ƒ)  €  €…	 €ñ€ñ	 €ñ€ñ ƒ1  €ñ €ñ€ñ€ñ €ñ €ƒ50 
+€•€™ 
+D€¹€¹€½€µ€¹ƒ9   ƒ=€¹€½€µ4€Á€¹€¹€µ48q8‚e	  €Á €Á€¹ €¹   ƒA8ƒE 
+ 8 €Í €Í  €µd   ƒU€¥dd€Ñ€Á4€Õd  €Õ   ƒY  ƒ]  Q  €Á4 aƒ  ƒ€İp‚É  €İm €íƒu  é	€µå€µå
+€ñ€ñ  	 €ñ€ñ
+t€õ  €õ} ƒ}	€ù€ñ€ù€ı	    €ñ€ñ€ñ €ù€ñ	 €ù€ù €ı€ù  ƒ‰ƒ €ù€ù€ı 	€ù
+€ñ }€õ€ñ€ñ€ñ€ñ€ñ€ñ€ñ€ñ€ñ€ñ€ñ€ñ   €åYƒ• €ñ€ñ €ñ ƒ™ €å€ñ€ñx€ù	 €ñ€ñ€ù €ù€ù€ù€ıƒ ƒ¡€ù€ıƒ¥€µ€ñ€ñ ƒ €ñƒ€ñ€Á€ñ €µQ€€µ€Á€ù€ù€ñ $€µ|}€ù€ù€ı€ñ€ñ€µ|!  €ù€ù€ñ 	%€ñ ƒ­€ù  €€ù€ı €ùll„U€ U 
+ˆT  U€ U 
+-  U€€ € U 
+€€
+
+€µx€µx
+ € x‚Éx€İx€ € 
+x€µ € 	  
+xxxx€ÑeA!  A !  ƒµ
+ ƒ¹  ! €
+ƒ½€	ƒ½€ €å  EEIM	€µM€µM   UUƒÅ	ƒÉa‚aƒÍ‚a	ƒÉe‚eƒÍ‚e	ƒÉi‚iƒÍ‚iY‚A  }ƒÑY}€Ñ	U}€Œ€Œ}
+€Ñ  
+€Œ€ÑA
+´€Ñ  emA!qem!qemqem	  	€Ñ€ € U  € €   €       %eYeuYeuYeu"uYeu	u
+  )euYeu   
+ € ƒñ
+
+ 
+
+
+    	 € € y „„„	  „   „ })!!qY€µ…/A!!qY€µ…!!qY€µ…‰‰	 ™ …	…  !qYY	 ‰!qYqY€ùY€ùY!qY ¸Y€ùUY€ù€ùUY€ù
+
+Y€ùY€ù€ùÀ…[!qY
+q9qY5qY
+
+
+qY  9 9qY  5 5qY q   ¼  ™ €ù€ù€ù€ù€Á}}€ñ€ñ
+„}	„}€µ€µ}€Á}€Á}}€ñ‚€ñ }€õ€… €…€µ  €µ UU ¥©Q  €Ñ €Ñ  ¥  ©	 ©©€Ä ­ ­ 	Ä Ä €Õ U  	U €À€ı€Ñ€Á,,€µ,
+€ñ €ıU,€€ U 
+,€ €©
+,€ € €Á,,€Õ,€Á,,€ù%€ı„! 
+€Á,,€ñ(€ı((
+ €Õ ,,,
+}±€ı ±€ù€ı	 ±€ı€ù€ñ€ñ
+€ñU,
+U,€ñ
+,€ñ€ €   
+ ‚5€ñU,
+,}€Ğ}}€ğ€µ‚E U}
+}0€•€ğ€ğ€•,,€€ğ€•€ğ‚É€Ô€,€•,ƒÑ„)   €å €å
+ÑÙÑÙ  „1á€å„5ÑÙ	 €ñ€ñ ÁÉ€ñ €ñ €åÁÅ €ñ€Ñ} İáåéé  á  í	 ñ„=„A„E	€µùUù
+ù  mõ€Ø
+€Ø  
+  ‚5     „M„Q „Q„Y„]  „a €å ÁÅÁÉ  „e áı„i  „mı á á‚ á ‚ ‚ ‚€ñ€ñ‚ ‚€ñ ‚x€Á}}}%€ñÑ‚Y  Ñ‚" „q€ñÑ‚Ñ‚€ù€ù „y}€ù€ù‚„}  ‚ „… €å%€Ñ	 „‰
+„	„
+! 	! 	€µ€å€µ€å ƒ­„	 „‰ €Åe ‚!€å
+ä€ñ€Äq€ñUx€İ€ñ
+q€ñ‚É€ñY€Õq€ñ  Uq€ñ€À U €À€å€Á‚%‚) €ñ€ñ „•
+0 €µ 
+‚%€µ‚%€Á‚%	€µ‚)Q€µ‚)0x€å€Á€å€ñ€ñxxxx€å€å‚1€å€ñ0€µ ‚1  €Á€å„ €ñx€•€å€å€ € € 
+€å€€å€•€å	€å}#€å€ÁM€å‚-€ñ€ñ
+  €µM€ÁMxIMMUM
+M M€ì€ñ€•€ñ€ñ€€ñ€•€ñx€ôxxYY€ôx	€ôxƒì€ü€ü€ü
+€ü€Õ€ü  €Õ U€ü€ U €µ€ğ!
+€Á€ğ€Á}}€Á€ğ€Õ€ğô
+
+
+ €Õ Wø€ñ€ñ€üY€µ€ñ€ñ€ñ€ñ€ñ€ñ€ñ€ğx€ñ€ñ€ñ€ñU€ğ
+€ğ „¡ „©€µ€ñ
+€Á€ğx€ñ€ñ 	 ‚Á„­ €ñ€ñ€ñ €ñ€Ø8€ñ€ñ     ‚=  ‚E}€Ôü  ‚E4€ñ€ñ€ñ!€ñ  „Á ‚M€ñ  ‚I ‚I€ñ  ‚M ‚M€ñ€Á}}€ñ€ñ‚Q‚U‚Y‚]
+!‚Q	!‚Q  ‚U	 ‚Y
+‚] ‚Y  „Ñ €Å
+ €… „Õ €…	q‚e‚q‚u‚y‚}‚‚…‚‰
+‚m „Ù „İ „á
+‚i  ‚q  „å  „é„İ „é „í  ‚u „å  ‚y „ñ  ‚}	 „õ „õ  ‚  ‚… „İ  „İ „ù„ı „é‚‰
+‚ ‚e€ñ€•€…€…‚‚‚‚e
+!€…	!€…U€…
+€…U€… … € U …	
+€…€€…€•€…0   …  ‚e((((U
+
+
+	
+
+
+ ‚å‚é
+ 
+
+4ƒ4€Á‚‘€å€ €€  €å 	€å	 … …!  €ñ …!€ñ€ñ€ñ€ñ€ñ€Á}}€•€Ô€Ô
+€Ô€€Ô€•€Ô€ñ€ñ€ñ‚}€È€´€ä‚•‚™€µ€Ô€µ‚‘Y!…%…)‚™‚¹‚¹…-	ƒÉ‚±‚‚±ƒÍ‚‚±00|)0}€Á€Ô€Ô|,€Ô€Ô€ñ€Á€Ô€ñ€µ}|‚U}… € U 
+}‚€ñ¼
+€€‚  ‚  €€|,x	‚,€Ôx
+x€Õ€Ô€ñ,x,€ñ€Ô€ñ€Á€Ô€Ô €ñ, €ñ‚€ñ   ,	x€ñ€ñ
+€ñx A}‚¡‚¥0€ñ‚‘€ñ€Á‚©€µ‚­‚­€Á‚%‚) ‚¡ …1 ‚¥…5 …5	 €ñ
+‚©€µ‚©€Á‚©	€µ‚­€µ‚­}‚‘€Ô€Ô‚‘}€Á€Ô€Ô‚ €ñ€Ô€ñY#‚$€ù€µ‚µ€•€ğ€ğ‚µ€µ8
+  €µ‚µ€µ‚µU‚µ
+‚µ
+‚µ
+€ñT  ,ƒ!
+ qy qy€µ€¹ 
+qy…A\,€…€™
+€™€¡`€Õ4€ñƒ€ñƒ5Y˜€µx€µU
+… … U 
+!Y|Ux |€µx€€U€Õ¤|Y¨Y|x€µY€µx€€x9YY5YYYU5Y
+5YU5Y
+5Y9Y	  ¬	‘€ù€Õ €Õ€Õ €Õ  ‚é   ·z\V4à‰               pA         AÂõ=   A      ?  C   @ÍÌL=	      
+   ÍÌL?             @  –C  pB[ G u a r d ] &I n d u s t r i a l A g e . G u a r d È   HI n d u s t r i a l A g e . S e r v e r A d a p t e r s . T u r n s . 1 6I n d u s t r i a l A g e . W o r l d R u l e s . v 1 W o r l d R u l e s . t x t .I n d u s t r i a l A g e . S e a s o n . v 1 '  d   0I n d u s t r i a l A g e . S i g n a l s . v 1       €–˜   @Ae m b e r P i l e D e c o 1 e m b e r P i l e D e c o 5 (L i v i n g W o r l d C a m p s . t x t ‚úl i v i n g w o r l d 
+         S a y s   w h a t   i s   o u t   t h e r e   a n d   w h e r e . 
+ l i v i n g w o r l d   h e r d   [ d e e r | m o o s e | b i s o n | b i g h o r n ] 
+         A   h e r d   c o m e s   n e a r   y o u ,   o u t   o f   s i g h t .   A n s w e r s   w i t h   i t s   p l a c e   o r   " N o   r o o m   h e r e " . 
+ l i v i n g w o r l d   t r a v e l   [ f i g h t ] 
+         S o m e b o d y   s e t s   o u t   o n   a   r o a d   n e a r   y o u ,   w i t h   z o m b i e s   a f t e r   t h e m   i f   y o u   l i k e . 
+ l i v i n g w o r l d   s t o p 
+         T a k e s   a l l   h e r d s ,   t r a v e l l e r s   a n d   c a m p s   a w a y .   N e w   o n e s   c o m e   b y   t h e   w o r l d   r u l e s .   À@l w   ¾B  C  4B  aD   <     \C  ªB  áCP i s t o l _ F i r e   ´B   H     À?     ‘C  pC  ‡Cff&@  PA(          @ š™@  €? $eXqy	€µ€¹	€µd€İ	€µ!l	-€İx
+U}€ŒQ€Œ!!qY€µ…Y€ù€¨
+…€¬	€ù€À€ 	€µ,€ä,€ñ
+€Ğ€ÈL	ÁÅ	ÁÉ€„	€ñ€Ø€Äq€ñUx€ü€ø€ôxYx€˜	€µ€ğ!
+€ğü8!€ñ‚e‚i‚m Y(€€4(d€°€´|	€µ€Ô	€µ‚‘Y!	€•€€0‚,‚(0,€™€¥€™€µ4€•h	€Õd	ŒU	U€€U5YU5YU”!Y	Uxœ€µU€µUY€ù
+‘€ù	U,U,€ñÌ	€Õ,	U,Ğ	U}Ô	UùUÜ	‚ià€Õq€ñ‚1€å€ñ	UMè	U€ü€Õğ	€Õ€ğ	U€ğ‚ 	U€…	U€…‚U
+‚	€Õ€Ô¼	€µ8‚0€Õ4           
+ $U    Y a $$ $  $ $ 
+ $e  }€
+ €0
+  €€™ €  €±
+  €µ€¹	  €µ4 ,0 €¥    DD D  D D  €İ€İ  €İ €İ
+ HU HH H  H H €İ€İ DH p €İp €å €å €ñ€ñ€ñ	 €å€ñ }€ñ€ñ €å€å€ñ€ñ t €ñ€å€å €å€å€ñ Y  	 €å€ñ €å€ñ €å	 €å€ñ
+ €ùx Q €ñ€å€ñ €µ|€å€ñ €ı €ñ€å€ù €ñ}€ñ	 }€ù €ñ€ù
+ €ù€
+ e l l x	 xxx xx x  - €€xUUx €€€xUUx €€€xxUx €€€xxUx x €U!Y xx €µx€µx €µx€µx
+ €İx	  €İx  €€ x	 Y x 	 €Ñ e=	  !	 €Ñ   €„€Ñ €„ I = }
+ U}€Œ } a e i €Ñ  €˜ em      eu  Yeu  	 €* !!qY€µ…  €¨	 ‰ €ù	 €ù €ù ‘€ù0€ù ¼  €¬	 }€ñ	 }€ñ }}€ñ€ñ }€õ€å€å €å€µ €µ UU  €Ñ }
+  €İ, , , 
+	 ,( €ñ, €µ¹ €Ğ  €Ğ    €È  L €Œ} }€Ô€Ø  Í 	  mõ } ‰	 õ
+ I	  	   ‚	 } x€ñ }€ñ} }€ñ }€ñ €ñ}x }x	 }€ñ } }  e = }€ü€İ€ñY€ñ  €ü  €ø €Àq€ñ €µ€å €ñ€å xxx	 €å
+ €å €ñ€İ€ñ xe  €ô €ô  x x  Y	 Y	  x
+ x xUx xx	 €ôx	  	 €ü€ü €ü €ü  €üUe €ü €üe Ye  e e
+  €İ€ğ }
+	 €ğ} €ğ €ğ	 €Ø	 8 	 €ñ	 €ñ ‚9 }‚A
+ 8  €ñ	 }€ñ €ñ €ñ  ‚e 	          e	 e	 e 
+  ( ( ( , €€  , 4  4 4	 88 8 4  €Ô €ñ €ñ }€È
+  €İ€Ô  0 0
+  €ñ €€ €ñ €ñ0 0
+	 0€Ô x,	 0} ‚± }€Ô€Ø€İ€ğ 8}€Ô€İ€ğ }€Ô8	 }‚5  €•  €™
+  €•€™ ,0 d
+ €ñ€ñ €ñ 	 || | €ñ€ñ  €€ 5Y 5Y
+ €µx 
+  €•€€ Y€ù ™ €ù¡ ™   , ù q€ñ €ñ€å M €ü €ğ €ğ €… 
+ €Ô €ù }
+ 4€ñ ‚µ 4( Q( ( ( ( ( €±
+( €µ€¹( ( €İ	( €İx	 ! 
+( €İ, €Ğ( ( €È( L( Í( €ü( €ø( €ñ( €ô( x( Y	( x( 
+( €İ€ğ( 
+( (( €€( ,( 4( €Ô
+( €İ€Ô( 0( (( ( €™        TWrapNonExceptionThrows      G .NETStandard,Version=v2.1 TFrameworkDisplayName.NET Standard 2.1 LivingWorld   Release   1.0.0.0  
+ 1.0.0     ' "Holdouts.EModelHoldout+<Dress>d__7  ( #Holdouts.EModelHoldout+<Parts>d__10    Holdouts.Fitting+<Work>d__6    Convoys.Roads+<Search>d__24  ! Convoys.Roads+<Between>d__25  ! Convoys.Roads+<Between>d__26   Convoys.Roads+<Flood>d__28               XYZValueCaption              TopicAt         
+          AnimalAtHunts      XZ      ItemCount  
+       
+           WayFrom  
+                      & „k   TAllowMultiple T	Inherited & L   TAllowMultiple T	Inherited &     TAllowMultiple T	Inherited     LowHigh      ForwardStrafe  
+                 AnimalCount                                     ,¤         F¤                         8¤           _CorDllMain mscoree.dll     ÿ%              B   Â   B   Â      ğA  ÈB  HC                                                                                                                                                                                                                                                                                                                                                                                                                €                  0  €                   H   XÀ Ô          Ô4   V S _ V E R S I O N _ I N F O     ½ïş                 ?                         D    V a r F i l e I n f o     $    T r a n s l a t i o n       °4   S t r i n g F i l e I n f o      0 0 0 0 0 4 b 0   8   C o m p a n y N a m e     L i v i n g W o r l d   @   F i l e D e s c r i p t i o n     L i v i n g W o r l d   0   F i l e V e r s i o n     1 . 0 . 0 . 0   @   I n t e r n a l N a m e   L i v i n g W o r l d . d l l   (   L e g a l C o p y r i g h t       H   O r i g i n a l F i l e n a m e   L i v i n g W o r l d . d l l   8   P r o d u c t N a m e     L i v i n g W o r l d   0   P r o d u c t V e r s i o n   1 . 0 . 0   8   A s s e m b l y   V e r s i o n   1 . 0 . 0 . 0                                                                                                                                                                                                                             X4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <xml>
+<Name value="LivingWorld"/>
+<DisplayName value="Living World"/>
+<Version value="0.1.12"/>
+<Description value="Animals move in herds, travellers walk the roads and make a fire in the evening, and smoke or shots in the distance are real."/>
+<Author value="Avolicious"/>
+<SkipWithAntiCheat value="true"/>
+</xml>

@@ -1,0 +1,110 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+zombieNtAshRunner,entityclasses,Entity,,,,Ash Runner,,Aschenläufer,,,,,,,,,,,
+zombieNtTimberWalker,entityclasses,Entity,,,,Timber Walker,,Forstschlurfer,,,,,,,,,,,
+animalNtHighlandStag,entityclasses,Entity,,,,Highland Stag,,Berghirsch,,,,,,,,,,,
+animalNtPineYearling,entityclasses,Entity,,,,Yearling Boar,,Jungkeiler,,,,,,,,,,,
+zombieNtLastCommuter,entityclasses,Entity,,,,Last Commuter,,Letzter Pendler,,,,,,,,,,,
+zombieNtSaltScout,entityclasses,Entity,,,,Salt Scout,,Salzspäher,,,,,,,,,,,
+wiki_NightTracks_title,UI,Wiki,,,,Night tracks,,Spuren der Nacht,,,,,,,,,,,
+wiki_NightTracks,UI,Wiki,,,,Six rare encounters that you meet only after dark.,,"Sechs seltene Begegnungen, die du nur im Dunkeln machst.",,,,,,,,,,,
+wiki_NightTracks_text,UI,Wiki,,,,"# Who is out there\n- Last Commuter, downtown in the forest: sees all around but not far. Break its view around a corner.\n- Salt Scout, desert outskirts: sees far but turns slowly.\n- Ash Runner, burnt forest: small and quick, so it surprises you at a bend.\n- Timber Walker, snow: spots movement from far away, but shambles.\n- Highland Stag, snow and wasteland: big and quick to flee. 32 raw meat.\n- Yearling Boar, pine forest: small, agile and angry. 20 raw meat.\nSome nights you will meet none of them.",,"# Wer dort draußen ist\n- Letzter Pendler, Innenstadt im Wald: sieht rundum, aber nicht weit. Verschwinde hinter einer Ecke.\n- Salzspäher, Stadtrand in der Wüste: sieht weit, dreht sich aber langsam.\n- Aschenläufer, verbrannter Wald: klein und flink, er überrascht dich hinter Kurven.\n- Forstschlurfer, Schnee: bemerkt Bewegung von Weitem, schlurft aber.\n- Berghirsch, Schnee und Ödland: groß und schnell auf der Flucht. 32 rohes Fleisch.\n- Jungkeiler, Kiefernwald: klein, wendig und wütend. 20 rohes Fleisch.\nIn manchen Nächten triffst du keinen davon.",,,,,,,,,,,
+wiki_NightTracks_info,UI,Wiki,,,,"section=creatures;order=2;see=FrontierCreatures,NightSiege",,,,,,,,,,,,,
+<configs>
+<append xpath="/entity_classes">
+<entity_class name="zombieNtAshRunner" extends="zombieBurnt">
+<property name="SizeScale" value="0.93"/>
+<property name="SightRange" value="17"/>
+<property name="MaxTurnSpeed" value="305"/>
+<property name="MoveSpeed" value="0.16"/>
+<property name="MoveSpeedAggro" value="0.37, 1.48"/>
+<property name="MoveSpeedRand" value="-0.08, 0.06"/>
+</entity_class>
+<entity_class name="zombieNtTimberWalker" extends="zombieLumberjack">
+<property name="SizeScale" value="1.11"/>
+<property name="SightRange" value="40"/>
+<property name="MaxTurnSpeed" value="165"/>
+<property name="MoveSpeed" value="0.065"/>
+<property name="MoveSpeedAggro" value="0.16, 0.96"/>
+<property name="MoveSpeedRand" value="-0.08, 0.08"/>
+</entity_class>
+<entity_class name="animalNtHighlandStag" extends="animalStag">
+<property name="SizeScale" value="1.10"/>
+<property name="SightRange" value="45"/>
+<property name="MaxTurnSpeed" value="200"/>
+<property name="MoveSpeed" value="0.56"/>
+<property name="MoveSpeedPanic" value="1.82"/>
+<drop event="Harvest" name="foodRawMeat" tool_category="Butcher" count="0"/>
+<drop event="Harvest" name="foodRawMeat" tag="butcherHarvest" count="32"/>
+<drop event="Harvest" name="resourceLeather" tag="butcherHarvest" count="10"/>
+<drop event="Harvest" name="resourceAnimalFat" tag="butcherHarvest" count="2"/>
+<drop event="Harvest" name="resourceBone" tag="butcherHarvest" count="21"/>
+<drop event="Harvest" name="resourceBone" tag="allToolsHarvest" count="6"/>
+</entity_class>
+<entity_class name="animalNtPineYearling" extends="animalBoar">
+<property name="SizeScale" value="0.83"/>
+<property name="SightRange" value="16"/>
+<property name="MaxTurnSpeed" value="355"/>
+<property name="MoveSpeed" value="0.48"/>
+<property name="MoveSpeedAggro" value="1.12, 1.16"/>
+<property name="MoveSpeedPanic" value="1.74"/>
+<drop event="Harvest" name="foodRawMeat" tool_category="Butcher" count="0"/>
+<drop event="Harvest" name="foodRawMeat" tag="butcherHarvest" count="20"/>
+<drop event="Harvest" name="resourceLeather" tag="butcherHarvest" count="4"/>
+<drop event="Harvest" name="resourceAnimalFat" tag="butcherHarvest" count="2"/>
+<drop event="Harvest" name="resourceBone" tag="butcherHarvest" count="10"/>
+<drop event="Harvest" name="resourceBone" tag="allToolsHarvest" count="3"/>
+</entity_class>
+<entity_class name="zombieNtLastCommuter" extends="zombieBusinessMan">
+<property name="SizeScale" value="0.96"/>
+<property name="SightRange" value="18"/>
+<property name="MaxViewAngle" value="210"/>
+<property name="MaxTurnSpeed" value="310"/>
+<property name="MoveSpeed" value="0.11"/>
+<property name="MoveSpeedAggro" value="0.32, 1.34"/>
+<property name="MoveSpeedRand" value="-0.08, 0.06"/>
+<property name="JumpMaxDistance" value="1.8, 2.5"/>
+</entity_class>
+<entity_class name="zombieNtSaltScout" extends="zombieRancher">
+<property name="SizeScale" value="1.04"/>
+<property name="SightRange" value="37"/>
+<property name="MaxTurnSpeed" value="190"/>
+<property name="MoveSpeed" value="0.33"/>
+<property name="MoveSpeedAggro" value="0.37, 1.27"/>
+<property name="MoveSpeedRand" value="-0.10, 0.08"/>
+<property name="AttackTimeoutNight" value="1.4"/>
+</entity_class>
+</append>
+</configs>
+<configs>
+<insertAfter xpath="/entitygroups/entitygroup[@name='ZombiesBurntForestNight'][count(e[@n='zombieBurnt'])=1][not(e[@n='zombieNtAshRunner'])]/e[@n='zombieBurnt'][not(@p or @prob)]">
+<e n="zombieNtAshRunner" p="0.18"/>
+</insertAfter>
+<setattribute xpath="/entitygroups/entitygroup[@name='ZombiesBurntForestNight'][count(e[@n='zombieBurnt'])=1]/e[@n='zombieBurnt'][not(@p or @prob)][following-sibling::e[1][@n='zombieNtAshRunner']]" name="p">0.82</setattribute>
+<insertAfter xpath="/entitygroups/entitygroup[@name='ZombiesSnowNight'][count(e[@n='zombieLumberjack'])=1][not(e[@n='zombieNtTimberWalker'])]/e[@n='zombieLumberjack'][@p='0.45' and not(@prob)]">
+<e n="zombieNtTimberWalker" p="0.15"/>
+</insertAfter>
+<setattribute xpath="/entitygroups/entitygroup[@name='ZombiesSnowNight'][count(e[@n='zombieLumberjack'])=1]/e[@n='zombieLumberjack'][@p='0.45' and not(@prob)][following-sibling::e[1][@n='zombieNtTimberWalker']]" name="p">0.30</setattribute>
+<insertAfter xpath="/entitygroups/entitygroup[@name='WildGameStagNight'][count(e[@n='animalStag'])=1][not(e[@n='animalNtHighlandStag'])]/e[@n='animalStag'][@p='5' and not(@prob)]">
+<e n="animalNtHighlandStag" p="1"/>
+</insertAfter>
+<setattribute xpath="/entitygroups/entitygroup[@name='WildGameStagNight'][count(e[@n='animalStag'])=1]/e[@n='animalStag'][@p='5' and not(@prob)][following-sibling::e[1][@n='animalNtHighlandStag']]" name="p">4</setattribute>
+<insertAfter xpath="/entitygroups/entitygroup[@name='EnemyAnimalsForest'][count(e[@n='animalBoar'])=1][not(e[@n='animalNtPineYearling'])]/e[@n='animalBoar'][@p='5' and not(@prob)]">
+<e n="animalNtPineYearling" p="1"/>
+</insertAfter>
+<setattribute xpath="/entitygroups/entitygroup[@name='EnemyAnimalsForest'][count(e[@n='animalBoar'])=1]/e[@n='animalBoar'][@p='5' and not(@prob)][following-sibling::e[1][@n='animalNtPineYearling']]" name="p">4</setattribute>
+<insertAfter xpath="/entitygroups/entitygroup[@name='ZombiesForestDowntownNight'][count(e[@n='zombieBusinessMan'])=1][not(e[@n='zombieNtLastCommuter'])]/e[@n='zombieBusinessMan'][@p='1.5' and not(@prob)]">
+<e n="zombieNtLastCommuter" p="0.45"/>
+</insertAfter>
+<setattribute xpath="/entitygroups/entitygroup[@name='ZombiesForestDowntownNight'][count(e[@n='zombieBusinessMan'])=1][count(e[@n='zombieNtLastCommuter'])=1]/e[@n='zombieBusinessMan'][@p='1.5' and not(@prob)][following-sibling::e[1][@n='zombieNtLastCommuter' and @p='0.45' and not(@prob)]]" name="p">1.05</setattribute>
+<insertAfter xpath="/entitygroups/entitygroup[@name='ZombiesDesertNight'][count(e[@n='zombieRancher'])=1][not(e[@n='zombieNtSaltScout'])]/e[@n='zombieRancher'][not(@p or @prob)]">
+<e n="zombieNtSaltScout" p="0.2"/>
+</insertAfter>
+<setattribute xpath="/entitygroups/entitygroup[@name='ZombiesDesertNight'][count(e[@n='zombieRancher'])=1][count(e[@n='zombieNtSaltScout'])=1]/e[@n='zombieRancher'][not(@p or @prob)][following-sibling::e[1][@n='zombieNtSaltScout' and @p='0.2' and not(@prob)]]" name="p">0.8</setattribute>
+</configs>
+<xml>
+<Name value="NightTracks"/>
+<DisplayName value="Night Tracks"/>
+<Version value="0.2.0"/>
+<Description value="Six night encounters from downtown streets to desert outskirts. Shares existing biome spawn limits."/>
+<Author value="Avolicious"/>
+</xml>

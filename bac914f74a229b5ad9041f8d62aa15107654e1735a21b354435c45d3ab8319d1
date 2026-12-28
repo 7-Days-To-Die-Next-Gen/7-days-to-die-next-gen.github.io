@@ -1,0 +1,16 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+psFull,ui_display,tooltip,,,,Pillar · Fully supported down to the ground. How much more it carries is unknown.,,"Pfeiler · Bis zum Boden voll gestützt. Wie viel er zusätzlich trägt, ist unbekannt.",,,,,,,,,,,
+psPartial,ui_display,tooltip,,,,Pillar · Only partly supported. Check for a column down to the ground before you build higher.,,"Pfeiler · Nur teilweise gestützt. Prüfe vor dem Weiterbauen, ob eine Säule bis zum Boden reicht.",,,,,,,,,,,
+psUnconfirmed,ui_display,tooltip,,,,Pillar · No column down to the ground found. Check the base before you build higher.,,Pfeiler · Keine Säule bis zum Boden gefunden. Prüfe das Fundament vor dem Weiterbauen.,,,,,,,,,,,
+wiki_PillarSurvey_title,UI,Wiki,,,,Pillar Survey,,Stützenprüfung,,,,,,,,,,,
+wiki_PillarSurvey,UI,Wiki,,,,Find out whether the pillar under your feet still stands on solid ground.,,"Finde heraus, ob die Stütze unter deinen Füßen noch auf festem Grund steht.",,,,,,,,,,,
+wiki_PillarSurvey_text,UI,Wiki,,,,"# Check a pillar\n1. Stand on a flat solid block on your own claim.\n2. Hold a repair tool, such as a stone axe, claw hammer or nailgun.\n3. Crouch and keep still for three seconds.\n# Read the answer\n- Full: the whole column down to the ground is supported.\n- Partial: at least one block is supported less than fully. Look at the foot of the pillar and at long spans before you add weight.\n- Unconfirmed: no solid line to the ground within 32 blocks.\n- No message: stand on a full block and wait until building nearby has stopped.\nIt is a snapshot. It cannot say how much more weight a pillar takes.",,"# Eine Stütze prüfen\n1. Stell dich in deinem Landanspruch auf einen festen, ebenen Block.\n2. Nimm ein Reparaturwerkzeug in die Hand, zum Beispiel Steinaxt, Klauenhammer oder Nagelpistole.\n3. Hocke drei Sekunden still.\n# Die Antwort lesen\n- Voll: Die ganze Säule ist bis zum Boden gestützt.\n- Teilweise: Mindestens ein Block ist nicht voll gestützt. Sieh dir den Fuß der Stütze und lange Überhänge an, bevor du mehr Last aufsetzt.\n- Unbestätigt: Innerhalb von 32 Blöcken gibt es keine feste Verbindung zum Boden.\n- Keine Meldung: Stell dich auf einen vollen Block und warte, bis in der Nähe nicht mehr gebaut wird.\nDas ist eine Momentaufnahme. Wie viel mehr Last die Stütze trägt, sagt sie nicht.",,,,,,,,,,,
+wiki_PillarSurvey_info,UI,Wiki,,,,"section=base;order=41;see=PillarSpan,SiegeReport",,,,,,,,,,,,,
+<xml>
+<Name value="PillarSurvey"/>
+<DisplayName value="Pillar Survey"/>
+<Version value="0.2.0"/>
+<Description value="Private on-demand stability readings under your feet in your own active land claim."/>
+<Author value="Avolicious"/>
+<SkipWithAntiCheat value="true"/>
+</xml>

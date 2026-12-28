@@ -1,0 +1,19 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+wiki_PillarSpan_title,UI,Wiki,,,,Pillar Span,,Weite Decken,,,,,,,,,,,
+wiki_PillarSpan,UI,Wiki,,,,"Building materials carry more weight sideways. Concrete carries twice as much as usual, steel two and a half times.",,"Baumaterial trägt seitlich mehr Gewicht. Beton trägt doppelt so viel wie sonst, Stahl das Zweieinhalbfache.",,,,,,,,,,,
+wiki_PillarSpan_text,UI,Wiki,,,,"# Side strength\n- Wood: 50 instead of 40\n- Cobblestone: 150 instead of 120\n- Concrete: 240 instead of 120\n- Steel: 750 instead of 300, also for vault doors, hatches and ladders of steel\nIt works for every shape of these materials, also for what already stands.\n# What that means\n- A flat roof on a single pillar can be 7 x 7 blocks in cobblestone, 9 x 9 in concrete and 11 x 11 in steel.\n- Steel blocks weigh twice as much as concrete. Steel beams with concrete on them carry the most.\n- No material reaches further than 14 blocks from its last support.\n# Build safely\n- Set supports under heavy walls and machines, starting on firm ground.\n- The weaker of two materials decides how much their joint carries.\n- Give important floors a second line of supports in case one falls.",,"# Seitliche Tragkraft\n- Holz: 50 statt 40\n- Pflasterstein: 150 statt 120\n- Beton: 240 statt 120\n- Stahl: 750 statt 300, auch für Tresortüren, Luken und Leitern aus Stahl\nDas gilt für alle Formen dieser Materialien, auch für bereits gebaute.\n# Was das heißt\n- Ein flaches Dach auf einer einzigen Säule kann aus Pflasterstein 7 x 7 Blöcke groß sein, aus Beton 9 x 9 und aus Stahl 11 x 11.\n- Stahlblöcke wiegen doppelt so viel wie Beton. Am meisten tragen Stahlträger mit Beton darauf.\n- Kein Material reicht weiter als 14 Blöcke von seiner letzten Stütze.\n# Sicher bauen\n- Stelle Stützen unter schwere Wände und Maschinen, angefangen auf festem Grund.\n- Das schwächere von zwei Materialien bestimmt, was ihre Verbindung trägt.\n- Gib wichtigen Decken eine zweite Stützenreihe, falls eine fällt.",,,,,,,,,,,
+wiki_PillarSpan_info,UI,Wiki,,,,"section=base;order=40;see=PillarSurvey,Bulwark",,,,,,,,,,,,,
+<configs>
+<set xpath="/materials/material[@id='Mwood_shapes' and property[@name='Mass' and @value='5']]/property[@name='stability_glue' and @value='40']/@value">50</set>
+<set xpath="/materials/material[@id='Mcobblestone_shapes' and property[@name='Mass' and @value='10']]/property[@name='stability_glue' and @value='120']/@value">150</set>
+<set xpath="/materials/material[@id='Mconcrete_shapes' and property[@name='Mass' and @value='10']]/property[@name='stability_glue' and @value='120']/@value">240</set>
+<set xpath="/materials/material[@id='Msteel_shapes' and property[@name='Mass' and @value='20']]/property[@name='stability_glue' and @value='300']/@value">750</set>
+<set xpath="/materials/material[@id='Msteel' and property[@name='Mass' and @value='20']]/property[@name='stability_glue' and @value='300']/@value">750</set>
+</configs>
+<xml>
+<Name value="PillarSpan"/>
+<DisplayName value="Pillar Span"/>
+<Version value="0.2.0"/>
+<Description value="Standard shapes carry more weight sideways: a quarter more for wood and cobblestone, twice as much for concrete, two and a half times for steel."/>
+<Author value="Avolicious"/>
+</xml>

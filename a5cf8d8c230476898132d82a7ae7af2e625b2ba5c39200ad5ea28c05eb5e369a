@@ -1,0 +1,853 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+esWindow,UI,HUD,,,,"Errors",,"Fehler",,,,,,,,,,,
+esCloseText,UI,HUD,,,,"Close",,"Schlie√üen",,,,,,,,,,,
+esNewerText,UI,HUD,,,,"Newer",,"Neuere",,,,,,,,,,,
+esOlderText,UI,HUD,,,,"Older",,"√Ñltere",,,,,,,,,,,
+esReportText,UI,HUD,,,,"Report",,"Melden",,,,,,,,,,,
+esReportHead,UI,HUD,,,,"Error: {0}",,"Fehler: {0}",,,,,,,,,,,
+esFrom,UI,HUD,,,,"Probably from: {0}",,"Vermutlich von: {0}",,,,,,,,,,,
+esUnknown,UI,HUD,,,,"Cause unknown",,"Ursache unbekannt",,,,,,,,,,,
+esOften,UI,HUD,,,,"{0} times, from {1} to {2}",,"{0}-mal, von {1} bis {2}",,,,,,,,,,,
+esNone,UI,HUD,,,,"No errors since the start of the game.",,"Keine Fehler seit dem Start des Spiels.",,,,,,,,,,,
+esOnError,UI,Menu,x,,,"When an error happens",,"Bei einem Fehler",,,,,,,,,,,
+esOnErrorTooltip,UI,Menu,x,,,"Show a sign: a small sign on the HUD counts the errors, and the Esc menu lists them. The console stays closed until you press its key.\n\nOpen the console: the game opens its console by itself, as it does without this mod.\n\nThe log file is the same either way.\n\nPerformance Impact: None",,"Zeichen zeigen: Ein kleines Zeichen im HUD z√§hlt die Fehler, und das Esc-Men√º zeigt sie als Liste. Die Konsole bleibt zu, bis du ihre Taste dr√ºckst.\n\nKonsole √∂ffnen: Das Spiel √∂ffnet seine Konsole von selbst, wie ohne diese Mod.\n\nDie Protokolldatei ist in beiden F√§llen gleich.\n\nAuswirkung auf die Leistung: Keine",,,,,,,,,,,
+esOnErrorSign,UI,Menu,x,,,"Show a sign",,"Zeichen zeigen",,,,,,,,,,,
+esOnErrorConsole,UI,Menu,x,,,"Open the console",,"Konsole √∂ffnen",,,,,,,,,,,
+wiki_ErrorSign_title,UI,Wiki,,,,"Error sign",,"Fehlerzeichen",,,,,,,,,,,
+wiki_ErrorSign,UI,Wiki,,,,"An error no longer opens the console. A small sign counts it, and you play on.",,"Ein Fehler √∂ffnet nicht mehr die Konsole. Ein kleines Zeichen z√§hlt ihn, und du spielst weiter.",,,,,,,,,,,
+wiki_ErrorSign_text,UI,Wiki,,,,"# The sign\n- A small amber sign beside the name of the place shows how many new errors there were.\n- The same error counts once, however often it comes.\n- It goes away a minute after the last new error.\n# The list\n1. Press Esc and choose Errors. The button is only there after an error.\n2. Choose a line to read all of it. You see when it came, how often, and which mod it probably comes from.\n3. Report opens the feedback window with the chosen error already in it. Add what you were doing and send it. The button is only there if the server has the Feedback mod.\n# Good to know\n- The key for the console, usually F1, still opens it.\n- All errors are still in the log file of the game.\n- You can bring the old way back under Options, General, When an error happens.",,"# Das Zeichen\n- Ein kleines gelbes Zeichen neben dem Ortsnamen zeigt, wie viele neue Fehler es gab.\n- Derselbe Fehler z√§hlt einmal, egal wie oft er kommt.\n- Es verschwindet eine Minute nach dem letzten neuen Fehler.\n# Die Liste\n1. Dr√ºcke Esc und w√§hle Fehler. Den Knopf gibt es nur nach einem Fehler.\n2. W√§hle eine Zeile, um alles zu lesen. Du siehst, wann er kam, wie oft, und von welcher Mod er vermutlich stammt.\n3. Melden √∂ffnet das Feedback-Fenster, und der gew√§hlte Fehler steht schon darin. Schreib dazu, was du gerade gemacht hast, und sende es. Den Knopf gibt es nur, wenn der Server die Mod Feedback hat.\n# Gut zu wissen\n- Die Taste f√ºr die Konsole, meist F1, √∂ffnet sie weiterhin.\n- Alle Fehler stehen weiter in der Protokolldatei des Spiels.\n- Das alte Verhalten holst du unter Optionen, Allgemein, Bei einem Fehler zur√ºck.",,,,,,,,,,,
+wiki_ErrorSign_info,UI,Wiki,,,,"section=system;order=6;see=HudLayout",,,,,,,,,,,,,
+<configs>
+<append xpath="/windows">
+<window name="errorSign" anchor="TopRight" pos="-323,-36" width="58" height="34" depth="-20" controller="ErrorSign.XUiC_Sign, ErrorSign">
+<rect name="esBody" width="58" height="34" visible="false">
+<sprite name="esIcon" depth="2" pos="0,-4" width="24" height="24" sprite="ui_game_symbol_info_notice" color="236,164,58,255"/>
+<label name="esNumber" depth="2" pos="28,-4" width="30" height="24" font_size="22" justify="left" text="" color="240,233,218,255" effect="outline" effect_color="0,0,0,180" effect_distance="1,1" max_line_count="1" overflow="shrinkcontent"/>
+</rect>
+</window>
+<window name="esErrorsWindow" anchor="Center" pos="-450,340" width="900" height="680" controller="ErrorSign.XUiC_List, ErrorSign"
+            cursor_area="true" lock_navigation="true" depth="15">
+<rect name="header" width="900" height="44" depth="1">
+<headerbg/>
+<label depth="3" pos="18,-5" width="760" height="34" upper_case="true" font_size="29" max_line_count="1" overflow="shrinkcontent" text_key="esWindow"/>
+</rect>
+<rect name="content" pos="0,-46" width="900" height="634" depth="1" disablefallthrough="true">
+<sprite depth="0" color="[darkGrey]" type="sliced"/>
+<rect name="esRow0" depth="2" pos="14,-10" width="872" height="52" on_press="true" on_scroll="true">
+<sprite name="esBack0" depth="0" width="872" height="52" sprite="menu_empty" type="sliced" color="[darkestGrey]"/>
+<sprite name="esMark0" depth="1" width="4" height="52" sprite="menu_empty" color="[selectedColor]" visible="false"/>
+<label name="esTime0" depth="2" pos="14,-4" width="96" height="24" font_size="20" color="[lightestGrey]" text="" max_line_count="1" overflow="shrinkcontent"/>
+<label name="esText0" depth="2" pos="116,-3" width="650" height="26" font_size="22" color="[labelColor]" text="" max_line_count="1" overflow="clampcontent" support_bb_code="false"/>
+<label name="esFrom0" depth="2" pos="116,-28" width="650" height="22" font_size="18" color="[beige]" text="" max_line_count="1" overflow="shrinkcontent" support_bb_code="false"/>
+<label name="esCount0" depth="2" pos="772,-13" width="90" height="26" font_size="22" justify="right" color="[labelColor]" text="" max_line_count="1" overflow="shrinkcontent"/>
+</rect>
+<rect name="esRow1" depth="2" pos="14,-66" width="872" height="52" on_press="true" on_scroll="true">
+<sprite name="esBack1" depth="0" width="872" height="52" sprite="menu_empty" type="sliced" color="[darkestGrey]"/>
+<sprite name="esMark1" depth="1" width="4" height="52" sprite="menu_empty" color="[selectedColor]" visible="false"/>
+<label name="esTime1" depth="2" pos="14,-4" width="96" height="24" font_size="20" color="[lightestGrey]" text="" max_line_count="1" overflow="shrinkcontent"/>
+<label name="esText1" depth="2" pos="116,-3" width="650" height="26" font_size="22" color="[labelColor]" text="" max_line_count="1" overflow="clampcontent" support_bb_code="false"/>
+<label name="esFrom1" depth="2" pos="116,-28" width="650" height="22" font_size="18" color="[beige]" text="" max_line_count="1" overflow="shrinkcontent" support_bb_code="false"/>
+<label name="esCount1" depth="2" pos="772,-13" width="90" height="26" font_size="22" justify="right" color="[labelColor]" text="" max_line_count="1" overflow="shrinkcontent"/>
+</rect>
+<rect name="esRow2" depth="2" pos="14,-122" width="872" height="52" on_press="true" on_scroll="true">
+<sprite name="esBack2" depth="0" width="872" height="52" sprite="menu_empty" type="sliced" color="[darkestGrey]"/>
+<sprite name="esMark2" depth="1" width="4" height="52" sprite="menu_empty" color="[selectedColor]" visible="false"/>
+<label name="esTime2" depth="2" pos="14,-4" width="96" height="24" font_size="20" color="[lightestGrey]" text="" max_line_count="1" overflow="shrinkcontent"/>
+<label name="esText2" depth="2" pos="116,-3" width="650" height="26" font_size="22" color="[labelColor]" text="" max_line_count="1" overflow="clampcontent" support_bb_code="false"/>
+<label name="esFrom2" depth="2" pos="116,-28" width="650" height="22" font_size="18" color="[beige]" text="" max_line_count="1" overflow="shrinkcontent" support_bb_code="false"/>
+<label name="esCount2" depth="2" pos="772,-13" width="90" height="26" font_size="22" justify="right" color="[labelColor]" text="" max_line_count="1" overflow="shrinkcontent"/>
+</rect>
+<rect name="esRow3" depth="2" pos="14,-178" width="872" height="52" on_press="true" on_scroll="true">
+<sprite name="esBack3" depth="0" width="872" height="52" sprite="menu_empty" type="sliced" color="[darkestGrey]"/>
+<sprite name="esMark3" depth="1" width="4" height="52" sprite="menu_empty" color="[selectedColor]" visible="false"/>
+<label name="esTime3" depth="2" pos="14,-4" width="96" height="24" font_size="20" color="[lightestGrey]" text="" max_line_count="1" overflow="shrinkcontent"/>
+<label name="esText3" depth="2" pos="116,-3" width="650" height="26" font_size="22" color="[labelColor]" text="" max_line_count="1" overflow="clampcontent" support_bb_code="false"/>
+<label name="esFrom3" depth="2" pos="116,-28" width="650" height="22" font_size="18" color="[beige]" text="" max_line_count="1" overflow="shrinkcontent" support_bb_code="false"/>
+<label name="esCount3" depth="2" pos="772,-13" width="90" height="26" font_size="22" justify="right" color="[labelColor]" text="" max_line_count="1" overflow="shrinkcontent"/>
+</rect>
+<rect name="esRow4" depth="2" pos="14,-234" width="872" height="52" on_press="true" on_scroll="true">
+<sprite name="esBack4" depth="0" width="872" height="52" sprite="menu_empty" type="sliced" color="[darkestGrey]"/>
+<sprite name="esMark4" depth="1" width="4" height="52" sprite="menu_empty" color="[selectedColor]" visible="false"/>
+<label name="esTime4" depth="2" pos="14,-4" width="96" height="24" font_size="20" color="[lightestGrey]" text="" max_line_count="1" overflow="shrinkcontent"/>
+<label name="esText4" depth="2" pos="116,-3" width="650" height="26" font_size="22" color="[labelColor]" text="" max_line_count="1" overflow="clampcontent" support_bb_code="false"/>
+<label name="esFrom4" depth="2" pos="116,-28" width="650" height="22" font_size="18" color="[beige]" text="" max_line_count="1" overflow="shrinkcontent" support_bb_code="false"/>
+<label name="esCount4" depth="2" pos="772,-13" width="90" height="26" font_size="22" justify="right" color="[labelColor]" text="" max_line_count="1" overflow="shrinkcontent"/>
+</rect>
+<rect name="esRow5" depth="2" pos="14,-290" width="872" height="52" on_press="true" on_scroll="true">
+<sprite name="esBack5" depth="0" width="872" height="52" sprite="menu_empty" type="sliced" color="[darkestGrey]"/>
+<sprite name="esMark5" depth="1" width="4" height="52" sprite="menu_empty" color="[selectedColor]" visible="false"/>
+<label name="esTime5" depth="2" pos="14,-4" width="96" height="24" font_size="20" color="[lightestGrey]" text="" max_line_count="1" overflow="shrinkcontent"/>
+<label name="esText5" depth="2" pos="116,-3" width="650" height="26" font_size="22" color="[labelColor]" text="" max_line_count="1" overflow="clampcontent" support_bb_code="false"/>
+<label name="esFrom5" depth="2" pos="116,-28" width="650" height="22" font_size="18" color="[beige]" text="" max_line_count="1" overflow="shrinkcontent" support_bb_code="false"/>
+<label name="esCount5" depth="2" pos="772,-13" width="90" height="26" font_size="22" justify="right" color="[labelColor]" text="" max_line_count="1" overflow="shrinkcontent"/>
+</rect>
+<scrollabletextfield name="esDetail" depth="3" pos="14,-354" width="872" height="206" font_size="20" on_return="newline" enabled="false"
+                             justify="left" backgroundcolor="[darkestGrey]" active_text_color="[labelColor]"/>
+<simplebutton name="esClose" depth="3" pos="14,-574" width="200" height="46" font_size="24" caption_key="esCloseText"/>
+<simplebutton name="esNewer" depth="3" pos="286,-574" width="110" height="46" font_size="24" caption_key="esNewerText" visible="false"/>
+<label name="esPage" depth="3" pos="402,-584" width="96" height="28" font_size="22" justify="center" color="[lightestGrey]" text="" max_line_count="1" overflow="shrinkcontent"/>
+<simplebutton name="esOlder" depth="3" pos="504,-574" width="110" height="46" font_size="24" caption_key="esOlderText" visible="false"/>
+<simplebutton name="esReport" depth="3" pos="686,-574" width="200" height="46" font_size="24" caption_key="esReportText" visible="false"/>
+</rect>
+</window>
+</append>
+<conditional>
+<if cond="mod_loaded('FieldUI')">
+<setattribute xpath="/windows/window[@name='esErrorsWindow']//simplebutton[@name='esReport']" name="defaultcolor">[uiAccent]</setattribute>
+</if>
+</conditional>
+<insertAfter xpath="/windows/window[@name='ingameMenu']/grid[@name='buttons']/simplebutton[@name='btnOptions']">
+<rect name="esPause" width="250" height="46" controller="ErrorSign.XUiC_Pause, ErrorSign" visible="false">
+<simplebutton name="btnErrors" depth="3" width="250" height="46" caption_key="esWindow" font_size="34"/>
+</rect>
+</insertAfter>
+</configs>
+<configs>
+<append xpath="/xui/window_group[@name='toolbelt']">
+<window name="errorSign"/>
+</append>
+<append xpath="/xui">
+<window_group name="esErrors" close_compass_on_open="true">
+<window name="esErrorsWindow"/>
+</window_group>
+</append>
+<conditional>
+<if cond="mod_loaded('FieldUI')">
+<append xpath="/xui/window_group[@name='esErrors']">
+<window name="fieldUIShade"/>
+</append>
+</if>
+</conditional>
+</configs>
+<configs>
+<insertAfter xpath="/windows/window[@name='optionsGeneral']//options_combo_bool[@name='ShowConsoleButton']">
+<options_combo name_localization_prefix="es" name="OnError" prefname="OnError" option_controller="ErrorSign.ErrorChoice, ErrorSign" type="ComboBoxList`1[System.String]" values="Sign,Console" localization_prefix="esOnError" value_wrap="false" />
+</insertAfter>
+</configs>
+MZê       ˇˇ  ∏       @                                   Ä   ∫ ¥	Õ!∏LÕ!This program cannot be run in DOS mode.
+$       PE  L Nz	˝        ‡ " 0  f         vÖ       †                           ‡          `Ö                           $Ö  O    †                     ¿     Ö                                                               H           .text   |e       f                    `.rsrc      †      h              @  @.reloc      ¿      l              @  B                XÖ      H     ¸?  E                                                         (  
+*^(  
+çC  %ú}  *:(  
+}  *:(  
+}  *:(  
+}  *   0     ~  -(  
+,*~  
+
+{  
+3{  
+3{  
+23
+{  
+.1r  p{  
+åG  {  
+åG  {  
+åG  (  
+(  
+*Ä  ~I  %-&˛  s  
+%ÄI  (  
+([  ~  
+~J  %-&˛  s  
+%ÄJ  o  
+~  
+~K  %-&˛
+  s  
+%ÄK  o  
+r÷  p(Y  -r˛  p+rl p(   
+(!  
+*0 0     Y5
++
+,* ~  o  -~  o/  ﬁ&ﬁ *     ,   "(	  *   0      
+%Ä  Ä  &*6%Ä  Ä  * 0 ®     ~  
+-*~  %Ä  Ä  ~"  
+%-&+(#  
+%-&+o$  
+,(%  
+,(&  
+	,	(%  
+-*	o'  
+,o(  
+,
+o)  
+-*(*  
+r“ po+  
+	o,  
+o-  
+ﬁ(*  
+r“ po+  
+‹*   á ñ     0 Å     ~
+  ,~
+  *s8  
+(.  
+o/  
++@(0  
+o1  
+o2  
+{3  
+~L  %-&˛  s4  
+%ÄL  (  +o5  (6  
+-∑ﬁ˛  o7  
+‹%Ä
+  *       Mk     0 f     o8  
+
+ﬁo9  
+
+ﬁ	&(  +ﬁJ~N  %-&~M  ˛f  s;  
+%ÄN  (  +~O  %-&~M  ˛g  s=  
+%ÄO  (  +**        		 %      	 	  (?  
+*÷~M  ˛h  s@  
+s,  Ä  ~M  ˛i  s@  
+s  Ä  *  0 f       -"    }  +8{  1"  pB}  +""    {  "    (A  
+Y(A  
+}  }  "  Ä?{  "  @@[(B  
+*bc0 (C  
+(D  
+*r p*(?  
+*f}  s?  
+}  (?  
+*   0 µ     -*r poE  
+-rä poE  
+,*r poE  
+-*{  
+(F  
+{  oG  
+{  (H  
+-{  (I  
+~  (J  
+,	}  }  {  2ﬁ{  X}  ﬁ
+,(K  
+‹*      < l® 
+    R#      $@(L  
+Ä  *≤}  }  }  }  }  (?  
+*.–
+  (M  
+*{  *"}  *{  *"}  *{  *"}  *{  *"}  *{  *"}  * 0 @     sN  
+
+r poO  
+&r poO  
+&(#  ,	 oP  
+&}oP  
+&oQ  
+*0 Æ   	  (R  
+r" poO  
+&(  oS  
+&r2 poO  
+&(  oS  
+&rH poO  
+&(  
+ ˛  oQ  
+oO  
+&r^ poO  
+&(  
+ ˛  oQ  
+oO  
+&rr poO  
+&(   ˛G  oQ  
+oO  
+&*.(%  ˛*N.,o(  ***  0 Ñ       (T  
+(  oU  
+ )UU•Z(V  
+{  oW  
+X )UU•Z(V  
+{  oW  
+X )UU•Z(X  
+{  oY  
+X )UU•Z(X  
+{  oY  
+X )UU•Z(Z  
+{  o[  
+X*6u
+  ((  *  0 õ       ;í   9ä   (  o  (\  
+,w(V  
+{  {  o]  
+,_(V  
+{  {  o]  
+,G(X  
+{  {  o^  
+,/(X  
+{  {  o^  
+,(Z  
+{  {  o_  
+***s*  * 0 C       (?  
+{  }  {  }  {  }  {  }  {  }  *Œ(  Q(  Q(  Å  (  Å  (   T*í}  s?  
+}#  s`  
+}$  (?  
+*2|&  (a  
+*   0 +   
+  {#  
+(F  
+{$  ob  
+ﬁ
+,(K  
+‹*    	  
+    0     -rà p-rà p!%#"Ñ‰úÚÀ ,  (3   X  (3  
+{#  (F  
+{$  oc  
+-v{$  ob  
+22(2  sj  % X  (4  }P  % ∏  (4  }Q  %{  oG  
+}R  {$  	od  
+{&   ˇˇˇ/{&  X}&  	{U   ˇˇˇ/	%{U  X}U  	{  oG  
+}S  	{%  jX}%  }T  ﬁ
+,(K  
+‹*    = ◊
+    0 x     {#  
+(F  
+{$  oe  
+~W  %-&~V  ˛m  sf  
+%ÄW  (  +~X  %-&~V  ˛n  sh  
+%ÄX  (  +(  +ﬁ
+,(K  
+‹*   	 cl 
+    0 %     {#  
+(F  
+}&  ﬁ
+,(K  
+‹*      	  
+    0 n     j
+!ˇˇˇˇˇˇˇ{$  oj  
++,(k  
+(l  
+{T  /(m  
+(l  
+{T  
+(n  
+-Àﬁ˛  o7  
+‹{$  oo  
+&*      9R     0 p     op  
+(q  
+
++Hor  
+0291+,YE            ++	-na!≥     Z X2¥ ˇˇ  ja!≥     Z*¶op  
+0*Yor  
+(s  
+-+Yot  
+*  0 É     (u  
+,{*  ov  
+{*  rä prà pow  
+ox  
+&oy  
+
++0oz  
+{)  {)  o{  
+,	(|  
+-+ov  
+o}  
+-»ﬁ
+,o7  
+‹*    < <x 
+    0 Ê     ~'  o~  
+
+,9o  
+,1{*  oÄ  
+oÅ  
+oÇ  
+rä prà pow  
+o{  
+,*~(  oÉ  
+oÑ  
++2oÖ  
+t3  {*  	oÄ  
+oÅ  
+oÇ  
+o{  
+,ﬁVo}  
+-∆ﬁu5  ,o7  
+‹
+oÜ  
++ö		(7  
+
+,
+*Xéi2⁄**     Y >ó     0 ”     oá  
+
+ré poE  
+,oà  
+
+rñ poE  
+,)oâ  
+/*Xoà  
+oä  
+
+ç_  %(ù% ùoã  
+2	ot  
+
+:.oå  
+/+oå  
+
+ç_  %.ù%+ùoç  
++3	ot  
+
+{)  o{  
+,*ç_  %.ù%+ùoç  
+	0…*û(é  
+sè  
+})  (ê  
+sè  
+}*  (?  
+*¶r® p    së  
+Ä'  r‹ p    së  
+Ä(  *   0 ª      °   sí  
+
+8è   or  
+	 1	(ì  
++,oî  
+,goî  
+Yoï  
+ .Uoî  
+ †   28oî  
+Yoï  
+(s  
+,%oî  
+Yoñ  
+ &   oP  
+oQ  
+*-	+ oP  
+&Xop  
+?eˇˇˇoQ  
+oó  
+* 0 £     sò  
+%o  (:  (ô  
+oö  
+%oö  
+
+op  
+1oö  
+o  (<  
+oÜ  
+~Y  %-&˛:  sõ  
+%ÄY  (  +~[  %-&~Z  ˛q  sú  
+%Ä[  (	  +(
+  +oû  
+r p(ü  
+* 0 N       r pr" prà pow  
+
+oÜ  
+~]  %-&~Z  ˛r  sõ  
+%Ä]  (  +(ü  
+
+o†  
+*ﬁ(°  
+{¢  
+u  }.  {.  ,{.  ˛E  s£  
+o§  
+*Ü{.  ,{.  o•  
+{-  ˛˛**f{.  ,{.  o•  
+˛**  0 %     {.  ,{.  (Y  ˛%
+}-  o¶  
+*j{.  ,{.  {-  o¶  
+*¬oß  
+-*{.  o•  
+}-  {-  ˛(Z  }®  
+*í{.  ,(©  
+-*{.  o¶  
+(™  
+*(´  
+*(™  
+*  0 U     (¨  
+u  •  
+å  -(¨  
+%-&+(≠  
+u  •  +%å  -&r& p(   
+sÆ  
+z*   0 '     su  
+}d  (  +%˛v  sØ  
+o∞  
+* 0 ø    (°  
+
+8  sw  }f  }e  {2  st  %r< p (±  
+(   
+(  +}^  %rH p (±  
+(   
+(  +}_  %rV p (±  
+(   
+(  +}`  %rd p (±  
+(   
+(  +}a  %rr p (±  
+(   
+(  +}b  %rÄ p (±  
+(   
+(  +}c  ¢r< p (±  
+(   
+(¨  
+%˛x  sØ  
+o≤  
+˛Q  s≥  
+o¥  
+X
+?Ï˛ˇˇrê p(  +}3  {3  oµ  
+r¢ p(  +}7  r∞ p˛R  s∂  
+(G  }4  r¿ p˛S  s∂  
+(G  }5  r– p˛T  s∂  
+(G  &r‡ p˛U  s∂  
+(G  }6  * 0 î     sy  
+(∑  
+~  o0  }8  ~  o1  (  }g  {8  ˛z  s∏  
+o  +}9  %};  }:  {3  o∫  
+{6  o≠  
+{ª  
+rÚ po)  
+˛oº  
+(L  *0 5     {:  ZX
+2{8  oΩ  
+2*%};  }:  (L  *v{8  oΩ  
+2*};  (L  * 0 Á    8Á   {:  X{2  ö	{^  {8  oΩ  
+˛oº  
+	{_  {;  ˛oº  
+{8  oΩ  
+<ì   {8  oæ  
+	{`  o  (M  oø  
+	{a  o  (:  oø  
+	{b  {9  o¿  
+oø  
+	{c  o   0rà p+$o   r p(¡  
+(¬  
+r p(   
+oø  
+X?ˇˇˇ{8  oΩ  
+XY[(√  
+
+{7  0rà p+${:  [X(±  
+r p (±  
+(ƒ  
+oø  
+{4  o≠  
+{5  o≠  
+˛%oº  
+oº  
+{4  {:  ˛o≈  
+{5  {:  X{8  oΩ  
+˛o≈  
+{3  {;  {8  oΩ  
+2r p(∆  
++{8  {;  oæ  
+(O  o«  
+*J r( p(C  
+(»  
+*  0 B       o   0rà p*r: p(∆  
+o   åG  o  (M  o  (M  (  
+*  0 ]     (N  
+op  
+0rà p+r p(   
+o  (<  o  op  
+0rà p+rJ po  (<  (   
+(ƒ  
+*¶ç  }2  s…  
+}8  sò  
+}9  (   
+*N"    0+(J  *"(J  *"(J  *v{ª  
+oÀ  
+o,  
+{Ã  
+oÕ  
+* 0 Ü     {;  {8  oΩ  
+2*{8  {;  oæ  
+{9  {;  o¿  
+{8  {;  oæ  
+(N  rP p(∆  
+(;  
+{ª  
+oÀ  
+o,  
+{Ã  
+oÕ  
+rÚ p(	  *  0 x     -+~Œ  
+
+~=  3*~=  ~<  (œ  
+,*~Œ  
+3"˛–  
+s—  
+(œ  
+˛–  
+s—  
+(“  
+Ä=  -*˛–  
+s—  
+(œ  
+~<  (“  
+*b~=  %-&*s”  
+(‘  
+*J˛W  s—  
+Ä<  *0 5     ?  (’  
+
+?  (÷  
+-rj p(◊  
+˛
+sÿ  
+Ä?  **ísÿ  
+Ä?  rj p˛(Ÿ  
+(⁄  
+([  *:(Y  ˛(V  *   0 ∫     (°  
+rò p(¨  
+%-&+(≠  
+}A  r¶ p(¨  
+%-&+(≠  
+u;  }B  r∏ p(¨  
+%-&+(≠  
+uA  }C  {A  ,{B  ,{C  -}A  *{B  o€  
+
+{C  o‹  
+}D  }E  {A  oº  
+*  0 $       (›  
+{A  -* (^  ﬁ
+&}A  ﬁ *      
+  0 Ô     (Y  -~  o-  +
+{@  (ﬁ  
+o  {G  ;ñ   }G  {A  "    ˛oº  
+{B  |D  {ﬂ  
+|D  {‡  
+|D  {·  
+|D  {‚  
+Zs„  
+o‰  
+{C  |E  {ﬂ  
+|E  {‡  
+|E  {·  
+|E  {‚  
+Zs„  
+oÂ  
+{F  .-*}F  {B  (  oø  
+*ís  }@  }F  "  Äø}G  (   
+*Œ(°  
+(  +}H  {H  -*{H  ˛c  sØ  
+o∞  
+*0 b     (∑  
+~  o.  
+(≠  
+,(≠  
+˛oº  
+{H  ,11-{H  r∆ p(∆  
+rÿ p (±  
+rﬁ p(Á  
+oË  
+*(   
+*û{ª  
+oÀ  
+o,  
+{Ã  
+oÕ  
+r‚ p(  *.se  ÄM  *(?  
+*B-+oÈ  
+˛*oÈ  
+*(Í  
+*(Í  
+*vrà p}P  rà p}Q  (?  
+*.sl  ÄV  *(?  
+*{T  *í{P  {Q  {R  {S  {U  s  *.sp  ÄZ  *(?  
+**op  
+˛*÷~\  %-&~Z  ˛s  sÎ  
+%Ä\  (  +(  +sÌ  
+(ó  
+**(ì  
+˛*(?  
+*(?  
+*2{d  oÓ  
+*(?  
+*z{f  {f  {:  {e  X(K  *(?  
+*0 ;     {g  o  o  o6  
+-rÙ p(∆  
+*rr p(∆  
+(ô  
+* BSJB         v4.0.30319     l   §  #~    ¯  #Strings    1    #US 8     #GUID    8  Ï  #Blob         W¢		   ˙3      t      g   z   _      Ó      é                         
+           ≥      /	 Æ	 Mÿ :   úR
+ ï		 ¯	 µ	 “	 O		 s	  ¬	ˆ ÿˆ 5ˆ 7ˆ
+ äè
+ ˜
+   ∞   Ø  
+ ⁄∏ ˆ Å	    rˆ   k ˇ  k Ó   P   õ   Û
+   AÉ §   vA ä	 Ïˆ `	 •
+  õ ∏  k ¶   8ˆ dˆ 'ˆ ôˆ [¬ ZAª §   KA `( ÈA ©
+( ïG †ˆ ƒ      	   ™   ç   w   ‰ˆ   õ ÿ   ¯   kˆ ¸  
+ â∏ Ã	ˆ Ç   ˚  S …   $ˆ v
+ˆk   k ˜   å   8  
+ 7∏ rˆ é   w   ¿Ç ï, hˆ ƒ
+ˆ ⁄¬ Kˆ |ˆ º/
+ ∫ˆ ¢ ÷A ﬁ/
+ª    Ñ, 8ˆ  ( ;( 0( +( Zˆ ˆ ’A m( Q  £°   K∫ Ï   Œ   ?ˆ ◊        ˇ ü  
+ ≤∏ B  
+ É∏    í        ﬂ5     a5     h	5     	5   Ä £A    «^A     $^A     Œ^A     ∑^A     ±^A  ,   é^A ' 5 Ä Y^A + :  ^Ÿ - =  l^· / F Ä d^A < V Ä Ã^A > Y  T^· @ \  ï^· H ` É ∂  A I d ! =  A M d  «  A P j ! =  A V k É ∂  A Y o ! =  A Z o  ≥  A ^ t  l   A d u  †   A e w  Œ   A g y & æ˛& 
+	& ¶5 3 ±	1 ‘		   ˘	 p	QÄ8	 ï	SÄ¬˚SÄ(
+˚ ‘5  Ä˚ ƒ	QÄÖ	QÄ	QÄ¶	SÄÇ5 1 0	! ˜"	 5%	 á
+5 ! f	! 	! O%	! 9%	! "5  ƒ	SÄÇ5 SÄÎ5 SÄ˙5 QÄ‡5 QÄÓ5 ! ˜"	! _)	 ´3	 æ
+5 1 $
+6	1 y6	! °;	! q;	QÄ5 QÄ5  =5  }D	SÄ 	QÄ	QÄ5 ! }L	 °Q	 HV	 qV	 SV	 ^[	 Ù`	 i	 †5  A5 1 zq	 	∞QÄ_	 "v	! )~	 }Ç	 D[	 °á	 ˜å	 ”å	 »5  ﬂ
+˚ üV	 ¥ë	 †ñ	 vü	 É®	6 é∏	 < º	 ˛ «	 Ú	 	 ö%	 g%	 ¶3	 25 6 é“	 ∂ ÷	 L‡	 ´Î	6 éÙ	 $ ¯	 
+ U Î	 Ç	 KÇ	 É[	 Ú[	 [	 2[	 “
+
+ .5  ’
+ 	P     ÜØ  X     ÜØ
+ p     ÜØ
+      ÜØ
+ é     ÜØ  †     Ê¨$
+ ∞!    ë π*
+ ¸!    ì <@ 	 "    ì L9
+
+ %"    ë {?
+ 4"    ë ±F
+ ¯"    ì M
+ ò#    ë õR
+ ($    ÜØ  0$    ëµ` h$    É Î^
+ ⁄$    ì =d
+ Û$    ÜØ  ˚$    ÜØi
+ %    É Ωt
+ Ï%    ëµ` &    ÜØy
+ .&    Å"Ñ
+ :&    ÜŒ( B&    Ü◊ä
+ K&    Ü⁄( S&    Ü‰ä
+ \&    Üåë
+ d&    Üññ
+ m&    ÜZë
+ u&    Ücñ
+ ~&    Ü$¡ Ü&    Ü.û
+ ê&    ∆ t
+( ‹&    Å ï•
+ ñ'    ñŸ¨
+ ¢'    ñÕ¨
+! ∏'    ∆ M¡# H(    ∆ ¥
+# X(    Êπ
+$ ˇ(    Ü  ø
+% )    ÅØƒ
+% W)    Ü E 
+& ã)    ÜØi
++ ∞)    É¥
+¡, ¿)    É$¡, *    É ù⁄
+, D+    É ê‡
+. ÿ+    É 5 . ,    Å ] . ®,    ë ÜÍ
+. $-    ë Ò
+1 P-    É ù˜
+3 -    É °Õ6 Ù.    Å 9 ”/    ÜØ ; ˚/    ëµ`; (0    ì ∞; 0    ì L< †1    ì w@ ˙1    ∆ ≠ A 22    ∆—Œ A T2    ∆ÍŒ A p2    ∆ Ù	 A °2    ∆ t A º2    ∆ ˙ A Ì2    ∆ … A 3    ÜØ A 3    Å  A $3    Å |B à3    Å ò$C º3    ∆ ≠ E à5    ∆ : E (6    Å ¶ E i6    Å Ü F à6    Å ¸ G {8    ë ?.G ê8    ë H4H ‡8    ë Œ4I I9    ÜØ J s9    Å Ä:J á9    Å í  L ê9    Å > L ô9    Å * L ∏9    Å g L L:    ì YBL –:    ë ÊGM È:    ëµ`P ¸:    ìÁ( P =;    ì ÊBP b;    ì ú`Q t;    ∆ ≠ Q <<    ∆ ±ÌQ |<    Å  R w=    ÜØ R ú=    ∆ ≠ R –=    ∆ : R >>    ÜØ R F>    Å 
+ OR n>    ëµ`T z>    ÜØ T Ç>    É F WT ì>    É ^U õ>    É Ç ë
+V ¢>    É .ë
+V ©>    ÜØ V «>    ëµ`V ”>    ÜØ V €>    É ¿ eV „>    É VkW ?    ëµ`X ?    ÜØ X ?    É - t
+X '?    É ^ Y ]?    É  rZ h?    ÜØ [ p?    ÜØ [ x?    É Ò O[ Ö?    ÜØ ] ç?    É uO] ¨?    ÜØ _ ¥?    É ‰ w_        c   l      Ò   ı   à  )   &   &   ˜   )   )   ì   æ
+   ˜   æ
+   E   ˜   Ú      ö   g   2   
+   
+   
+   
+   
+   i   Ä   ã   Ä   ã      ∏   n  Ú    ö  g  2   E   ˜      Ø
+   ˜   ï   ˜   á   d   »   g         ˜            ƒ   ˜   Ú      N   ï   ˜   œ         “   n   Z   ä   Ú   Ú   œ   .   j   c      Ò   	   Q   œ   œ   ˙   ˙   
+   
+   ‚   ‚   Å   œ   œ   œ   œ   
+ I 
+  	 Ø  Ø  Ø
+ ) Ø 1 Ø 9 Ø A Ø I Ø Q Ø Y Ø a Ø y Ø â Ø π Ø i Ø !2( )Æ, ° Œ0 ° u5 ° è5 ° Ç5 A8 1l
+@ 9ØE 1—K — ¨R  ØE  æp — ∞v $ ØE , æp Aî 1¶@ !#≠ !à≤ ad∏ iëΩ Ò Nƒ Ò ˇ
+… ˘ qŒ ˘ >“ q|Ÿ q!ﬂ Ò üÂ y<Î Åˇˇ 4 °< #ô ((ô T(ô Q,D ØE ë±E< πŒ ©ç òy)éyôÁÄL ØE ëˆïT ØE ë>øÅ Ø \ ØE °2È°hÈ©Ô9t
+ıAË
+¡,\ é#± ± ÎY'¡≤1YÎ6!Ã=iØ iöLiöSÅ t
+(— `iödd Ωtd M~l Ωtl M~t Ωtt M~| Ωt| M~!Õöl §t §| §Ñ Ø ·êµÑ $¡Ñ Ë	ŒÑ ù◊Ñ ßÎå ØE ë@
+ î ØE ëv2Ñ °cú x§ —	ç§ Ç#ú πŒ Ñ 
+íA…
+¡°hüAã•˘Ï™A}
+ØA«¿¨ Ì◊AøÕ¨ ö”¥ °‚º #¨ Ë	ŒAŸÛ°πŒ â©
+±Œ ôÄ	‰—	(âI$°+°1Aù5A˝(A}
+FA
+KAB(A¶PAøVA¢P)b\¨ Øb)c\âØmiØ ˘⁄™i…
+¡iã•i‘
+ Aí(ƒ Ø Aêƒ ùp Ã ØE ‘ ØE ëâ´ƒ kæAú…A˝‘¡≠ ±vŸIØE A\Â‹ 6¡‹ H ±—Œ ¡Ì±ÈŒ ±æ ±Ø ¡É“ ¡˝QØ YØE —Î9t
+(¡∆aØE ¡¡'…;4·ØE ¡: Ï ØE Ù ®P…ﬂ4¡dÈ¨4Ù $¡Ù ‰yŸ◊ ƒ ‰y©Ô9t
+°2üAá—ﬂ4qUé…◊ ± t
+Ù Ø ¡Ø ˘ ©ï¡öyÄü˘,∞1µ˘ºÒØE 1ˆµâØº˘èƒ¸ ÿ#¸ €	Œ ë¯“¸ Øp ëˇÿë
+`ô{Á	{Á¡±Ì°i˜¬˚ß
+˚;˚2˚Ø˛ôÖ	Ö¡‚A—◊ !1(± 	ØE ëf,AØ:·é  $ I , à 0 ç @ í D  H ë L É x à | ç Ä í Ñ ó à ç ¨ ú ∞ ° º ¶ ¿ ∑ ƒ Ã ¯ —%  
+' * ‚) [ Q.  ò.  °.  ¿. # …. + . 3  . ; -. C :. K . S C [ QC 
+ QE  
+c [ Qc 
+ Qc c mÉ [ QÉ 
+ QÉ c î£ [ Q£ 
+ Q£ c ª·  K„ " E„  
+„ k Q Ks Q#" E# 
+A KC" EC 
+c" Ec 
+d KÉ" EÉ 
+£" E£ 
+√k Q·[ Q„" E„ 
+„k Q" E 
+ " EC" KC 
+Ck Qck QÄ" KÉ[ Q£[ Q√ 
+‡[ Q„[ Q [ Q[ Q[ Q [ Q![ Q#[ Q@[ QA[ QC 
+`[ Qa[ Qc[ QÄ[ QÅ[ QÉ[ Q†[ Q°[ Q£[ Q¿[ Q‡[ Q [ Q [ Q@[ Q`[ QÄ" KÄ[ Q†" K†[ Q¿[ Q‡" K‡[ Q " K [ Q [ Q! V@[ Q`[ Q¡ b‡" Kƒ K$ K° K¡ E E†[ Q	 K!	 
+A	 
+a	 
+Å	 
+°	 
+¡	 
+·	 
+ 
+" 
+ 
+[ Q@
+[ Q`
+[ QÄ
+[ Q†
+[ Q¡
+ 
+·
+ 
+ 
+! 
+A 
+a 
+Å 
+° 
+‰ E`[ QÅ 
+¿" 
+¡ 
+‡" 
+· 
+†" 
+¿" 
+ " 
+@" 
+¿" 
+ " 
+@" 
+# ö û ¢ Ò l¸FZª≈ﬂINòµ˘>uÄÏÛ9hmßﬁÚ
+     	     &}  ÚÉ  É  öá  gá  2å  ∏
+å  2å  ’ê  Óê  Îî                 	   	            !   -   .   >   ?   Y   [ c  á 	6ãµ·kÑãì¨˜!oÑ≈€Ïâñ£ﬁ˙?HÀ Ä               ^             @4                                    ˚                  º               @ˆ               @¸                           ç Õk eu áy Ø} ⁄œ } +” D} ûy á;áå å å !å .sáÕy (Ÿ(     <Clone>$ <Init>b__1_0 <Init>b__2_0 <>9__3_0 <Report>b__3_0 <>9__14_0 <Types>b__14_0 <>9__4_0 <Lines>b__4_0 <>c__DisplayClass15_0 <.cctor>b__16_0 <Init>b__16_0 <>c__DisplayClass16_0 <>9__17_0 <Read>b__17_0 <>c__DisplayClass17_0 <OnOpen>b__0 <Button>b__0 <>9__14_1 <Types>b__14_1 <>9__4_1 <Lines>b__4_1 <.cctor>b__16_1 <Init>b__16_1 <>9__17_1 <Read>b__17_1 Func`1 Nullable`1 IEnumerable`1 IOrderedEnumerable`1 IEquatable`1 ModEventHandlerDelegate`1 ReadOnlyCollection`1 IEqualityComparer`1 IEnumerator`1 ModEventAbs`1 ModEvent`1 XUiC_ComboBoxList`1 Int32 <Init>b__16_2 Func`2 Converter`2 KeyValuePair`2 Dictionary`2 <Init>b__16_3 <Init>b__4 <Init>b__16_5 <>9 <Module> LocalPlayerUI get_playerUI <>O System.IO <clock>P T _ add_LogCallbacksExtendedData SUnityUpdateData SWorldShuttingDownData LoggerData SetData data delta mscorlib <>c System.Collections.Generic add_OnValueChangedGeneric comboGeneric GetChildById Read head TryAdd XUiEvent_GenericValueChanged invokeValueChanged get_IsChanged set_Enabled add_OnPressed wanted started id <Trace>k__BackingField <Count>k__BackingField <Last>k__BackingField <First>k__BackingField <Text>k__BackingField Child Build get_World TrimEnd Append Find Sound InitMod <0>__Heard Replace IsNullOrWhiteSpace get_Trace set_Trace HeadOfTrace LongestTrace trace ErrorChoice Device modInstance instance since set_SupportBbCode GetHashCode Page page message AddRange DiscardCurrentChange Take Invoke Enumerable IDisposable set_IsVisible RuntimeTypeHandle GetTypeFromHandle Volatile get_OpensConsole GUIWindowConsole console UnityEngine.CoreModule get_Name get_FullName FindWindowGroupByName get_DisplayName name get_unscaledDeltaTime DateTime uptime internalAddLine ConsoleLine <0>__OneLine UnityEngine line EGameReleaseType LogType GetChildByType type Where System.Core get_InvariantCulture get_CurrentCulture Capture WorldBase XUiV_LabelBase XUiC_ComboBoxBase get_OrdinalIgnoreCase phrase Close Choose Dispose XUiC_Pause <1>__Update UnityUpdate LogCallbackExtendedDataDelegate LogCallbackDelegate IsHighSurrogate XUiV_Sprite EmbeddedAttribute CompilerGeneratedAttribute AttributeUsageAttribute DebuggableAttribute NullableAttribute AssemblyTitleAttribute PreserveAttribute TargetFrameworkAttribute AssemblyFileVersionAttribute AssemblyInformationalVersionAttribute AssemblyConfigurationAttribute RefSafetyRulesAttribute CompilationRelaxationsAttribute AssemblyProductAttribute NullableContextAttribute IsReadOnlyAttribute AssemblyCompanyAttribute RuntimeCompatibilityAttribute Byte get_Value get_HasValue TryGetValue initCurrentValue value Save Remove IndexOf Flag tag Fading System.Threading OrderByDescending System.Runtime.Versioning Warning ToString Substring missing UnityEngine.Scripting Log Match hash get_Fresh fresh Math get_Length set_Length strength StartsWith XUi IModApi get_xui obj Feedback LogCallback EnsureSufficientExecutionStack Clock clock Mark EntityPlayerLocal get_Ordinal original XUiV_Label System.Collections.ObjectModel detail ConvertAll ErrorSign.dll add_OnScroll Full symbol IsControl get_Item set_Item System Trim From from op_GreaterThan op_LessThan TimeSpan span Seen OnOpen chosen Often often XUiC_Sign ErrorSign Min plain AppDomain get_CurrentDomain Origin origin Join icon Version cVersionInformation System.Globalization Localization Action op_Subtraction ApplySelection System.Reflection ValueCollection MatchCollection GroupCollection InvalidDataException ReflectionTypeLoadException StringComparison XUiC_SimpleButton button Turn turn WorldShuttingDown Shown shown Known known CultureInfo Keep Step Clip stamp Assembly-CSharp XUiWindowGroup windowGroup group System.Linq Char Number number IFormatProvider StringBuilder builder older ModManager GameManager GUIWindowManager get_windowManager Ledger other RegisterHandler XUiEvent_OnScrollEventHandler XUiEvent_OnPressEventHandler XUiController Owner StringComparer Enter get_IsDedicatedServer newer GetUIForPrimaryPlayer GetPrimaryPlayer Major get_Color set_Color Minor IEnumerator GetEnumerator .ctor .cctor Monitor XUiC_OptionEntryAbs System.Diagnostics FromSeconds seconds GetLoadedMods Methods mods System.Runtime.CompilerServices DebuggingModes Matches AllAssemblies entries typeNames names Lines lines <3>__Types get_Types GetTypes types get_Values PlayerPrefs NullableFlags Settings <>4__this Microsoft.CodeAnalysis add_LogCallbacks remove_LogCallbacks Equals opens System.Text.RegularExpressions System.Collections StringSplitOptions RegexOptions keeps get_Groups get_Chars PrintMembers RuntimeHelpers get_Success Harmless add_OnPress press AttributeTargets get_ApplyDefaults Constants ModEvents Rows Concat Format get_EqualityContract Object Select Deconstruct _dt Get Set Forget Quiet quiet draft <2>__Left left Sight right op_Implicit Split IsExternalInit Exit Fault get_Default ResetToDefault GetValueOrDefault get_IsDefault GetInt SetInt get_ViewComponent get_Current get_Count set_Count Slot kept TrimStart Report report get_Last set_Last XUiC_List ToList list Most most get_First set_First first Out XUiC_TextInput MoveNext System.Text get_Text set_Text HeadOfText LongestText text Draw XUiView get_Now Row GUIWindow Show Glow glow row Max get_SelectedIndex set_SelectedIndex index Regex ToArray by get_IsReady body get_Key Assembly assembly Apply LastIndexOfAny SelectMany LogLibrary Entry op_Equality op_Inequality Empty IsDirty     Ä”[ E r r o r S i g n ]   I n a c t i v e ,   t h e   c o n s o l e   o p e n s   a s   u s u a l .   T h i s   b u i l d   i s   f o r   V 3 . 5 0   b 1 6 ,   t h e   g a m e   i s   V { 0 } . { 1 }   b { 2 } .  '[ E r r o r S i g n ]   R e a d y .    mT h e   c o n s o l e   s t a y s   c l o s e d   o n   e r r o r s .   F 1   s t i l l   o p e n s   i t .  eT h e   c o n s o l e   o p e n s   o n   e r r o r s ,   a s   i n   t h e   p l a i n   g a m e .  ?I n d u s t r i a l A g e . F e e d b a c k . D r a f t . v 1  9 9 +  oT r a n s f o r m   ' A t t a c h m e n t s '   n o t   f o u n d   i n   w e a p o n   p r e f a b   f o r   Äè[ E O S ]   [ L o g E O S C o n n e c t   -   E r r o r ]   D e v i c e I d   a c c e s s   c r e d e n t i a l s   a l r e a d y   e x i s t ÄÒ[ E O S ]   [ L o g E O S R T C   -   E r r o r ]   [ C o r e ]   L i b R t c : : F A u d i o C h a n n e l M a n a g e r : : P o p F r a m e .   U n k n o w n   c o n f e r e n c e   o r   n o   i n c o m i n g   a u d i o   c h a n n e l F a u l t    {    T e x t   =    ,   T r a c e   =    ,   F i r s t   =    ,   L a s t   =    ,   C o u n t   =        a t    ( w r a p p e r  3^ \ s * \ [ ( [ ^ \ ] \ r \ n ] { 1 , 6 0 } ) \ ]  A\ b m o d : ? \ s + [ ' " ] ? ( [ 0 - 9 A - Z a - z _ \ - ] + ) 
+    E r r o r S i g n    e s R o w  e s M a r k  e s T i m e  e s T e x t  e s F r o m  e s C o u n t  e s D e t a i l  e s P a g e  e s N e w e r  e s O l d e r  e s C l o s e  e s R e p o r t  f b F e e d b a c k  N 0  x    /    e s N o n e  H H : m m : s s  e s O f t e n  
+ 
+  e s R e p o r t H e a d  -E r r o r S i g n . O p e n s C o n s o l e  e s B o d y  e s N u m b e r  e s I c o n  e s W i n d o w    (  )  e s E r r o r s  e s U n k n o w n  ! pxÇ¨DπñÄŒm	       9Ä±(Q  QÅ    ÄùÅ%qÄ°qÅ)Ä°q  Å%mÄ°mÅ)Ä°m 
+uy}Å  Å-  u Å5  y  }   Ä·  Å9   Å= 0ÄÖMM	  ÄÅMÄÅM	  ÄÖ ÄÖM     	ÅEÄçÄ•ÄçÄâÄâÄâ Ä• Äâ
+ÄçÄëÄâ  Äë  
+	Ä•ÄëÄâ Äâ Ä• 
+Äë	Ä•ÄëÄâÄâ Ä• 
+ÄëÄ©Y   ÅU ÅY	YY Å]  YY	 Ä≠YY	 Ä≠Ä≠  Ä≠ ÄëÅeÄµ Äµ ÄµY   ÄµÅmÄë	  Åm   ÅmÅmYÅm	 ÄëÄë   ÄπX   X
+    ÄÅ(  Åu Ä•X
+Åy Äâ Ä• 
+X
+	Ä•X(
+X(ÄÅ Äâ 
+(
+ÄΩXÄ¡X  ÄΩ ÄΩX  Ä¡ Ä¡X        
+Ä… Äπ   Äâ	  Ä… Ä… ÄÕÄ—ÄÕÄ’ ÄÕ  ÅÖ ÅÅ Åç  Ä—   Åë      Åï
+ Åô  Åù
+ÄµÄÅÄÅ Ä•
+Ä•Äâ Äâ 
+ Äâ 
+ Äâ Å°Ä› Å•     Äıl
+ÄÈ Å≠p
+Äı
+ÄÌ Å±
+ÄÂ tÅµ(ÄÅ(0ÄÅ Åµ  }h(   ÅY    yÅΩ Å¡Ä˝Ä˝Ä˝ Ä˘ U Å≈Å  Å	Å	  Å	     Å	0     YÄ•
+ Äâ  ∑z\V4‡â>I n d u s t r i a l A g e . F e e d b a c k . D r a f t . v 1   pB  @@nT r a n s f o r m   ' A t t a c h m e n t s '   n o t   f o u n d   i n   w e a p o n   p r e f a b   f o r   Äé[ E O S ]   [ L o g E O S C o n n e c t   -   E r r o r ]   D e v i c e I d   a c c e s s   c r e d e n t i a l s   a l r e a d y   e x i s t Ä[ E O S ]   [ L o g E O S R T C   -   E r r o r ]   [ C o r e ]   L i b R t c : : F A u d i o C h a n n e l M a n a g e r : : P o p F r a m e .   U n k n o w n   c o n f e r e n c e   o r   n o   i n c o m i n g   a u d i o   c h a n n e l    2   X  ∏  ,  †      e s E r r o r s f b F e e d b a c k    ,E r r o r S i g n . O p e n s C o n s o l e ,$0Ä©YÄ≠Y	ÄπX
+Ä≈ÄπÄ›hÄÂÄÈÄÌÄÅ(ÄÅÄ˘Å ÄıÅÅ	ÄùÄ°qÄ°mÄ•ÄçÄâT
+Ä•Äë
+Ä•Äë\	Ä•X
+
+Ä•X(Ä•dÄ•Ä•ÄÒ<       M UY
+a  m q  0 ÄâÄç  
+ Ä©Y 
+ YY  Äë   Y Y  Äµ ((  (  ( ( YY 	  ÄÅ(   Äâ   ( Ä·0 	 ÄÈÄÒ Y ( Ä·  U Ä· Äë Äë 
+X (X  (( Äë( ( Y( (          TWrapNonExceptionThrows      G .NETStandard,Version=v2.1 TFrameworkDisplayName.NET Standard 2.1 	ErrorSign   Release   1.0.0.0  
+ 1.0.0                 
+      & Ñk   TAllowMultiple T	Inherited & L   TAllowMultiple T	Inherited &     TAllowMultiple T	Inherited                                   LÖ          fÖ                          XÖ            _CorDllMain mscoree.dll     ˇ%                                                                                                                                                           Ä                  0  Ä                   H   X†  ¿          ¿4   V S _ V E R S I O N _ I N F O     ΩÔ˛                 ?                         D    V a r F i l e I n f o     $    T r a n s l a t i o n       ∞    S t r i n g F i l e I n f o   ¸   0 0 0 0 0 4 b 0   4 
+  C o m p a n y N a m e     E r r o r S i g n   < 
+  F i l e D e s c r i p t i o n     E r r o r S i g n   0   F i l e V e r s i o n     1 . 0 . 0 . 0   <   I n t e r n a l N a m e   E r r o r S i g n . d l l   (   L e g a l C o p y r i g h t       D   O r i g i n a l F i l e n a m e   E r r o r S i g n . d l l   4 
+  P r o d u c t N a m e     E r r o r S i g n   0   P r o d u c t V e r s i o n   1 . 0 . 0   8   A s s e m b l y   V e r s i o n   1 . 0 . 0 . 0                                                                                                                                                                                                                                            Ä     x5                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <xml>
+<Name value="ErrorSign"/>
+<DisplayName value="Error Sign"/>
+<Version value="0.1.3"/>
+<Description value="The console no longer opens by itself when something goes wrong. A small sign on the HUD counts the errors, and the Esc menu lists them. Every player and the server need this mod."/>
+<Author value="Avolicious"/>
+<SkipWithAntiCheat value="true"/>
+</xml>
