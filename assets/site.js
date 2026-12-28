@@ -74,13 +74,37 @@ caption.querySelector('span').textContent = button.getAttribute('aria-label');
 };
 gallery.hidden = false;
 }
+const picker = document.getElementById('release-picker');
+if (picker) {
+picker.parentElement.hidden = false;
+const releases = [...document.querySelectorAll('details.release')];
+const versions = document.getElementById('versions');
+function openRelease(focus) {
+const target = document.getElementById(location.hash.slice(1));
+if (target !== versions && !releases.includes(target)) {
+picker.selectedIndex = 0;
+return;
+}
+target.open = true;
+if (target !== versions) picker.value = target.id;
+if (focus) target.querySelector('summary').focus({preventScroll:true});
+target.scrollIntoView({block:'start', behavior:'instant'});
+}
+picker.onchange = () => {
+if (location.hash === '#' + picker.value) openRelease(true);
+else location.hash = picker.value;
+};
+window.addEventListener('hashchange', () => openRelease(true));
+document.querySelector('.log-nav a').onclick = () => { versions.open = true; };
+openRelease(false);
+}
 const find = document.getElementById('find');
 if (find) {
 const plain = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ß/g, 'ss');
 const tokens = text => plain(text).match(/[\p{L}\p{N}]+/gu) || [];
 const cards = [...document.querySelectorAll('.group li')].map(item => {
 const words = tokens([item.dataset.keywords || '', ...[...item.children].map(c => c.textContent)].join(' '));
-return { item, words };
+return { item, words, version: picker ? item.lastElementChild.textContent.trim() : '' };
 });
 const results = document.querySelector('.results');
 const choose = document.getElementById('category');
@@ -89,11 +113,16 @@ const links = [...document.querySelectorAll('.catalog .jump a')];
 const groups = document.querySelectorAll('.group');
 const total = n => say(n + ' of ' + cards.length + ' guides', n + ' von ' + cards.length + ' Anleitungen');
 function filter() {
-const query = tokens(find.value);
+const versions = [];
+const query = tokens(!picker ? find.value : find.value.replace(/\bv?(\d+(?:\.\d+){1,3})\b/gi, (_, version) => {
+versions.push(version);
+return ' ';
+}));
 const category = choose?.value || 'catalog';
 let matches = 0, visible = 0;
-for (const {item, words} of cards) {
-const match = query.every(q => q.length <= 2 && choose ? words.includes(q) : words.some(w => w.includes(q)));
+for (const {item, words, version} of cards) {
+const match = versions.every(v => version === v || v.split('.').length === 2 && version.startsWith(v + '.')) &&
+query.every(q => q.length <= 2 && (choose || picker) ? words.includes(q) : words.some(w => w.includes(q)));
 item.hidden = !match;
 if (match) matches++;
 }
