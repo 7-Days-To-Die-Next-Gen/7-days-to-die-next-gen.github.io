@@ -1,0 +1,41 @@
+# One published, verified Pages commit. Stage its existing ZIPs on the matching draft only.
+name: Stage the 0.2.7 downloads
+on:
+  push:
+    branches: [codex/stage-027-assets]
+permissions:
+  contents: write
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 8bfbea9de8b3c915e43ea1aaba884a2ec435070b
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ModSync-Player.zip
+            /ModSync-Server.zip
+            /server.list
+      - name: Check both published ZIPs against the verified hashes
+        run: |
+          test "$(head -1 server.list)" = 'modsync-server-v1 avolicious survival 12 0.2.7 3.50.16'
+          cp ModSync-Player.zip ModSync-Player-0.2.7.zip
+          cp ModSync-Server.zip ModSync-Server-0.2.7.zip
+          cat > SHA256SUMS.txt <<'EOF'
+          ea888740be4a5be0b31f33c13b498e245c25095272470f3f47d0f579a0faa844  ModSync-Player-0.2.7.zip
+          eb8514638e04625c2367ab9c331996c538c2bcb8568edb38bb8d83f645bdb145  ModSync-Server-0.2.7.zip
+          EOF
+          sha256sum --strict -c SHA256SUMS.txt
+      - name: Attach the three files without publishing or replacing any assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases/500903993" | jq -e '.draft and .tag_name=="v0.2.7" and (.assets | length == 0)'
+          gh release upload v0.2.7 --repo "$GITHUB_REPOSITORY" \
+            'ModSync-Player-0.2.7.zip#For players: ModSync-Player-0.2.7.zip' \
+            'ModSync-Server-0.2.7.zip#For server owners: ModSync-Server-0.2.7.zip' \
+            'SHA256SUMS.txt#To compare a download: SHA256SUMS.txt'
+          gh api "repos/$GITHUB_REPOSITORY/releases/500903993" | jq -e '.draft and .tag_name=="v0.2.7" and (.assets | length == 3)'
