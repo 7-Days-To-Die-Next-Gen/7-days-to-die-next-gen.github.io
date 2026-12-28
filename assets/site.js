@@ -20,18 +20,49 @@ offer.hidden = true;
 try { localStorage.setItem('language', 'kept'); } catch { }
 };
 }
+const toggle = document.querySelector('.nav-toggle');
+if (toggle) {
+const menu = document.getElementById('primary');
+const narrow = matchMedia('(max-width: 900px)');
+function openMenu(open) {
+toggle.hidden = !narrow.matches;
+toggle.setAttribute('aria-expanded', String(open));
+menu.hidden = narrow.matches && !open;
+}
+openMenu(false);
+toggle.onclick = () => openMenu(menu.hidden);
+menu.onclick = () => openMenu(false);
+narrow.addEventListener('change', () => openMenu(false));
+document.addEventListener('keydown', event => {
+if (event.key === 'Escape' && narrow.matches && !menu.hidden) {
+openMenu(false);
+toggle.focus();
+}
+});
+}
 const find = document.getElementById('find');
 if (find) {
 const plain = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 const items = [...document.querySelectorAll('.group li')].map(item => [item, plain(item.textContent)]);
 find.parentElement.hidden = false;
+const results = document.querySelector('.results');
 find.oninput = () => {
 const words = plain(find.value).split(/\s+/);
 for (const [item, text] of items) item.hidden = !words.every(word => text.includes(word));
 let left = 0;
 for (const group of document.querySelectorAll('.group')) left += !(group.hidden = !group.querySelector('li:not([hidden])'));
 document.querySelector('.none').hidden = left > 0;
+for (const link of document.querySelectorAll('.jump a')) {
+const group = document.getElementById(link.hash.slice(1));
+if (group) link.hidden = group.hidden;
+}
+if (results) {
+const count = items.filter(([item]) => !item.hidden).length;
+results.textContent = say(count + ' of ' + items.length + ' guides', count + ' von ' + items.length + ' Anleitungen');
+results.hidden = !count || !find.value.trim();
+}
 };
+find.oninput();
 }
 const systems = {
 win: { folder: 'C:\\7DTD-Friends', shell: 'PowerShell', check: 'Get-FileHash .\\ModSync-Player.zip' },
