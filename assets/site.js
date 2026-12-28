@@ -228,3 +228,31 @@ link.href = link.pathname + (known ? '#v' + join.release : '');
 if (join.folder) systems.win.folder = join.folder;
 steps();
 }).catch(() => root.classList.remove('out', 'served'));
+for (const gallery of document.querySelectorAll('.compare')) {
+const picks = gallery.querySelector('.compare-picks');
+const buttons = [...picks.children];
+const figures = [...gallery.querySelectorAll('figure')];
+const mode = gallery.querySelector('.compare-head button');
+function select(index) {
+figures.forEach((figure, i) => {
+figure.hidden = index !== i;
+buttons[i].setAttribute('aria-pressed', index === i);
+});
+}
+buttons.forEach((button, i) => button.onclick = () => select(i));
+for (const range of gallery.querySelectorAll('input')) {
+range.oninput = () => {
+range.parentElement.style.setProperty('--divide', range.value + '%');
+range.setAttribute('aria-valuetext', range.value + say('% before', '% vorher'));
+};
+range.oninput();
+}
+mode.onclick = () => {
+const sliding = gallery.classList.toggle('sliding');
+mode.setAttribute('aria-pressed', sliding);
+for (const el of gallery.querySelectorAll('input, i')) el.hidden = !sliding;
+};
+select(0);
+picks.hidden = buttons.length < 2;
+mode.hidden = false;
+}
