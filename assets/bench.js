@@ -25,8 +25,9 @@ readout.textContent = message;
 const failed = t('No reliable reading. Keep this tab active and try again.', 'Keine verlässliche Messung. Lass den Tab aktiv und versuche es erneut.');
 function finish(data) {
 const {before, after} = data;
-if (!(before > 0 && after > 0)) return stop(failed);
+if (!Number.isFinite(before) || !Number.isFinite(after) || before <= 0 || after <= 0) return stop(failed);
 const difference = Math.round((after / before - 1) * 1000) / 10;
+if (!Number.isFinite(difference)) return stop(failed);
 const label = difference === 0 ? t('Same time', 'Gleiche Zeit') :
 format(Math.abs(difference)) + ' % ' + (difference < 0 ? t('less time', 'weniger Zeit') : t('more time', 'mehr Zeit'));
 stop(t('Same order verified', 'Gleiche Reihenfolge bestätigt') + ' · ' + format(data.loops) + t(' sorts per round', ' Sortierungen je Runde'));
@@ -35,7 +36,7 @@ pair.querySelector('strong').textContent = label;
 pair.querySelectorAll('.bench-line').forEach((row, i) => {
 const value = i ? after : before;
 row.querySelector('b').textContent = format(value, 3) + ' ms';
-row.querySelector('i').style.width = (value * 100 / Math.max(before, after)) + '%';
+row.querySelector('i').style.width = (value / Math.max(before, after) * 100) + '%';
 });
 pair.hidden = false;
 }
@@ -51,7 +52,10 @@ progress.value = 0;
 progress.hidden = false;
 worker.onmessage = ({data}) => {
 if (worker !== job) return;
-if (data.step) {
+if (data.step === 0) {
+progress.value = 0;
+readout.textContent = t('Trying longer rounds…', 'Neuer Versuch mit längeren Runden…');
+} else if (data.step) {
 progress.value = data.step;
 readout.textContent = t('Round ', 'Runde ') + data.step + ' / 8';
 } else if (data.result) finish(data.result);
