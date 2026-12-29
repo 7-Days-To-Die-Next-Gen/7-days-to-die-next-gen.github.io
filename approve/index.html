@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dXz11rwtBU8JYt1gKfqmYAzlASIRk66a78Rtd+dXULU='; style-src 'sha256-DOwtW2O646Xd9VXTxJfUDVljTQpLXF0vhCHhOomiYYk='; connect-src 'self'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Release approval · Next Gen</title>
+<style>:root{color-scheme:light;--text:#202b2a;--sub:#4c5c58;--green:#146650;--line:#dce1db;--warm:#fbfaf7}*{box-sizing:border-box}
+body{margin:0;background:#f2f2eb;color:var(--text);font:15px/1.49 system-ui,-apple-system,sans-serif}
+.wrap{width:min(1080px,93%);margin:auto}header{background:#192d2b;color:#f8fbf8}.bar,.brand,.local,.signrow,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand,.eyebrow,.label,.local{font:650 12px/1.4 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:1.35px}.brand{justify-content:flex-start}.brand span{color:#869d95}.brand i{font:bold italic 21px system-ui;letter-spacing:-2px;background:#ffb765;color:#21302d;display:inline-block;padding:3px 9px 5px 7px;border-radius:4px}header .bar{min-height:70px;padding:13px 0}
+.local{color:#b4e8cf}.local b{display:inline-block;width:8px;height:8px;background:#77d9a8;border-radius:50%}
+.eyebrow{color:var(--green);margin:32px 0 9px}h1{font-size:clamp(34px,5vw,53px);line-height:1.06;letter-spacing:-.05em;margin:0 0 11px}h2,h3{letter-spacing:-.025em;margin:0}h2{font-size:21px}h3{font-size:16px}
+p{margin:9px 0 15px;color:var(--sub)}.lead{margin:0 0 25px;font-size:16px}.label{margin:20px 0 5px;color:#62726d}
+.grid{display:grid;grid-template-columns:1.28fr 1fr;gap:20px;align-items:start}section{padding:24px 26px;background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 6px #223a2905;min-width:0}aside{display:grid;gap:16px;min-width:0}.pill{background:#eeeae0;color:#605b4e;padding:5px 10px;border-radius:5px;font-size:13px}.ok{color:#125d47;background:#dff4e9}
+.facts{display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin-top:18px}.facts>div{flex:1;font-size:13px;color:var(--sub)}.facts b{display:block;color:var(--text);font:600 16px/1.7 ui-monospace,monospace}
+.muted,.signrow span,.micro{font-size:13px;color:#546762}.micro{margin-bottom:0}summary{cursor:pointer;color:var(--green);font-weight:620;font-size:14px}
+#inspect{padding:1px 14px 14px;background:#f6f7f4;margin-top:9px;border-radius:5px}code{overflow-wrap:anywhere;font-size:12px}.buttons{margin-top:14px;justify-content:flex-start}
+.signrow{border-top:1px solid var(--line);padding:13px 0}.signrow:last-child{padding-bottom:0}.signrow button{min-width:148px}
+label{display:block;font-weight:625;margin:11px 0 6px;font-size:14px}
+input{padding:12px;font:inherit;width:100%;border-radius:6px;border:1px solid #bdc9c2;background:var(--warm);color:var(--text)}input[type=file]{font-size:14px;padding:8px}input::file-selector-button{border:0;background:#dfebe2;color:#23483f;border-radius:4px;padding:7px 10px;font-weight:600;cursor:pointer;margin-right:10px}
+button{border:none;background:var(--green);color:white;cursor:pointer;font:630 14px system-ui;padding:12px 16px;border-radius:6px}
+button.primary,.wide{width:100%;padding:13px}#unlock,#lock{margin-top:16px}button:hover:not(:disabled){filter:brightness(.91)}button.secondary{color:var(--green);background:#e8f1ea}button:disabled,input:disabled{background:#edf0ed;color:#63716c;cursor:default}button.done{background:#dff4e9;color:#125d47}
+:focus-visible{outline:3px solid #ea942e;outline-offset:3px}.receipt{background:#fffcf6;border-color:#e4ddcb}.receipt.ready{background:#effaf2;border-color:#a6cbbc}#progress{color:var(--green)}
+#status{background:#dcebe3;padding:13px 17px;border-radius:7px;margin:17px 0;font-weight:550;color:#184d40}#status.error{background:#ffe5d8;color:#8e331d}footer{font-size:13px;color:#53645e;padding:2px 0 22px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}section{padding:20px}.eyebrow{margin-top:23px}.brand,.local{font-size:11px}.brand{gap:8px}.local{letter-spacing:.5px}#status{position:sticky;bottom:6px;border:1px solid #bdd2ca;font-size:14px}.signrow button{flex-grow:1}.facts b{font-size:14px}}
+#list{max-height:320px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:12px;padding:8px;background:white;border-radius:4px}#status{position:sticky;bottom:6px;border:1px solid #bdd2ca}
+[hidden]{display:none!important}#summary,#warning{overflow-wrap:anywhere}.facts b{white-space:nowrap}.facts>div{min-width:76px}
+</style>
+</head><body>
+<header><div class="wrap bar"><div class="brand"><i>NG</i> NEXT GEN <span>/</span> 7 DAYS TO DIE</div><div class="local"><b></b> Local signing</div></div></header>
+<main class="wrap">
+<p class="eyebrow">Avolicious &nbsp; / &nbsp; Release approval</p>
+<h1 id="title">Release approval</h1>
+<p class="lead">Checking for a pending release…</p>
+<div class="grid" id="workspace" hidden>
+<section class="review">
+<div class="bar"><h2>Release details</h2><strong id="integrity" class="pill">Checking files…</strong></div>
+<div class="facts"><div>Game<b>V3.50 b16</b></div><div>Live pack<b id="live"></b></div><div>Sequence<b id="sequence"></b></div><div>Commit<b id="short"></b></div></div>
+<p class="label">Included in this build</p>
+<p id="summary"></p>
+<p class="muted"><strong>Before updating your server</strong><br><span id="warning"></span></p>
+<details><summary>Inspect file lists and fingerprints</summary><div id="inspect">
+<p class="label">Candidate</p><code id="candidate"></code>
+<p class="label">Source commit</p><code id="commit"></code>
+<p class="label">Build · files.sha256 digest</p><code id="filesHash"></code>
+<p class="label">Publisher key fingerprint</p><code id="fingerprint"></code>
+<p class="label">Release.xml · SHA-256</p><code id="playerHash"></code>
+<p class="label">Server.list · SHA-256</p><code id="serverHash"></code>
+<div class="buttons"><button disabled id="viewPlayer" class="secondary">View player files</button><button disabled id="viewServer" class="secondary">View server files</button></div>
+<pre tabindex="0" id="list" hidden></pre>
+</div></details>
+<p class="label">Two approvals required</p>
+<div class="signrow"><div><h3>Player update</h3><span id="playerCount">Checking release.xml…</span></div><button id="player" disabled>Sign player list</button></div>
+<div class="signrow"><div><h3>Server update</h3><span id="serverCount">Checking server.list…</span></div><button id="server" disabled>Sign server list</button></div>
+</section>
+<aside>
+<section id="keyPanel"><h2>Unlock locally</h2><p>Select your existing encrypted publisher.pem where it is. This page uses your browser to sign on this device. You can go offline until both lists are signed.</p>
+<label for="key">Publisher file</label>
+<input id="key" type="file" accept=".pem" disabled>
+<label for="pass">Passphrase</label>
+<input id="pass" type="password" maxlength="256" placeholder="Enter on this device only" autocomplete="off" spellcheck="false" autocapitalize="off" disabled>
+<button id="unlock" class="primary" disabled>Unlock key</button>
+<button id="lock" class="secondary wide" hidden>Lock and clear approvals</button>
+<p class="micro">Your key and passphrase stay here. The key locks automatically after five minutes or when both lists are signed.</p>
+</section>
+<section class="receipt" id="receipt"><div class="bar"><h2>Confirm on GitHub</h2><b id="progress">0 / 2</b></div>
+<p>Only the public signatures and release details go to the private mods repository. As Avolicious, select <b>Create</b> on the prefilled issue to authorize publication. Leave the text unchanged and the issue open.</p>
+<button id="confirm" class="primary" disabled>Continue to GitHub ↗</button></section>
+</aside>
+</div>
+<div id="status" role="status" aria-live="polite">Please wait while the file lists are verified.</div>
+<footer>Next Gen · Survival &nbsp; / &nbsp; Check the address before unlocking. Use only 7-days-to-die-next-gen.github.io. Never share your key or passphrase.</footer>
+</main><script>(() => {
+  'use strict';
+  const publisherPin = '13cdf6a5a44eac84dc24212ff5a21061f521430ee7116e289c027a324e530ca0';
+  const address = location.href;
+  let identity, manifests;
+  const $ = id => document.getElementById(id);
+  const require = ok => { if (!ok) throw new Error('Unexpected input'); };
+  const decode = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const encode = bytes => btoa(String.fromCharCode(...bytes));
+  const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
+  const hash = async bytes => hex(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)));
+  const algorithm = {name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'};
+  const roles = ['player','server'];
+  const signatures = {player:null,server:null};
+  let verifyKey = null, signingKey = null, busy = false, epoch = 0, timer, deadline = 0;
+
+  // Read only the bounded DER envelope and public parameters of the .NET key.
+  // Web Crypto performs all decryption, key import, signing and verification.
+  function reader(bytes) {
+    let pos = 0;
+    function take(tag) {
+      require(pos + 2 <= bytes.length && bytes[pos++] === tag);
+      let size = bytes[pos++];
+      if (size >= 128) {
+        const width = size - 128;
+        require((width === 1 || width === 2) && pos + width <= bytes.length && bytes[pos] !== 0);
+        size = bytes[pos++];
+        if (width === 2) size = 256 * size + bytes[pos++];
+        require(size >= 128);
+      }
+      require(pos + size <= bytes.length);
+      const slice = bytes.subarray(pos,pos + size);
+      pos += size;
+      return slice;
+    }
+    return {
+      take,
+      peek: () => bytes[pos],
+      sequence: () => reader(take(0x30)),
+      oid: expected => require(hex(take(6)) === expected),
+      end: () => require(pos === bytes.length)
+    };
+  }
+  function topSequence(bytes) {
+    const input = reader(bytes), seq = input.sequence();
+    input.end();
+    return seq;
+  }
+  function envelope(text) {
+    const body = /^-----BEGIN ENCRYPTED PRIVATE KEY-----\s+([A-Za-z0-9+/=\s]+)\s*-----END ENCRYPTED PRIVATE KEY-----$/.exec(text.trim());
+    require(body);
+    const encrypted = topSequence(decode(body[1].replace(/\s/g,'')));
+    const pbe = encrypted.sequence();
+    pbe.oid('2a864886f70d01050d');
+    const params = pbe.sequence(), kdf = params.sequence();
+    kdf.oid('2a864886f70d01050c');
+    const fields = kdf.sequence(), salt = fields.take(4);
+    require(salt.length === 16 && hex(fields.take(2)) === '0927c0');
+    if (fields.peek() === 2) require(hex(fields.take(2)) === '20');
+    const prf = fields.sequence();
+    prf.oid('2a864886f70d0209');
+    if (prf.peek() === 5) require(prf.take(5).length === 0);
+    prf.end(); fields.end(); kdf.end();
+    const cipher = params.sequence();
+    cipher.oid('60864801650304012a');
+    const iv = cipher.take(4);
+    cipher.end(); params.end(); pbe.end();
+    const payload = encrypted.take(4);
+    encrypted.end();
+    require(iv.length === 16 && payload.length > 0 && payload.length % 16 === 0);
+    return {salt,iv,payload};
+  }
+  function publicPart(plain) {
+    const info = topSequence(plain);
+    require(hex(info.take(2)) === '00');
+    const type = info.sequence();
+    type.oid('2a864886f70d010101');
+    require(type.take(5).length === 0);
+    type.end();
+    const rsa = topSequence(info.take(4));
+    info.end();
+    require(hex(rsa.take(2)) === '00');
+    const modulus = rsa.take(2);
+    require(modulus.length === 385 && modulus[0] === 0 && hex(rsa.take(2)) === '010001');
+    return modulus.subarray(1);
+  }
+  async function importPublisher(file,password) {
+    let plain;
+    try {
+      require(file && file.size > 0 && file.size <= 16384 && password.length > 0);
+      const {salt,iv,payload} = envelope(await file.text());
+      const base = await crypto.subtle.importKey('raw',password,'PBKDF2',false,['deriveKey']);
+      password.fill(0);
+      const aes = await crypto.subtle.deriveKey(
+        {name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,
+        {name:'AES-CBC',length:256},false,['decrypt']);
+      plain = new Uint8Array(await crypto.subtle.decrypt({name:'AES-CBC',iv},aes,payload));
+      require(await hash(publicPart(plain)) === identity.publisherKeySha256);
+      const key = await crypto.subtle.importKey('pkcs8',plain,algorithm,false,['sign']);
+      require(!key.extractable && key.algorithm.modulusLength === 3072 && hex(key.algorithm.publicExponent) === '010001');
+      return key;
+    } finally {
+      password.fill(0);
+      if (plain) plain.fill(0);
+    }
+  }
+  function message(text,error=false) {
+    $('status').textContent = text;
+    $('status').classList.toggle('error',error);
+  }
+  function render() {
+    const count = roles.filter(role => signatures[role]).length;
+    const complete = count === 2;
+    for (const id of ['key','pass','unlock']) $(id).disabled = !verifyKey || busy || !!signingKey || complete;
+    $('unlock').hidden = !!signingKey || complete;
+    $('lock').hidden = !signingKey && !complete && !busy;
+    $('lock').textContent = complete ? 'Clear approvals' : 'Lock and clear approvals';
+    for (const role of roles) {
+      const signed = !!signatures[role];
+      $(role).disabled = busy || !signingKey || signed;
+      $(role).textContent = signed ? 'Signed ✓' : 'Sign ' + role + ' list';
+      $(role).classList.toggle('done',signed);
+    }
+    $('progress').textContent = count + ' / 2';
+    $('receipt').classList.toggle('ready',complete);
+    $('confirm').disabled = !complete;
+  }
+  function clear(text) {
+    epoch++;
+    clearTimeout(timer);
+    signingKey = null;
+    busy = false;
+    signatures.player = signatures.server = null;
+    $('pass').value = $('key').value = '';
+    message(text);
+    render();
+  }
+  function current(id) {
+    if (epoch !== id || address !== location.href) return false;
+    if (signingKey && Date.now() >= deadline) {
+      clear('Time expired. Unlock again to sign both lists.');
+      return false;
+    }
+    return true;
+  }
+  $('lock').addEventListener('click',() => clear('Key locked and approvals cleared.'));
+  function invalidate() {
+    verifyKey = null;
+    clear('Page changed. Reload the approval page to verify the latest request.');
+    $('workspace').hidden = true;
+  }
+  addEventListener('hashchange',invalidate);
+  addEventListener('pagehide',invalidate);
+  addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+  document.addEventListener('visibilitychange',() => current(epoch));
+  $('unlock').addEventListener('click',async event => {
+    if (!event.isTrusted || address !== location.href || busy || !verifyKey || signingKey || $('unlock').disabled) return;
+    if (!$('key').files.length || !$('pass').value) {
+      message('Select your encrypted publisher.pem and enter its passphrase.',true);
+      return;
+    }
+    const id = ++epoch, file = $('key').files[0];
+    const password = new TextEncoder().encode($('pass').value);
+    $('pass').value = $('key').value = '';
+    busy = true;
+    render();
+    message('Checking the key on this device…');
+    try {
+      const key = await importPublisher(file,password);
+      if (!current(id)) return;
+      signingKey = key;
+      deadline = Date.now() + 300000;
+      timer = setTimeout(() => clear('Time expired. Unlock again to sign both lists.'),300000);
+      message('Key matches. Review each list, then approve it with its own Sign button.');
+    } catch {
+      if (current(id)) message('Could not unlock this publisher key. Check the encrypted file and passphrase.',true);
+    } finally {
+      if (id === epoch) { busy = false; render(); }
+    }
+  });
+  for (const role of roles) {
+    $(role).addEventListener('click',async event => {
+      const id = epoch;
+      if (!event.isTrusted || !current(id) || busy || !signingKey || signatures[role]) return;
+      busy = true;
+      render();
+      try {
+        const bytes = manifests[role];
+        require(await hash(bytes) === identity[role + 'Sha256']);
+        if (!current(id)) return;
+        const sig = new Uint8Array(await crypto.subtle.sign(algorithm,signingKey,bytes));
+        require(sig.length === 384 && await crypto.subtle.verify(algorithm,verifyKey,sig,bytes));
+        if (!current(id)) return;
+        signatures[role] = encode(sig);
+        if (signatures.player && signatures.server) {
+          signingKey = null;
+          clearTimeout(timer);
+          message('Both signatures verified. Key locked. Reconnect if needed, then continue to GitHub.');
+        } else message('Signature verified. Review the other list and sign it separately.');
+      } catch {
+        if (current(id)) clear('Signing failed. Key locked and approvals cleared.');
+      } finally {
+        if (id === epoch) { busy = false; render(); }
+      }
+    });
+  }
+  $('confirm').addEventListener('click',event => {
+    if (!event.isTrusted || address !== location.href || !signatures.player || !signatures.server || signingKey) return;
+    const url = new URL('https://github.com/7-Days-To-Die-Next-Gen/mods/issues/new');
+    url.searchParams.set('title','Approve ' + identity.version + ' for players and servers');
+    const body = [
+      'Publish ' + identity.candidate,
+      'source ' + identity.commit,
+      'files.sha256 ' + identity.filesSha256,
+      'player ' + signatures.player,
+      'server ' + signatures.server
+    ].join('\n');
+    url.searchParams.set('body',body);
+    require(url.href.length < 2000);
+    const link = document.createElement('a');
+    link.href = url.href;
+    link.rel = 'noopener noreferrer';
+    link.target = '_blank';
+    link.click();
+    message('As Avolicious, create the private issue without editing it to authorize publication. If no tab opened, allow pop-ups and try again.');
+  });
+
+  // Only public bytes may cross the network. The three URLs are fixed, never supplied by a request.
+  async function read(path, limit, optional=false) {
+    const response = await fetch(path, {
+      mode:'same-origin', credentials:'omit', cache:'no-store', redirect:'error',
+      referrerPolicy:'no-referrer', signal:AbortSignal.timeout(20000)
+    });
+    if (optional && response.status === 404) return null;
+    require(response.status === 200 && response.body);
+    const stream = response.body.getReader(), data = new Uint8Array(limit);
+    let used = 0;
+    try {
+      while (true) {
+        const {value,done} = await stream.read();
+        if (done) break;
+        require(used + value.length <= limit);
+        data.set(value,used);
+        used += value.length;
+      }
+    } finally {
+      await stream.cancel();
+    }
+    require(used > 0);
+    return data.subarray(0,used);
+  }
+
+  function seal() {
+    // Additional CSPs intersect. From here on even same-origin fetch is forbidden.
+    const policy = document.createElement('meta');
+    policy.httpEquiv = 'Content-Security-Policy';
+    policy.content = "connect-src 'none'";
+    document.head.appendChild(policy);
+  }
+
+  const utf8 = new TextDecoder('utf-8',{fatal:true});
+  const digest = s => typeof s === 'string' && /^[a-f0-9]{64}$/.test(s);
+  function release(info) {
+    require(Number.isInteger(info.sequence) && info.sequence > 0 && info.sequence <= 1000000);
+    require(typeof info.version === 'string' && /^(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8})){2}$/.test(info.version));
+    for (const role of roles) require(digest(info[role+'Sha256']));
+    return info.version.split('.').map(Number);
+  }
+  function header(info) {
+    return 'modsync-server-v1 avolicious survival ' + info.sequence + ' ' + info.version + ' 3.50.16';
+  }
+  function playerFile(bytes, info) {
+    const text = utf8.decode(bytes);
+    require(!text.includes('<!') && !text.includes('<?'));
+    const xml = new DOMParser().parseFromString(text,'application/xml').documentElement;
+    require(xml.tagName === 'release' && xml.getAttribute('schema') === '2' &&
+      xml.getAttribute('sequence') === String(info.sequence) &&
+      xml.getAttribute('publisher') === 'avolicious' && xml.getAttribute('profile') === 'survival');
+    return xml;
+  }
+  function describe(title, lead) {
+    $('title').textContent = title;
+    document.title = title + ' · Next Gen';
+    document.querySelector('.lead').textContent = lead;
+  }
+
+  async function init() {
+    require(location.origin === 'https://7-days-to-die-next-gen.github.io' && location.pathname === '/approve/' &&
+      !location.search && (!location.hash || digest(location.hash.slice(1))) &&
+      window === window.top && window.isSecureContext && crypto.subtle);
+    const raw = await read('/approve/current.json', 2700000, true);
+    if (!raw) {
+      seal();
+      describe('No pending release','This page is ready for the next update. You can bookmark it.');
+      $('integrity').textContent = 'No request';
+      message('Nothing to sign. No publisher file is needed.');
+      return;
+    }
+    require(!location.hash || await hash(raw) === location.hash.slice(1));
+    const job = JSON.parse(utf8.decode(raw));
+    require(job.schema === 1);
+    identity = Object.freeze(job.identity);
+    const previous = job.previous;
+    const from = release(previous), to = release(identity);
+    const changed = to.findIndex((n,i) => n !== from[i]);
+    require(changed >= 0 && to[changed] > from[changed] && identity.sequence > previous.sequence);
+    const tag = 'candidate-' + identity.version + '-s' + identity.sequence + '-';
+    require(typeof identity.candidate === 'string' && identity.candidate.startsWith(tag) &&
+      /^[1-9][0-9]{0,8}$/.test(identity.candidate.slice(tag.length)) &&
+      typeof identity.commit === 'string' && /^[a-f0-9]{40}$/.test(identity.commit) &&
+      digest(identity.filesSha256) && identity.publisherKeySha256 === publisherPin);
+    for (const note of [job.summary, job.warning]) {
+      require(typeof note === 'string' && note.length > 0 && note.length <= 1000 && !/[\x00-\x1f\u202a-\u202e\u2066-\u2069]/.test(note));
+    }
+    const pub = decode(job.modulus);
+    require(pub.length === 384 && await hash(pub) === publisherPin);
+    manifests = {player:decode(job.player), server:decode(job.server)};
+    for (const role of roles) {
+      const bytes = manifests[role], count = identity[role+'Count'];
+      require(bytes.length === identity[role+'Bytes'] && bytes.length <= 1000000 &&
+        Number.isInteger(count) && count >= (role === 'player' ? 2 : 3) && count <= 258 &&
+        await hash(bytes) === identity[role+'Sha256']);
+    }
+    const packages = Array.from(playerFile(manifests.player,identity).children);
+    require(packages.length === identity.playerCount &&
+      packages.every(p => p.tagName === 'package' && p.getAttribute('game') === '3.50.16') &&
+      packages.filter(p => p.getAttribute('id') === 'modsync').length === 1);
+    const lines = utf8.decode(manifests.server).split(/\r?\n/);
+    require(lines[0] === header(identity) && lines.filter(l => l.startsWith('mod ')).length === identity.serverCount &&
+      ['JoinPage','ModSync'].every(name => lines.filter(l => l.startsWith('mod '+name+' ')).length === 1));
+
+    const [player, server] = await Promise.all([read('/release.xml',1000000), read('/server.list',1000000)]);
+    seal();
+    if (await hash(player) === identity.playerSha256 && await hash(server) === identity.serverSha256) {
+      describe('Pack ' + identity.version + ' is live','This request is already complete.');
+      $('integrity').textContent = 'Already released';
+      message('Nothing to sign. Return here for the next update.');
+      return;
+    }
+    require(await hash(player) === previous.playerSha256 && await hash(server) === previous.serverSha256);
+    playerFile(player,previous);
+    require(utf8.decode(server).split(/\r?\n/,1)[0] === header(previous));
+    const key = await crypto.subtle.importKey('jwk',{kty:'RSA',e:'AQAB',alg:'RS256',ext:true,
+      n:job.modulus.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},algorithm,false,['verify']);
+    require(epoch === 0 && location.href === address);
+    describe('Approve pack ' + identity.version,'Review the changes and sign both lists on this device. Creating the private GitHub issue authorizes publication.');
+    $('live').textContent = previous.version;
+    $('sequence').textContent = identity.sequence;
+    $('short').textContent = identity.commit.slice(0,7);
+    for (const name of ['candidate','commit']) $(name).textContent = identity[name];
+    for (const name of ['summary','warning']) $(name).textContent = job[name];
+    verifyKey = key;
+    $('workspace').hidden = false;
+    $('playerCount').textContent = (identity.playerCount - 1) + ' mods + ModSync';
+    $('serverCount').textContent = (identity.serverCount - 2) + ' mods + ModSync + Join Page';
+    $('filesHash').textContent = identity.filesSha256;
+    $('fingerprint').textContent = identity.publisherKeySha256;
+    $('playerHash').textContent = identity.playerSha256;
+    $('serverHash').textContent = identity.serverSha256;
+    const show = (label,text) => {
+      $('list').hidden = false;
+      $('list').textContent = label + '\n\n' + text;
+      $('list').scrollTop = 0;
+      $('list').focus();
+    };
+    $('viewPlayer').disabled = $('viewServer').disabled = false;
+    $('viewPlayer').onclick = () => show('Player files',packages.map(p =>
+      p.getAttribute('notes') + '  ' + p.getAttribute('version') + '\n' +
+      Array.from(p.querySelectorAll('file'), f => f.getAttribute('name') + '\n' + f.getAttribute('sha256')).join('\n')
+    ).join('\n\n'));
+    $('viewServer').onclick = () => show('Server files',lines.join('\n'));
+    $('integrity').textContent = 'Both lists checked';
+    $('integrity').classList.add('ok');
+    message('Both file lists match the prepared candidate. No signatures yet.');
+    render();
+  }
+  init().catch(() => {
+    seal();
+    describe('Approval unavailable','The link, request or live release did not match. Reload the official approval page.');
+    verifyKey = null;
+    render();
+    $('integrity').textContent = 'Check failed';
+    message('Check failed. Use the official approval link in Edge or Chrome. Do not select a key here.',true);
+  });
+})();
+</script></body></html>
