@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.ico?v=0f18bb44" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/icon-180.png?v=e6ca7893">
 <link rel="preload" href="/assets/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=1c82ebbe">
+<link rel="stylesheet" href="/assets/site.css?v=ce65bf03">
 <script src="/assets/site.js?v=aaa0fdeb" defer></script><link rel="stylesheet" href="/assets/bench.css?v=e1a4c633">
 <script src="/assets/bench.js?v=19b6cc4c" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://7-days-to-die-next-gen.github.io/#site", "name": "7 Days to Die Next Gen", "url": "https://7-days-to-die-next-gen.github.io/", "inLanguage": ["en", "de"]}, {"@type": "WebPage", "@id": "https://7-days-to-die-next-gen.github.io/stats/", "url": "https://7-days-to-die-next-gen.github.io/stats/", "name": "Stats for nerds", "description": "Compare Vanilla with Next Gen, explore measured improvements and run a local CPU test.", "inLanguage": "en", "isPartOf": {"@id": "https://7-days-to-die-next-gen.github.io/#site"}}]}</script>
@@ -41,7 +41,7 @@
 <main id="content">
 <div class="build-hero"><div class="log-width">
 <div class="build-intro"><div>
-<p class="build-tag">Development build 0.2.16 · Collection 1</p>
+<p class="build-tag">Development build 0.2.17 · Collection 1</p>
 <h1>Stats for <span>nerds</span></h1>
 <p class="lead">What happens when a player joins mid-shot, a lift restarts or two people grab the same battery bank?</p>
 <a class="bench-link" href="#hordes">Horde tests</a> <a class="bench-link" href="#improvements">See improvements</a> <a class="bench-link" href="#self-test">Run self-test <span aria-hidden="true">↓</span></a>
@@ -53,13 +53,13 @@
 <path d="M0 26h41m7 0h18M0 36h12m7 0h32M0 46h27" stroke-width="3" opacity=".58"/>
 <path d="M77 36l10 10 21-24" stroke-width="5" stroke-linejoin="round"/>
 </g></svg></div></div>
-<dl class="build-metrics" id="pack-checks"><div><dt>Test projects passed</dt><dd>243</dd></div><div><dt>Multiplayer scenarios</dt><dd>20</dd></div><div><dt>Projects compiled</dt><dd>106</dd></div><div><dt>Server mods loaded in simulation</dt><dd>138</dd></div><div><dt>Client mods loaded in simulation</dt><dd>137</dd></div></dl>
+<dl class="build-metrics" id="pack-checks"><div><dt>Test projects passed</dt><dd>244</dd></div><div><dt>Multiplayer scenarios</dt><dd>20</dd></div><div><dt>Projects compiled</dt><dd>106</dd></div><div><dt>Server mods loaded in simulation</dt><dd>138</dd></div><div><dt>Client mods loaded in simulation</dt><dd>137</dd></div></dl>
 <dl class="build-times">
-<div><dt>Full pack rehearsal</dt><dd>3.2 min</dd></div>
-<div><dt>All test projects</dt><dd>4.6 min</dd></div><div><dt>Multiplayer with build</dt><dd>33.316 s</dd></div>
+<div><dt>Full pack rehearsal</dt><dd>2.2 min</dd></div>
+<div><dt>All test projects</dt><dd>4.7 min</dd></div><div><dt>Multiplayer with build</dt><dd>101.316 s</dd></div>
 </dl>
-<p class="build-files">Player files verified <strong>1,308</strong>
-<span>Full player download <strong>172.5 MiB</strong></span></p>
+<p class="build-files">Player files verified <strong>1,323</strong>
+<span>Full player download <strong>173.9 MiB</strong></span></p>
 </div></div>
 
 <section class="log-width bench" id="hordes" aria-labelledby="wave-title">
@@ -176,92 +176,92 @@
 <div class="run-heading"><div><h2 id="run-title">Multiplayer checks</h2>
 <p>Linux · V3.50 b16 · Clean build with cached dependencies</p></div>
 <div class="run-total"><span>Short run including build</span>
-<strong>33.316 s</strong></div></div>
+<strong>101.316 s</strong></div></div>
 <p class="run-guide">Open a step to see an example. Each bar shows the time for the whole step in this offline run.</p>
 <div class="run-timings"><details class="run-step" id="step-build">
 <summary><span>Build the test projects</span>
 <span class="time-track" aria-hidden="true"><i style="width:100.000%"></i></span>
-<time datetime="PT5.720S">5.720 s</time></summary>
+<time datetime="PT45.382S">45.382 s</time></summary>
 <p>We compiled the selected tests, Power Watch, Clan Fleet, Quest Care, Shared Access and Core Code from clean output folders. The dependencies were already cached.</p></details><details class="run-step" id="step-peers">
 <summary><span>Two clients, one host</span>
-<span class="time-track" aria-hidden="true"><i style="width:1.853%"></i></span>
-<time datetime="PT0.106S">106 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:0.643%"></i></span>
+<time datetime="PT0.292S">292 ms</time></summary>
 <p>Two client processes exchange settings packets with a simulated host. Only the admin can change loot. When the guest rejoins with sharing off, a late packet from the old connection must leave their pack status unknown.</p></details><details class="run-step" id="step-billiards">
 <summary><span>Billiards with packet loss</span>
-<span class="time-track" aria-hidden="true"><i style="width:39.143%"></i></span>
-<time datetime="PT2.239S">2.239 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:23.287%"></i></span>
+<time datetime="PT10.568S">10.568 s</time></summary>
 <p>Each unreliable packet has a one-in-four chance of being dropped. A spectator watches and another player joins while the balls are rolling. Everyone must agree on where the balls stop.</p></details><details class="run-step" id="step-race">
 <summary><span>Four seats and a spectator</span>
-<span class="time-track" aria-hidden="true"><i style="width:10.455%"></i></span>
-<time datetime="PT0.598S">598 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:1.990%"></i></span>
+<time datetime="PT0.903S">903 ms</time></summary>
 <p>Four people play Supply Race while a fifth watches. We simulate turn requests and check that a spectator cannot move another player’s cargo.</p></details><details class="run-step" id="step-sled">
 <summary><span>Changing sled riders</span>
-<span class="time-track" aria-hidden="true"><i style="width:1.923%"></i></span>
-<time datetime="PT0.110S">110 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:0.328%"></i></span>
+<time datetime="PT0.149S">149 ms</time></summary>
 <p>We give two simulated peers the same input. Only the one controlling the sled may push it. When the rider gets off, the brake must engage. This checks the controls without simulating the terrain physics of a real descent.</p></details><details class="run-step" id="step-pickup">
 <summary><span>Moving crates and battery banks</span>
-<span class="time-track" aria-hidden="true"><i style="width:2.448%"></i></span>
-<time datetime="PT0.140S">140 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:0.320%"></i></span>
+<time datetime="PT0.145S">145 ms</time></summary>
 <p>An ally and the owner both try to pick up the same battery bank. A single battery in the last slot blocks pickup. Once empty, the bank goes to exactly one player. We also try to move a crate just as an ally puts something in it. The crate and its contents must stay together.</p></details><details class="run-step" id="step-turns">
 <summary><span>Two people waiting at the forge</span>
-<span class="time-track" aria-hidden="true"><i style="width:14.808%"></i></span>
-<time datetime="PT0.847S">847 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:8.153%"></i></span>
+<time datetime="PT3.700S">3.700 s</time></summary>
 <p>Two visitors ask for a turn. The player at the forge gets one reminder. Both visitors hear when the station is free. A replaced forge or a new user must stop the notice.</p></details><details class="run-step" id="step-clans">
 <summary><span>Joining while the leader is offline</span>
-<span class="time-track" aria-hidden="true"><i style="width:6.976%"></i></span>
-<time datetime="PT0.399S">399 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:3.834%"></i></span>
+<time datetime="PT1.740S">1.740 s</time></summary>
 <p>A player accepts an invitation after the leader leaves. The new member can see who is online. A second acceptance and an expired invitation must both fail.</p></details><details class="run-step" id="step-drone">
 <summary><span>Supplies for a parked drone</span>
-<span class="time-track" aria-hidden="true"><i style="width:26.189%"></i></span>
-<time datetime="PT1.498S">1.498 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:8.041%"></i></span>
+<time datetime="PT3.649S">3.649 s</time></summary>
 <p>A repair drone takes 50 wood from the adjacent ME crate. We check that 20 reserved wood stay in place, that the drone leaves the steel alone and that the next check takes nothing.</p></details><details class="run-step" id="step-sleeper">
 <summary><span>Interrupted backpack transfer</span>
-<span class="time-track" aria-hidden="true"><i style="width:2.290%"></i></span>
-<time datetime="PT0.131S">131 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:1.130%"></i></span>
+<time datetime="PT0.513S">513 ms</time></summary>
 <p>A player moves items to or from a sleeping player's backpack. The connection drops or an old save arrives late. The transfer must count once and leave unrelated items alone.</p></details><details class="run-step" id="step-pings">
 <summary><span>Who gets the map ping?</span>
-<span class="time-track" aria-hidden="true"><i style="width:1.346%"></i></span>
-<time datetime="PT0.077S">77 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:0.610%"></i></span>
+<time datetime="PT0.277S">277 ms</time></summary>
 <p>Nearby party members and confirmed allies should receive the marker. Strangers, unanswered ally requests and players who are leaving must stay off the recipient list.</p></details><details class="run-step" id="step-power">
 <summary><span>Rewiring a busy base</span>
-<span class="time-track" aria-hidden="true"><i style="width:3.584%"></i></span>
-<time datetime="PT0.205S">205 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:1.448%"></i></span>
+<time datetime="PT0.657S">657 ms</time></summary>
 <p>Power Watch waits while a chunk unloads or a device is in use. When ten connections need repair, it fixes up to eight in one pass and finishes the rest without sending the first updates twice.</p></details><details class="run-step" id="step-wind">
 <summary><span>Two turbines, one battery bank</span>
-<span class="time-track" aria-hidden="true"><i style="width:1.399%"></i></span>
-<time datetime="PT0.080S">80 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:0.227%"></i></span>
+<time datetime="PT0.103S">103 ms</time></summary>
 <p>Two turbines each deliver 150 W. Their switch uses 1 W, leaving 299 W for the bank. Switching off the second feed must return the first turbine to its own output.</p></details><details class="run-step" id="step-lifts">
 <summary><span>A truck in the lift doorway</span>
-<span class="time-track" aria-hidden="true"><i style="width:3.654%"></i></span>
-<time datetime="PT0.209S">209 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:0.974%"></i></span>
+<time datetime="PT0.442S">442 ms</time></summary>
 <p>A truck is still in the save when the lift gets a call. The platform must wait until the truck loads, then bring it to the correct floor. In a second test, the gate must wait while a vehicle blocks the entrance. The next trip should succeed once the doorway is clear.</p></details><details class="run-step" id="step-voice">
 <summary><span>Switching voice channels</span>
-<span class="time-track" aria-hidden="true"><i style="width:25.420%"></i></span>
-<time datetime="PT1.454S">1.454 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:3.805%"></i></span>
+<time datetime="PT1.727S">1.727 s</time></summary>
 <p>A synthetic microphone feeds a partial word into party chat. Releasing the key or switching to nearby chat must never send those samples to other listeners.</p></details><details class="run-step" id="step-feedback">
 <summary><span>Server totals without private messages</span>
-<span class="time-track" aria-hidden="true"><i style="width:14.441%"></i></span>
-<time datetime="PT0.826S">826 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:2.946%"></i></span>
+<time datetime="PT1.337S">1.337 s</time></summary>
 <p>A guest who sent no reports asks for the list. Only four counts should reach them. We also check a reopened issue and what happens when the oldest report leaves a full history.</p></details><details class="run-step" id="step-vehicle">
 <summary><span>Sharing XP across two vehicles</span>
-<span class="time-track" aria-hidden="true"><i style="width:68.007%"></i></span>
-<time datetime="PT3.890S">3.890 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:7.739%"></i></span>
+<time datetime="PT3.512S">3.512 s</time></summary>
 <p>A car crosses the 58 m sharing limit in both directions. We compare XP for the driver, the passenger and a teammate on foot before and after the server moves the car. Vehicle kills and shots should reach the same people. At 200 m a second driver also earns XP.</p></details><details class="run-step" id="step-station">
 <summary><span>Two players at a busy workbench</span>
-<span class="time-track" aria-hidden="true"><i style="width:76.871%"></i></span>
-<time datetime="PT4.397S">4.397 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:17.934%"></i></span>
+<time datetime="PT8.139S">8.139 s</time></summary>
 <p>The local queue looks empty. The open window shows four batches of boards and two of nails. A second player must see these counts without changing either order or taking over the window. When the visitor requests cancellation, only the person at the station can return the ingredients. If the queue shifts, even an identical replacement must lose the marker.</p></details><details class="run-step" id="step-banks">
 <summary><span>The last battery and a full crate</span>
-<span class="time-track" aria-hidden="true"><i style="width:57.727%"></i></span>
-<time datetime="PT3.302S">3.302 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:12.818%"></i></span>
+<time datetime="PT5.817S">5.817 s</time></summary>
 <p>We trace six different batteries to the point where the game requests a loot bag. We remove them one by one. Only the empty bank can move. Removing a full crate must request its contents exactly once. We also craft an industrial bank with six loose batteries in the backpack. All six must keep their quality and wear. The actual bags still need a game client.</p></details><details class="run-step" id="step-jobs">
 <summary><span>A different trader on the way home</span>
-<span class="time-track" aria-hidden="true"><i style="width:63.951%"></i></span>
-<time datetime="PT3.658S">3.658 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:13.199%"></i></span>
+<time datetime="PT5.990S">5.990 s</time></summary>
 <p>We take a completed building job to a second shop and check which reward dialog the game selects. A shared copy and a special delivery must keep their original destination. This test stops before payout.</p></details><details class="run-step" id="step-wires">
 <summary><span>Two copies of a power link</span>
-<span class="time-track" aria-hidden="true"><i style="width:59.668%"></i></span>
-<time datetime="PT3.413S">3.413 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:13.737%"></i></span>
+<time datetime="PT6.234S">6.234 s</time></summary>
 <p>The game's b16 code writes and reads the wiring data. Two simulated copies of the device must agree on the link. This checks the saved connection. Drawing the wire still needs a game client.</p></details></div>
 <aside class="run-scope" id="scope"><h3>What the numbers cover</h3>
 <p>File checks compare the player pack byte for byte with the rehearsal download. A routine update can be smaller. The project count includes generators and the tools we use to rehearse an update. We simulated loading the full pack on both server and client. The three longer runs can overlap. The bars show a separate short run on the same machine. Other tests can run at the same time and affect the timings.</p>
