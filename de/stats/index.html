@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Statistiken für Nerds | 7 Days to Die Next Gen</title>
-<meta name="description" content="Was wir für 7 Days to Die Next Gen kompiliert und getestet haben. Mit Laufzeiten und Mehrspieler-Szenarien.">
+<meta name="description" content="Vergleiche Vanilla und Next Gen auf deinem PC. Entdecke Ladezeiten, CPU-Last, Framezeiten und Mehrspieler-Tests.">
 <link rel="canonical" href="https://7-days-to-die-next-gen.github.io/de/stats/">
 <link rel="alternate" hreflang="en" href="https://7-days-to-die-next-gen.github.io/stats/">
 <link rel="alternate" hreflang="de" href="https://7-days-to-die-next-gen.github.io/de/stats/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="7 Days to Die Next Gen">
 <meta property="og:title" content="Statistiken für Nerds | 7 Days to Die Next Gen">
-<meta property="og:description" content="Was wir für 7 Days to Die Next Gen kompiliert und getestet haben. Mit Laufzeiten und Mehrspieler-Szenarien.">
+<meta property="og:description" content="Vergleiche Vanilla und Next Gen auf deinem PC. Entdecke Ladezeiten, CPU-Last, Framezeiten und Mehrspieler-Tests.">
 <meta property="og:url" content="https://7-days-to-die-next-gen.github.io/de/stats/">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
@@ -27,8 +27,9 @@
 <link rel="apple-touch-icon" href="/assets/icon-180.png?v=e6ca7893">
 <link rel="preload" href="/assets/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=1c82ebbe">
-<script src="/assets/site.js?v=aaa0fdeb" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://7-days-to-die-next-gen.github.io/#site", "name": "7 Days to Die Next Gen", "url": "https://7-days-to-die-next-gen.github.io/", "inLanguage": ["en", "de"]}, {"@type": "WebPage", "@id": "https://7-days-to-die-next-gen.github.io/de/stats/", "url": "https://7-days-to-die-next-gen.github.io/de/stats/", "name": "Statistiken für Nerds", "description": "Was wir für 7 Days to Die Next Gen kompiliert und getestet haben. Mit Laufzeiten und Mehrspieler-Szenarien.", "inLanguage": "de", "isPartOf": {"@id": "https://7-days-to-die-next-gen.github.io/#site"}}]}</script>
+<script src="/assets/site.js?v=aaa0fdeb" defer></script><link rel="stylesheet" href="/assets/bench.css?v=5648924f">
+<script src="/assets/bench.js?v=78930832" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://7-days-to-die-next-gen.github.io/#site", "name": "7 Days to Die Next Gen", "url": "https://7-days-to-die-next-gen.github.io/", "inLanguage": ["en", "de"]}, {"@type": "WebPage", "@id": "https://7-days-to-die-next-gen.github.io/de/stats/", "url": "https://7-days-to-die-next-gen.github.io/de/stats/", "name": "Statistiken für Nerds", "description": "Vergleiche Vanilla und Next Gen auf deinem PC. Entdecke Ladezeiten, CPU-Last, Framezeiten und Mehrspieler-Tests.", "inLanguage": "de", "isPartOf": {"@id": "https://7-days-to-die-next-gen.github.io/#site"}}]}</script>
 </head><body>
 <a class="skip" href="#content">Zum Inhalt springen</a>
 <aside class="offer" aria-label="English" lang="en" hidden><a href="/stats/" hreflang="en">This page is also available in English.</a><button type="button">Close</button></aside>
@@ -43,6 +44,7 @@
 <p class="build-tag">Entwicklungsstand 0.2.12 · Sammlung 10</p>
 <h1>Statistiken für <span>Nerds</span></h1>
 <p class="lead">Was passiert, wenn jemand mitten im Billardstoß beitritt, ein Aufzug neu startet oder zwei Spieler dieselbe Batteriebank aufheben?</p>
+<a class="bench-link" href="#self-test">Meinen PC testen <span aria-hidden="true">↓</span></a>
 </div>
 <div class="build-art" aria-hidden="true"><img src="/assets/items/iaHomeComputer.webp?v=6d427e45" width="240" height="240" alt="">
 <svg viewBox="0 0 320 320" fill="none" stroke="currentColor" stroke-linecap="round">
@@ -60,6 +62,84 @@
 <p class="build-files">Geprüfte Spielerdateien <strong>1.307</strong>
 <span>Vollständiger Download für Spieler <strong>172,1 MiB</strong></span></p>
 </div></div>
+
+<section id="self-test" class="log-width bench" aria-labelledby="bench-title" data-worker="/assets/measure.js?v=2854f3ff">
+<div class="bench-heading"><div><p class="bench-kicker">Selbsttest für Spieler</p>
+<h2 id="bench-title">Vanilla <span>vs.</span> Next Gen</h2></div>
+<span class="bench-local"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Nur in diesem Tab</span></div>
+<p class="bench-lead">Wie läuft das Paket auf deinem PC? Teste eine Version für sich oder vergleiche zwei Durchläufe. Deine Dateien bleiben auf deinem Gerät.</p>
+<details class="bench-help"><summary>So vergleichst du beide Versionen</summary>
+<ol>
+<li><strong>Gleiche Bedingungen</strong>
+Für Vanilla ein sauberes Profil ohne ModSync nutzen. Gleicher PC, b16-Build, Grafik, Weg, Wetter und Gegnerzahl. Beide Versionen einmal warmlaufen lassen. Nutze getrennte Testwelten mit derselben Karte. Öffne nie einen modifizierten Spielstand in Vanilla.</li>
+<li><strong>Starten und laden</strong>
+Spiel starten und eine lokale Welt laden. Im Launcher unter Werkzeuge den Protokollordner öffnen und die neueste output_log-Datei wählen. Wir messen von der Versionszeile bis zur ersten UI-Initialisierung und von createWorld bis zum Abschluss. Die Stoppuhr erfasst die gesamte Wartezeit.</li>
+<li><strong>Frames aufnehmen</strong>
+In einer lokalen Testwelt die Konsole öffnen und <code>pp start 60</code> eingeben, eine Minute spielen und dann <code>pp stop</code> eingeben. Die originale <code>perf_raw_…csv</code> im angezeigten Ordner auswählen. Mindestens 100 Frames aufnehmen.</li>
+<li><strong>CPU ablesen</strong>
+Der Browser sieht die CPU-Last des Spiels nicht. Lies im Task-Manager den Anteil des Spielprozesses an der gesamten CPU ab. Trage einen Wert oder mehrere in gleichen Abständen mit Leerzeichen ein. Unter Linux Prozentwerte pro Kern durch die Zahl der logischen CPUs teilen.</li>
+</ol></details>
+<noscript>Aktiviere JavaScript für den lokalen Vergleich. Anleitung und Testergebnisse sind auch ohne JavaScript lesbar.</noscript>
+<div id="bench-tools" hidden>
+<div class="bench-pair"><fieldset class="bench-track" id="vanilla">
+<legend>Vanilla</legend>
+<div class="bench-head"><span class="bench-chip">Vanilla</span>
+<button type="button" class="bench-clear" hidden>Leeren</button></div>
+<label class="bench-drop">
+<input type="file" accept=".txt,.log,.csv" multiple aria-label="Vanilla · Spieldateien auswählen">
+<svg viewBox="0 0 24 24" class="glyph" aria-hidden="true"><path d="M3 19V5h7l3 3h8v11z M12 10v6m-3-3 3 3 3-3"/></svg>
+<span><b>Dateien wählen oder ablegen</b>
+<small>Spielprotokoll oder Frame-CSV</small></span></label>
+<p class="bench-status" role="status"></p>
+<label class="bench-field"><span>Spiel-CPU</span>
+<span><input inputmode="text" data-value="cpu" autocomplete="off" maxlength="64"
+placeholder="24 26 25" aria-label="Vanilla · Spiel-CPU" spellcheck="false"><b>%</b></span></label>
+<details class="bench-manual"><summary>Selbst stoppen</summary>
+<p>Vom Spielstart bis zum Hauptmenü stoppen. Dann separat vom Klick auf Start bis zur ersten Bewegung messen. Oder direkt Sekunden eintragen.</p>
+<label class="bench-field"><span>Start bis Menü</span>
+<span><input inputmode="decimal" data-value="menu" autocomplete="off" maxlength="64"
+placeholder="–" aria-label="Vanilla · Start bis Menü" spellcheck="false"><b>s</b></span></label>
+<label class="bench-field"><span>Laden bis Spiel</span>
+<span><input inputmode="decimal" data-value="play" autocomplete="off" maxlength="64"
+placeholder="–" aria-label="Vanilla · Laden bis Spiel" spellcheck="false"><b>s</b></span></label>
+</details><p class="bench-error" role="alert"></p></fieldset><fieldset class="bench-track" id="next-gen">
+<legend>Next Gen</legend>
+<div class="bench-head"><span class="bench-chip">Next Gen</span>
+<button type="button" class="bench-clear" hidden>Leeren</button></div>
+<label class="bench-drop">
+<input type="file" accept=".txt,.log,.csv" multiple aria-label="Next Gen · Spieldateien auswählen">
+<svg viewBox="0 0 24 24" class="glyph" aria-hidden="true"><path d="M3 19V5h7l3 3h8v11z M12 10v6m-3-3 3 3 3-3"/></svg>
+<span><b>Dateien wählen oder ablegen</b>
+<small>Spielprotokoll oder Frame-CSV</small></span></label>
+<p class="bench-status" role="status"></p>
+<label class="bench-field"><span>Spiel-CPU</span>
+<span><input inputmode="text" data-value="cpu" autocomplete="off" maxlength="64"
+placeholder="24 26 25" aria-label="Next Gen · Spiel-CPU" spellcheck="false"><b>%</b></span></label>
+<details class="bench-manual"><summary>Selbst stoppen</summary>
+<p>Vom Spielstart bis zum Hauptmenü stoppen. Dann separat vom Klick auf Start bis zur ersten Bewegung messen. Oder direkt Sekunden eintragen.</p>
+<label class="bench-field"><span>Start bis Menü</span>
+<span><input inputmode="decimal" data-value="menu" autocomplete="off" maxlength="64"
+placeholder="–" aria-label="Next Gen · Start bis Menü" spellcheck="false"><b>s</b></span></label>
+<label class="bench-field"><span>Laden bis Spiel</span>
+<span><input inputmode="decimal" data-value="play" autocomplete="off" maxlength="64"
+placeholder="–" aria-label="Next Gen · Laden bis Spiel" spellcheck="false"><b>s</b></span></label>
+</details><p class="bench-error" role="alert"></p></fieldset></div>
+<p class="bench-note">Pro Seite ein b16-Protokoll und optional eine Profiler-CSV, jeweils bis 32 MiB. Für den CPU-Mittelwert Messwerte durch Leerzeichen trennen.</p>
+<div id="bench-result" hidden>
+<div class="bench-result-head"><h3>Deine Ergebnisse</h3><button type="button" id="bench-reset">Beide zurücksetzen</button></div>
+<p id="bench-verdict" role="status"></p>
+<div class="pacing" hidden>
+<div class="bench-result-head"><h3>Bildfluss</h3>
+<label>Ziel <select id="target-fps">
+<option value="30">30 FPS</option><option value="60" selected>60 FPS</option><option value="90">90 FPS</option><option value="120">120 FPS</option><option value="144">144 FPS</option><option value="165">165 FPS</option><option value="240">240 FPS</option>
+</select></label></div>
+<p class="pace-limit"></p>
+<div class="pace-traces"></div>
+<p>Jeder Balken zeigt den langsamsten Frame einer von 48 aufeinanderfolgenden Gruppen. Orange Balken überschreiten die Ziellinie. Beide Diagramme nutzen dieselbe Höhenskala.</p>
+</div>
+<table><thead><tr><th scope="col">Messwert</th><th scope="col">Vanilla</th><th scope="col">Next Gen</th><th scope="col">Änderung</th></tr></thead><tbody></tbody></table>
+<p id="bench-caution" role="status"></p><p class="bench-note">Änderung bedeutet Next Gen minus Vanilla. Jedes Balkenpaar hat seine eigene Skala. Kürzere Zeiten bedeuten weniger Warten. Bei niedrigerem p95 sind 95 % der Frames früher fertig. CPU-Last und Anteil langsamer Frames ändern sich in Prozentpunkten.</p>
+</div></div></section>
 <section class="log-width build-run" id="multiplayer" aria-labelledby="run-title">
 <div class="run-heading"><div><h2 id="run-title">Mehrspieler-Tests</h2>
 <p>Linux · V3.50 b16 · Frischer Build mit Abhängigkeiten aus dem Cache</p></div>
