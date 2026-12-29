@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.ico?v=0f18bb44" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/icon-180.png?v=e6ca7893">
 <link rel="preload" href="/assets/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=1c82ebbe">
+<link rel="stylesheet" href="/assets/site.css?v=ce65bf03">
 <script src="/assets/site.js?v=aaa0fdeb" defer></script><link rel="stylesheet" href="/assets/bench.css?v=e1a4c633">
 <script src="/assets/bench.js?v=19b6cc4c" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://7-days-to-die-next-gen.github.io/#site", "name": "7 Days to Die Next Gen", "url": "https://7-days-to-die-next-gen.github.io/", "inLanguage": ["en", "de"]}, {"@type": "WebPage", "@id": "https://7-days-to-die-next-gen.github.io/de/stats/", "url": "https://7-days-to-die-next-gen.github.io/de/stats/", "name": "Statistiken für Nerds", "description": "Vergleiche Vanilla mit Next Gen, entdecke gemessene Verbesserungen und teste deine CPU.", "inLanguage": "de", "isPartOf": {"@id": "https://7-days-to-die-next-gen.github.io/#site"}}]}</script>
@@ -41,7 +41,7 @@
 <main id="content">
 <div class="build-hero"><div class="log-width">
 <div class="build-intro"><div>
-<p class="build-tag">Entwicklungsstand 0.2.16 · Sammlung 1</p>
+<p class="build-tag">Entwicklungsstand 0.2.17 · Sammlung 1</p>
 <h1>Statistiken für <span>Nerds</span></h1>
 <p class="lead">Was passiert, wenn jemand mitten im Billardstoß beitritt, ein Aufzug neu startet oder zwei Spieler dieselbe Batteriebank aufheben?</p>
 <a class="bench-link" href="#hordes">Hordentests</a> <a class="bench-link" href="#improvements">Verbesserungen ansehen</a> <a class="bench-link" href="#self-test">Selbsttest <span aria-hidden="true">↓</span></a>
@@ -53,13 +53,13 @@
 <path d="M0 26h41m7 0h18M0 36h12m7 0h32M0 46h27" stroke-width="3" opacity=".58"/>
 <path d="M77 36l10 10 21-24" stroke-width="5" stroke-linejoin="round"/>
 </g></svg></div></div>
-<dl class="build-metrics" id="pack-checks"><div><dt>Testprojekte bestanden</dt><dd>243</dd></div><div><dt>Mehrspieler-Szenarien</dt><dd>20</dd></div><div><dt>Projekte kompiliert</dt><dd>106</dd></div><div><dt>Server-Mods im Ladetest</dt><dd>138</dd></div><div><dt>Client-Mods im Ladetest</dt><dd>137</dd></div></dl>
+<dl class="build-metrics" id="pack-checks"><div><dt>Testprojekte bestanden</dt><dd>244</dd></div><div><dt>Mehrspieler-Szenarien</dt><dd>20</dd></div><div><dt>Projekte kompiliert</dt><dd>106</dd></div><div><dt>Server-Mods im Ladetest</dt><dd>138</dd></div><div><dt>Client-Mods im Ladetest</dt><dd>137</dd></div></dl>
 <dl class="build-times">
-<div><dt>Paket und Update-Probe</dt><dd>3,2 min</dd></div>
-<div><dt>Alle Testprojekte</dt><dd>4,6 min</dd></div><div><dt>Mehrspieler mit Build</dt><dd>33,316 s</dd></div>
+<div><dt>Paket und Update-Probe</dt><dd>2,2 min</dd></div>
+<div><dt>Alle Testprojekte</dt><dd>4,7 min</dd></div><div><dt>Mehrspieler mit Build</dt><dd>101,316 s</dd></div>
 </dl>
-<p class="build-files">Geprüfte Spielerdateien <strong>1.308</strong>
-<span>Vollständiger Download für Spieler <strong>172,5 MiB</strong></span></p>
+<p class="build-files">Geprüfte Spielerdateien <strong>1.323</strong>
+<span>Vollständiger Download für Spieler <strong>173,9 MiB</strong></span></p>
 </div></div>
 
 <section class="log-width bench" id="hordes" aria-labelledby="wave-title">
@@ -176,92 +176,92 @@
 <div class="run-heading"><div><h2 id="run-title">Mehrspieler-Tests</h2>
 <p>Linux · V3.50 b16 · Frischer Build mit Abhängigkeiten aus dem Cache</p></div>
 <div class="run-total"><span>Kurztest mit Kompilierung</span>
-<strong>33,316 s</strong></div></div>
+<strong>101,316 s</strong></div></div>
 <p class="run-guide">Öffne einen Schritt für ein Beispiel. Jeder Balken zeigt die Dauer des gesamten Schritts in diesem Offline-Test.</p>
 <div class="run-timings"><details class="run-step" id="step-build">
 <summary><span>Testprojekte kompilieren</span>
 <span class="time-track" aria-hidden="true"><i style="width:100.000%"></i></span>
-<time datetime="PT5.720S">5,720 s</time></summary>
+<time datetime="PT45.382S">45,382 s</time></summary>
 <p>Wir haben die ausgewählten Tests, Power Watch, Clan Fleet, Quest Care, Shared Access und Core Code in leeren Ausgabeordnern kompiliert. Die Abhängigkeiten lagen bereits im Cache.</p></details><details class="run-step" id="step-peers">
 <summary><span>Zwei Clients, ein Host</span>
-<span class="time-track" aria-hidden="true"><i style="width:1.853%"></i></span>
-<time datetime="PT0.106S">106 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:0.643%"></i></span>
+<time datetime="PT0.292S">292 ms</time></summary>
 <p>Zwei Client-Prozesse tauschen Einstellungen mit einem simulierten Host aus. Nur der Admin darf die Beutemenge ändern. Der Gast tritt ohne Freigabe erneut bei. Auch nach einer verspäteten Meldung der alten Verbindung muss sein Paketstatus unbekannt bleiben.</p></details><details class="run-step" id="step-billiards">
 <summary><span>Billard mit Paketverlust</span>
-<span class="time-track" aria-hidden="true"><i style="width:39.143%"></i></span>
-<time datetime="PT2.239S">2,239 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:23.287%"></i></span>
+<time datetime="PT10.568S">10,568 s</time></summary>
 <p>Jedes ungesicherte Paket geht mit 25 Prozent Wahrscheinlichkeit verloren. Einer schaut zu, ein weiterer Spieler tritt während des Stoßes bei. Am Ende müssen die Kugeln für alle gleich liegen.</p></details><details class="run-step" id="step-race">
 <summary><span>Vier Plätze und ein Zuschauer</span>
-<span class="time-track" aria-hidden="true"><i style="width:10.455%"></i></span>
-<time datetime="PT0.598S">598 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:1.990%"></i></span>
+<time datetime="PT0.903S">903 ms</time></summary>
 <p>Vier Personen spielen Nachschubrennen, eine fünfte schaut zu. Wir prüfen anhand der Spielzüge, dass Zuschauer keine fremde Ladung bewegen können.</p></details><details class="run-step" id="step-sled">
 <summary><span>Fahrerwechsel beim Schlitten</span>
-<span class="time-track" aria-hidden="true"><i style="width:1.923%"></i></span>
-<time datetime="PT0.110S">110 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:0.328%"></i></span>
+<time datetime="PT0.149S">149 ms</time></summary>
 <p>Zwei simulierte Geräte erhalten dieselbe Eingabe. Nur das Gerät, das den Schlitten steuert, darf ihn anschieben. Steigt der Fahrer ab, muss die Bremse greifen. Die Bodenphysik einer echten Abfahrt steht noch aus.</p></details><details class="run-step" id="step-pickup">
 <summary><span>Kisten und Batteriebänke versetzen</span>
-<span class="time-track" aria-hidden="true"><i style="width:2.448%"></i></span>
-<time datetime="PT0.140S">140 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:0.320%"></i></span>
+<time datetime="PT0.145S">145 ms</time></summary>
 <p>Ein Verbündeter und der Besitzer wollen dieselbe Batteriebank aufheben. Eine einzige Batterie im letzten Platz verhindert das. Ist die Bank leer, erhält sie genau einer von beiden. Legt ein Verbündeter kurz vor dem Einpacken etwas in eine Kiste, muss die Kiste mit ihrem Inhalt stehen bleiben.</p></details><details class="run-step" id="step-turns">
 <summary><span>Zwei Spieler warten an der Schmiede</span>
-<span class="time-track" aria-hidden="true"><i style="width:14.808%"></i></span>
-<time datetime="PT0.847S">847 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:8.153%"></i></span>
+<time datetime="PT3.700S">3,700 s</time></summary>
 <p>Zwei Spieler möchten an die Schmiede. Wer gerade schmiedet, bekommt nur einen Hinweis. Beide erfahren, wenn die Schmiede frei ist. Wurde sie ersetzt oder schon wieder belegt, bleibt der Hinweis aus.</p></details><details class="run-step" id="step-clans">
 <summary><span>Beitritt bei abwesender Clanleitung</span>
-<span class="time-track" aria-hidden="true"><i style="width:6.976%"></i></span>
-<time datetime="PT0.399S">399 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:3.834%"></i></span>
+<time datetime="PT1.740S">1,740 s</time></summary>
 <p>Ein Spieler nimmt eine Einladung an, nachdem die Clanleitung das Spiel verlassen hat. Das neue Mitglied sieht, wer online ist. Eine zweite Annahme und eine abgelaufene Einladung müssen scheitern.</p></details><details class="run-step" id="step-drone">
 <summary><span>Nachschub für eine geparkte Drohne</span>
-<span class="time-track" aria-hidden="true"><i style="width:26.189%"></i></span>
-<time datetime="PT1.498S">1,498 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:8.041%"></i></span>
+<time datetime="PT3.649S">3,649 s</time></summary>
 <p>Eine Wartungsdrohne holt 50 Holz aus der ME-Kiste daneben. Wir prüfen, dass 20 Einheiten Holz im gesperrten Fach und der Stahl in der Kiste bleiben und die Drohne beim nächsten Durchlauf nichts mehr nimmt.</p></details><details class="run-step" id="step-sleeper">
 <summary><span>Unterbrochener Rucksacktausch</span>
-<span class="time-track" aria-hidden="true"><i style="width:2.290%"></i></span>
-<time datetime="PT0.131S">131 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:1.130%"></i></span>
+<time datetime="PT0.513S">513 ms</time></summary>
 <p>Ein Spieler legt Gegenstände in den Rucksack eines Schlafenden oder nimmt sie heraus. Die Verbindung bricht ab oder ein älterer Speicherstand trifft verspätet ein. Der Tausch darf nur einmal zählen und andere Gegenstände müssen erhalten bleiben.</p></details><details class="run-step" id="step-pings">
 <summary><span>Wer sieht die Markierung?</span>
-<span class="time-track" aria-hidden="true"><i style="width:1.346%"></i></span>
-<time datetime="PT0.077S">77 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:0.610%"></i></span>
+<time datetime="PT0.277S">277 ms</time></summary>
 <p>Gruppenmitglieder und bestätigte Verbündete in der Nähe sollen die Markierung sehen. Fremde, Spieler mit offener Anfrage und Spieler, die gerade gehen, dürfen sie nicht erhalten.</p></details><details class="run-step" id="step-power">
 <summary><span>Neu verkabeln unter Last</span>
-<span class="time-track" aria-hidden="true"><i style="width:3.584%"></i></span>
-<time datetime="PT0.205S">205 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:1.448%"></i></span>
+<time datetime="PT0.657S">657 ms</time></summary>
 <p>Power Watch wartet, solange ein Gebiet entladen oder ein Gerät benutzt wird. Bei zehn fehlerhaften Verbindungen repariert es bis zu acht pro Durchlauf. Im nächsten Durchlauf darf es die ersten Meldungen nicht erneut senden.</p></details><details class="run-step" id="step-wind">
 <summary><span>Zwei Windräder, eine Batteriebank</span>
-<span class="time-track" aria-hidden="true"><i style="width:1.399%"></i></span>
-<time datetime="PT0.080S">80 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:0.227%"></i></span>
+<time datetime="PT0.103S">103 ms</time></summary>
 <p>Zwei Windräder liefern je 150 W. Der Schalter braucht 1 W. Für die Bank bleiben 299 W. Nach dem Abschalten der zweiten Leitung darf nur noch das erste Windrad zur Bank beitragen.</p></details><details class="run-step" id="step-lifts">
 <summary><span>Ein Lkw im Aufzugseingang</span>
-<span class="time-track" aria-hidden="true"><i style="width:3.654%"></i></span>
-<time datetime="PT0.209S">209 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:0.974%"></i></span>
+<time datetime="PT0.442S">442 ms</time></summary>
 <p>Beim Ruf des Aufzugs steht der Lkw noch im Spielstand. Die Plattform muss warten, bis der Lkw geladen ist, und ihn ins richtige Stockwerk bringen. In einem zweiten Test darf sich das Gitter nicht schließen, solange ein Fahrzeug den Eingang blockiert. Sobald der Weg frei ist, muss die nächste Fahrt klappen.</p></details><details class="run-step" id="step-voice">
 <summary><span>Sprachkanal wechseln</span>
-<span class="time-track" aria-hidden="true"><i style="width:25.420%"></i></span>
-<time datetime="PT1.454S">1,454 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:3.805%"></i></span>
+<time datetime="PT1.727S">1,727 s</time></summary>
 <p>Ein simuliertes Mikrofon liefert den Anfang eines Wortes für den Gruppenchat. Beim Loslassen der Taste oder beim Wechsel in den Sprachchat der Umgebung dürfen diese Tondaten keine anderen Zuhörer erreichen.</p></details><details class="run-step" id="step-feedback">
 <summary><span>Serverzahlen ohne private Meldungen</span>
-<span class="time-track" aria-hidden="true"><i style="width:14.441%"></i></span>
-<time datetime="PT0.826S">826 ms</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:2.946%"></i></span>
+<time datetime="PT1.337S">1,337 s</time></summary>
 <p>Ein Gast ohne eigene Meldungen öffnet die Liste. Er darf nur vier Zahlen empfangen. Wir prüfen auch eine wieder geöffnete Meldung und eine volle Liste, aus der die älteste erledigte Meldung verschwindet.</p></details><details class="run-step" id="step-vehicle">
 <summary><span>Geteilte EP in zwei Fahrzeugen</span>
-<span class="time-track" aria-hidden="true"><i style="width:68.007%"></i></span>
-<time datetime="PT3.890S">3,890 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:7.739%"></i></span>
+<time datetime="PT3.512S">3,512 s</time></summary>
 <p>Ein Auto überquert die Grenze von 58 m in beide Richtungen. Wir vergleichen die EP für Fahrer, Mitfahrer und ein Gruppenmitglied zu Fuß vor und nach dem Positionswechsel. Bei einem Treffer mit dem Auto und einem Schuss sollen dieselben Spieler EP erhalten. Bei 200 m Reichweite bekommt auch ein zweiter Fahrer EP.</p></details><details class="run-step" id="step-station">
 <summary><span>Zwei Spieler an einer belegten Werkbank</span>
-<span class="time-track" aria-hidden="true"><i style="width:76.871%"></i></span>
-<time datetime="PT4.397S">4,397 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:17.934%"></i></span>
+<time datetime="PT8.139S">8,139 s</time></summary>
 <p>Die lokale Liste ist leer. Im offenen Fenster stehen vier Aufträge für Bretter und zwei für Nägel. Ein zweiter Spieler muss die Mengen sehen, ohne die Aufträge zu ändern oder das Fenster zu übernehmen. Nur die Person an der Werkbank kann den Abbruch bestätigen und Material zurückholen. Rückt ein gleicher Auftrag nach, muss die Markierung verschwinden.</p></details><details class="run-step" id="step-banks">
 <summary><span>Die letzte Batterie und eine volle Kiste</span>
-<span class="time-track" aria-hidden="true"><i style="width:57.727%"></i></span>
-<time datetime="PT3.302S">3,302 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:12.818%"></i></span>
+<time datetime="PT5.817S">5,817 s</time></summary>
 <p>Wir verfolgen sechs verschiedene Batterien bis zur Anfrage für eine Beutetasche. Wir nehmen sie einzeln heraus. Erst die leere Bank darf sich versetzen lassen. Beim Abbau einer vollen Kiste muss das Spiel genau einmal die Ablage des Inhalts anfordern. Wir bauen auch eine Industriebank mit sechs losen Batterien im Rucksack. Qualität und Verschleiß müssen bei allen gleich bleiben. Die Taschen selbst prüfen wir im Spiel.</p></details><details class="run-step" id="step-jobs">
 <summary><span>Auf dem Rückweg zu einem anderen Händler</span>
-<span class="time-track" aria-hidden="true"><i style="width:63.951%"></i></span>
-<time datetime="PT3.658S">3,658 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:13.199%"></i></span>
+<time datetime="PT5.990S">5,990 s</time></summary>
 <p>Wir bringen einen erledigten Gebäudeauftrag zu einem anderen Händler und prüfen die Auswahl im Belohnungsdialog. Geteilte Aufträge und Sonderaufträge behalten ihr Ziel. Der Test endet vor der Auszahlung.</p></details><details class="run-step" id="step-wires">
 <summary><span>Zwei Kopien einer Stromleitung</span>
-<span class="time-track" aria-hidden="true"><i style="width:59.668%"></i></span>
-<time datetime="PT3.413S">3,413 s</time></summary>
+<span class="time-track" aria-hidden="true"><i style="width:13.737%"></i></span>
+<time datetime="PT6.234S">6,234 s</time></summary>
 <p>Der Spielcode aus b16 schreibt und liest die Leitungsdaten. Zwei simulierte Kopien des Geräts müssen dieselbe Verbindung kennen. Ob der Draht richtig zu sehen ist, lässt sich erst im Spiel prüfen.</p></details></div>
 <aside class="run-scope" id="scope"><h3>Was die Zahlen bedeuten</h3>
 <p>Bei der Update-Probe vergleichen wir alle Dateien für Spieler Byte für Byte. Ein normales Update kann kleiner ausfallen. Die Projektzahl umfasst auch Generatoren und Werkzeuge für die Update-Probe. Wir haben das Laden des gesamten Pakets auf Server und Client simuliert. Die drei längeren Läufe können sich überschneiden. Die Balken zeigen einen eigenen Kurztest auf demselben Rechner. Andere Tests können gleichzeitig laufen und die Zeiten beeinflussen.</p>
