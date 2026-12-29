@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stats for nerds | 7 Days to Die Next Gen</title>
-<meta name="description" content="Compare Vanilla and Next Gen on your PC. Explore loading times, CPU usage, frame times and multiplayer tests.">
+<meta name="description" content="Compare Vanilla with Next Gen, explore measured improvements and run a local CPU test.">
 <link rel="canonical" href="https://7-days-to-die-next-gen.github.io/stats/">
 <link rel="alternate" hreflang="en" href="https://7-days-to-die-next-gen.github.io/stats/">
 <link rel="alternate" hreflang="de" href="https://7-days-to-die-next-gen.github.io/de/stats/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="7 Days to Die Next Gen">
 <meta property="og:title" content="Stats for nerds | 7 Days to Die Next Gen">
-<meta property="og:description" content="Compare Vanilla and Next Gen on your PC. Explore loading times, CPU usage, frame times and multiplayer tests.">
+<meta property="og:description" content="Compare Vanilla with Next Gen, explore measured improvements and run a local CPU test.">
 <meta property="og:url" content="https://7-days-to-die-next-gen.github.io/stats/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="de_DE">
@@ -27,9 +27,9 @@
 <link rel="apple-touch-icon" href="/assets/icon-180.png?v=e6ca7893">
 <link rel="preload" href="/assets/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=1c82ebbe">
-<script src="/assets/site.js?v=aaa0fdeb" defer></script><link rel="stylesheet" href="/assets/bench.css?v=5648924f">
-<script src="/assets/bench.js?v=78930832" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://7-days-to-die-next-gen.github.io/#site", "name": "7 Days to Die Next Gen", "url": "https://7-days-to-die-next-gen.github.io/", "inLanguage": ["en", "de"]}, {"@type": "WebPage", "@id": "https://7-days-to-die-next-gen.github.io/stats/", "url": "https://7-days-to-die-next-gen.github.io/stats/", "name": "Stats for nerds", "description": "Compare Vanilla and Next Gen on your PC. Explore loading times, CPU usage, frame times and multiplayer tests.", "inLanguage": "en", "isPartOf": {"@id": "https://7-days-to-die-next-gen.github.io/#site"}}]}</script>
+<script src="/assets/site.js?v=aaa0fdeb" defer></script><link rel="stylesheet" href="/assets/bench.css?v=21a6ca87">
+<script src="/assets/bench.js?v=f87d91e5" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://7-days-to-die-next-gen.github.io/#site", "name": "7 Days to Die Next Gen", "url": "https://7-days-to-die-next-gen.github.io/", "inLanguage": ["en", "de"]}, {"@type": "WebPage", "@id": "https://7-days-to-die-next-gen.github.io/stats/", "url": "https://7-days-to-die-next-gen.github.io/stats/", "name": "Stats for nerds", "description": "Compare Vanilla with Next Gen, explore measured improvements and run a local CPU test.", "inLanguage": "en", "isPartOf": {"@id": "https://7-days-to-die-next-gen.github.io/#site"}}]}</script>
 </head><body>
 <a class="skip" href="#content">Skip to the content</a>
 <aside class="offer" aria-label="Deutsch" lang="de" hidden><a href="/de/stats/" hreflang="de">Diese Seite gibt es auch auf Deutsch.</a><button type="button">Schließen</button></aside>
@@ -44,7 +44,7 @@
 <p class="build-tag">Development build 0.2.12 · Collection 10</p>
 <h1>Stats for <span>nerds</span></h1>
 <p class="lead">What happens when a player joins mid-shot, a lift restarts or two people grab the same battery bank?</p>
-<a class="bench-link" href="#self-test">Test my PC <span aria-hidden="true">↓</span></a>
+<a class="bench-link" href="#improvements">See improvements</a> <a class="bench-link" href="#self-test">Run self-test <span aria-hidden="true">↓</span></a>
 </div>
 <div class="build-art" aria-hidden="true"><img src="/assets/items/iaHomeComputer.webp?v=6d427e45" width="240" height="240" alt="">
 <svg viewBox="0 0 320 320" fill="none" stroke="currentColor" stroke-linecap="round">
@@ -63,83 +63,71 @@
 <span>Full player download <strong>172.1 MiB</strong></span></p>
 </div></div>
 
-<section id="self-test" class="log-width bench" aria-labelledby="bench-title" data-worker="/assets/measure.js?v=2854f3ff">
-<div class="bench-heading"><div><p class="bench-kicker">Player self-test</p>
-<h2 id="bench-title">Vanilla <span>vs.</span> Next Gen</h2></div>
-<span class="bench-local"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Only in this tab</span></div>
-<p class="bench-lead">How does the pack run on your PC? Try either version on its own or compare two runs. Your files stay on your device.</p>
-<details class="bench-help"><summary>How to record a fair comparison</summary>
-<ol>
-<li><strong>Match the scene</strong>
-Use a clean Vanilla profile without ModSync. Match your PC, b16 build, graphics, route, weather and enemy count. Try one warm-up per version. Use separate disposable worlds with the same map. Never load a modded save in Vanilla.</li>
-<li><strong>Start and load</strong>
-Launch the game and load one local world. Choose the latest output_log file from the game launcher’s Tools → Open log file folder. The log measures version line to first UI initialization and createWorld to completion. The stopwatch covers the entire wait instead.</li>
-<li><strong>Record frames</strong>
-In a local test world open the console, enter <code>pp start 60</code>, play for a minute and enter <code>pp stop</code>. Use the original <code>perf_raw_…csv</code> from the folder printed in the console. Record at least 100 frames.</li>
-<li><strong>Read game CPU</strong>
-A browser cannot see game CPU usage. In Task Manager, read the game process as a percentage of the whole CPU. Enter one value or several at equal intervals separated by spaces. On Linux, divide per-core percentages by the logical CPU count.</li>
-</ol></details>
-<noscript>Enable JavaScript to compare local runs. The recording guide and build results work without it.</noscript>
-<div id="bench-tools" hidden>
-<div class="bench-pair"><fieldset class="bench-track" id="vanilla">
-<legend>Vanilla</legend>
-<div class="bench-head"><span class="bench-chip">Vanilla</span>
-<button type="button" class="bench-clear" hidden>Clear</button></div>
-<label class="bench-drop">
-<input type="file" accept=".txt,.log,.csv" multiple aria-label="Vanilla · Choose game files">
-<svg viewBox="0 0 24 24" class="glyph" aria-hidden="true"><path d="M3 19V5h7l3 3h8v11z M12 10v6m-3-3 3 3 3-3"/></svg>
-<span><b>Choose or drop files</b>
-<small>Game log or frame CSV</small></span></label>
-<p class="bench-status" role="status"></p>
-<label class="bench-field"><span>Game CPU</span>
-<span><input inputmode="text" data-value="cpu" autocomplete="off" maxlength="64"
-placeholder="24 26 25" aria-label="Vanilla · Game CPU" spellcheck="false"><b>%</b></span></label>
-<details class="bench-manual"><summary>Time it yourself</summary>
-<p>Start at launch, stop at the main menu. Time loading separately from pressing Start to taking control. Or enter seconds directly.</p>
-<label class="bench-field"><span>Launch to menu</span>
-<span><input inputmode="decimal" data-value="menu" autocomplete="off" maxlength="64"
-placeholder="–" aria-label="Vanilla · Launch to menu" spellcheck="false"><b>s</b></span></label>
-<label class="bench-field"><span>Start to control</span>
-<span><input inputmode="decimal" data-value="play" autocomplete="off" maxlength="64"
-placeholder="–" aria-label="Vanilla · Start to control" spellcheck="false"><b>s</b></span></label>
-</details><p class="bench-error" role="alert"></p></fieldset><fieldset class="bench-track" id="next-gen">
-<legend>Next Gen</legend>
-<div class="bench-head"><span class="bench-chip">Next Gen</span>
-<button type="button" class="bench-clear" hidden>Clear</button></div>
-<label class="bench-drop">
-<input type="file" accept=".txt,.log,.csv" multiple aria-label="Next Gen · Choose game files">
-<svg viewBox="0 0 24 24" class="glyph" aria-hidden="true"><path d="M3 19V5h7l3 3h8v11z M12 10v6m-3-3 3 3 3-3"/></svg>
-<span><b>Choose or drop files</b>
-<small>Game log or frame CSV</small></span></label>
-<p class="bench-status" role="status"></p>
-<label class="bench-field"><span>Game CPU</span>
-<span><input inputmode="text" data-value="cpu" autocomplete="off" maxlength="64"
-placeholder="24 26 25" aria-label="Next Gen · Game CPU" spellcheck="false"><b>%</b></span></label>
-<details class="bench-manual"><summary>Time it yourself</summary>
-<p>Start at launch, stop at the main menu. Time loading separately from pressing Start to taking control. Or enter seconds directly.</p>
-<label class="bench-field"><span>Launch to menu</span>
-<span><input inputmode="decimal" data-value="menu" autocomplete="off" maxlength="64"
-placeholder="–" aria-label="Next Gen · Launch to menu" spellcheck="false"><b>s</b></span></label>
-<label class="bench-field"><span>Start to control</span>
-<span><input inputmode="decimal" data-value="play" autocomplete="off" maxlength="64"
-placeholder="–" aria-label="Next Gen · Start to control" spellcheck="false"><b>s</b></span></label>
-</details><p class="bench-error" role="alert"></p></fieldset></div>
-<p class="bench-note">Use one b16 log and one optional profiler CSV per side, up to 32 MiB each. For average CPU, separate readings with spaces.</p>
-<div id="bench-result" hidden>
-<div class="bench-result-head"><h3>Your results</h3><button type="button" id="bench-reset">Reset both</button></div>
-<p id="bench-verdict" role="status"></p>
-<div class="pacing" hidden>
-<div class="bench-result-head"><h3>Frame pacing</h3>
-<label>Target <select id="target-fps">
-<option value="30">30 FPS</option><option value="60" selected>60 FPS</option><option value="90">90 FPS</option><option value="120">120 FPS</option><option value="144">144 FPS</option><option value="165">165 FPS</option><option value="240">240 FPS</option>
-</select></label></div>
-<p class="pace-limit"></p>
-<div class="pace-traces"></div>
-<p>Each bar shows the slowest frame in one of 48 consecutive groups. Tall amber bars show spikes above the target line. Both charts use the same height scale.</p>
+<section class="log-width bench" id="improvements" aria-labelledby="measured">
+<p class="bench-kicker">Measured in the lab · V3.50 b16</p>
+<h2 id="measured">Vanilla <span>vs.</span> Next Gen</h2>
+<p class="bench-lead">When a character moves close, the game sorts animation components by depth. We ran the original game method and Horde Frame on identical data. Both returned the same order.</p>
+<div class="bench-feature">
+<div><p>Time for 2,000 sorts</p>
+<strong>−74.9 %</strong>
+<p>256 animation components</p></div>
+<div><div class="bench-line" id="vanilla"><span>Vanilla</span><b>18.65 ms</b><div><i style="width:100.00%"></i></div></div><div class="bench-line" id="next-gen"><span>Next Gen</span><b>4.69 ms</b><div><i style="width:25.15%"></i></div></div></div>
 </div>
-<table><thead><tr><th scope="col">Measurement</th><th scope="col">Vanilla</th><th scope="col">Next Gen</th><th scope="col">Change</th></tr></thead><tbody></tbody></table>
-<p id="bench-caution" role="status"></p><p class="bench-note">Changes show Next Gen minus Vanilla. Each pair of bars has its own scale. Lower times mean less waiting. A lower p95 means 95% of frames finished within a shorter time. CPU and slow-frame shares change in percentage points.</p>
-</div></div></section>
+<details><summary>Compare all four sizes and memory use</summary>
+<table><thead><tr><th>Parts</th><th>Vanilla</th><th>Next Gen</th><th>Bytes per sort</th></tr></thead>
+<tbody><tr><th scope="row">8</th><td>1.09 ms</td><td>0.33 ms</td><td>656 → 120 B</td></tr><tr><th scope="row">56</th><td>3.69 ms</td><td>1.01 ms</td><td>2,192 → 504 B</td></tr><tr><th scope="row">96</th><td>7.03 ms</td><td>1.66 ms</td><td>3,472 → 824 B</td></tr><tr><th scope="row">256</th><td>18.65 ms</td><td>4.69 ms</td><td>8,592 → 2,104 B</td></tr></tbody></table>
+<p>Horde Frame 0.3.0 against b16. Median of 35 batches per size and method. Five processes, each with 1,000 warm-up sorts and seven alternating pairs. Memory shows managed allocation per sort.</p></details>
+<p class="bench-foot">Linux x64 · .NET 9 · Elapsed time for sorting only. This does not predict game FPS, total loading time or CPU usage.</p>
+<h2>What changed between versions?</h2>
+<p class="bench-lead">Each card compares an older mod with its update on the same task. Shorter bars mean less work, time or memory.</p>
+<div class="bench-grid"><article class="bench-card">
+<p>Slot Memory · 0.2.1</p><h3>Crate window updates</h3>
+<strong class="lower">−92.0 %</strong>
+<div class="bench-line"><span>Before</span><b>136.15 ms</b><div><i style="width:100.00%"></i></div></div>
+<div class="bench-line"><span>After</span><b>10.93 ms</b><div><i style="width:8.03%"></i></div></div>
+<p>10,000 updates of a 240-slot window. Unchanged icons no longer trigger 3.6 million sprite updates.</p></article><article class="bench-card">
+<p>Steady Sync · 0.4.3</p><h3>Horde movement</h3>
+<strong class="lower">−21.6 %</strong>
+<div class="bench-line"><span>Before</span><b>21.27 ms</b><div><i style="width:100.00%"></i></div></div>
+<div class="bench-line"><span>After</span><b>16.67 ms</b><div><i style="width:78.37%"></i></div></div>
+<p>200,000 movement reads for 160 figures at 24 Hz. Median of five paired runs.</p></article><article class="bench-card">
+<p>Steady Sync · 0.4.3</p><h3>Movement checks</h3>
+<strong class="lower">−16.1 %</strong>
+<div class="bench-line"><span>Before</span><b>12,776</b><div><i style="width:100.00%"></i></div></div>
+<div class="bench-line"><span>After</span><b>10,720</b><div><i style="width:83.91%"></i></div></div>
+<p>512 zombies within eight metres of three players. Scheduled checks over 60 ticks.</p></article><article class="bench-card">
+<p>Even Server · 0.5.1</p><h3>Roads and water</h3>
+<strong class="lower">−45.6 %</strong>
+<div class="bench-line"><span>Before</span><b>12.14 ms</b><div><i style="width:100.00%"></i></div></div>
+<div class="bench-line"><span>After</span><b>6.60 ms</b><div><i style="width:54.37%"></i></div></div>
+<p>World loading step on a sparse map with an opaque alpha channel. Only the scan in memory is timed.</p></article><article class="bench-card">
+<p>Even Server · 0.5.1</p><h3>A dense map</h3>
+<strong class="higher">+4.7 %</strong>
+<div class="bench-line"><span>Before</span><b>52.16 ms</b><div><i style="width:95.48%"></i></div></div>
+<div class="bench-line"><span>After</span><b>54.63 ms</b><div><i style="width:100.00%"></i></div></div>
+<p>The same scan with random values in every channel took longer. The resulting map cells still matched.</p></article><article class="bench-card">
+<p>Seasons · 0.1.3</p><h3>Idle memory churn</h3>
+<strong class="lower">−100.0 %</strong>
+<div class="bench-line"><span>Before</span><b>458,752 B</b><div><i style="width:100.00%"></i></div></div>
+<div class="bench-line"><span>After</span><b>0 B</b><div><i style="width:0.00%"></i></div></div>
+<p>New managed bytes on the test thread over 8,192 simulated idle frames after warm-up.</p></article></div>
+<details><summary>How we measured the updates</summary>
+<p>Offline tests on Linux with .NET 9. The storage test uses simulated windows and the median of three runs. The two map tests use 32-byte vectors, two 4,096 × 1,024 layers and eleven paired runs each. They exclude disk access and image decoding. The movement count excludes rendering and network traffic.</p></details>
+</section>
+<section class="log-width bench" id="self-test" data-worker="/assets/measure.js?v=e8ed06db" aria-labelledby="try-sort">
+<p class="bench-kicker">Player self-test</p>
+<h2 id="try-sort">Try it on your CPU</h2>
+<p class="bench-lead">This browser test repeats the animation sorting task in JavaScript. It compares a standard sort with grouping by depth. It runs locally, without files or a game installation.</p>
+<noscript>Enable JavaScript to run the test.</noscript>
+<div id="bench-tools" hidden>
+<div class="bench-controls"><label>Components <select><option value="256">256</option><option value="96">96</option><option value="56">56</option><option value="8">8</option></select></label>
+<button id="run-bench" type="button">Run CPU test</button><progress aria-label="Rounds" value="0" max="8" hidden></progress></div>
+<p role="status" id="bench-state"></p>
+<div id="bench-result" class="bench-feature" aria-live="polite" hidden>
+<div><p>Grouping by depth</p><strong></strong><p>Time per 1,000 sorts</p></div>
+<div><div class="bench-line"><span>Standard</span><b></b><div><i style="width:0.00%"></i></div></div><div class="bench-line"><span>Grouped</span><b></b><div><i style="width:0.00%"></i></div></div></div></div>
+<p class="bench-foot">Median of eight paired rounds after warm-up. Keep this tab visible. These browser times are separate from the game code measurements above.</p>
+</div></section>
 <section class="log-width build-run" id="multiplayer" aria-labelledby="run-title">
 <div class="run-heading"><div><h2 id="run-title">Multiplayer checks</h2>
 <p>Linux · V3.50 b16 · Clean build with cached dependencies</p></div>
