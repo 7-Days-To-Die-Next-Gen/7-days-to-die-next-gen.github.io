@@ -1,0 +1,65 @@
+# Only for the empty public draft, after live Pages verification.
+name: Stage the 0.2.17 downloads
+on:
+  push:
+    branches: [codex/stage-0217-assets]
+permissions:
+  contents: write
+jobs:
+  assets:
+    if: github.repository == '7-Days-To-Die-Next-Gen/7-days-to-die-next-gen.github.io' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DEPLOYED_SHA: '19041dd2b1446a4808b149aab61b457417007e24'
+      DRAFT_ID: '503123473'
+    steps:
+      - name: Require pinned identifiers
+        run: |
+          [[ $DEPLOYED_SHA =~ ^[0-9a-f]{40}$ && $DRAFT_ID =~ ^[1-9][0-9]+$ ]]
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.DEPLOYED_SHA }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ModSync-Player.zip
+            /ModSync-Server.zip
+            /server.list
+      - name: Check both ZIPs and the live server list
+        run: |
+          test "$(git rev-parse HEAD)" = "$DEPLOYED_SHA"
+          test "$(head -1 server.list)" = 'modsync-server-v1 avolicious survival 22 0.2.17 3.50.16'
+          echo '4ee586de8f880bedd6d009500604c9494988988d12564d287959da7f44777a1f  server.list' | sha256sum --strict -c -
+          curl -fsS --max-time 30 https://7-days-to-die-next-gen.github.io/server.list -o live.list
+          cmp server.list live.list
+          cp ModSync-Player.zip ModSync-Player-0.2.17.zip
+          cp ModSync-Server.zip ModSync-Server-0.2.17.zip
+          cat > SHA256SUMS.txt <<'EOF'
+          9883977997af88858dfb2455088460b25aaa19c0fa85e92b932fc27edbc4e8e6  ModSync-Player-0.2.17.zip
+          91a794e1f19d8946b8aee231aa3e1faa326f6024787218fb460b352754251d67  ModSync-Server-0.2.17.zip
+          EOF
+          sha256sum --strict -c SHA256SUMS.txt
+      - name: Stage once on the exact empty draft and verify all three assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$DEPLOYED_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            jq -e --arg id "$DRAFT_ID" '[.[] | select(.tag_name=="v0.2.17") | (.id|tostring)] == [$id]'
+          read_draft() {
+            gh api "repos/$GITHUB_REPOSITORY/releases/$DRAFT_ID" |
+              jq -e --arg id "$DRAFT_ID" 'select((.id|tostring)==$id and .draft==true and .prerelease==false and .tag_name=="v0.2.17") | .assets'
+          }
+          read_draft | jq -e '. == []'
+          gh release upload v0.2.17 --repo "$GITHUB_REPOSITORY" \
+            'ModSync-Player-0.2.17.zip#For players: ModSync-Player-0.2.17.zip' \
+            'ModSync-Server-0.2.17.zip#For server owners: ModSync-Server-0.2.17.zip' \
+            'SHA256SUMS.txt#To compare a download: SHA256SUMS.txt'
+          read_draft | jq -e 'length == 3 and all(.[]; .state=="uploaded") and
+            (map({key:.name,value:.digest}) | from_entries) == {
+              "ModSync-Player-0.2.17.zip":"sha256:9883977997af88858dfb2455088460b25aaa19c0fa85e92b932fc27edbc4e8e6",
+              "ModSync-Server-0.2.17.zip":"sha256:91a794e1f19d8946b8aee231aa3e1faa326f6024787218fb460b352754251d67",
+              "SHA256SUMS.txt":"sha256:3a639bffc9d01a3d90075d1c02b3a4eac3dd74aeffb9a4c0f61493f6fcdadc83"
+            }'
