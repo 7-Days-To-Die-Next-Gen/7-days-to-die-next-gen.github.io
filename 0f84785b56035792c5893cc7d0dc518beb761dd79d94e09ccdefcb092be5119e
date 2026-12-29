@@ -1,624 +1,0 @@
-Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
-terrDoOreCopper,blocks,Block,,,,Copper Ore,,Kupfererz,,,,,,,,,,,
-terrDoOreCopperDesc,blocks,Block,,,,Look for copper in lead veins in the pine forest and the burnt forest. Use it to make brass and electrical parts.,,Such in den Bleiadern im Kiefernwald und im verbrannten Wald nach Kupfer. Daraus machst du Messing und elektrische Teile.,,,,,,,,,,,
-terrDoOreSulfur,blocks,Block,,,,Sulfur Ore,,Schwefelerz,,,,,,,,,,,
-terrDoOreSulfurDesc,blocks,Block,,,,Mine sulfur beside coal in the burnt forest or nitrate in the desert. Use it to make more gunpowder or to produce acid.,,Schwefel findest du im verbrannten Wald bei Kohle und in der W√ºste bei Nitrat. Damit stellst du mehr Schie√üpulver oder S√§ure her.,,,,,,,,,,,
-terrDoOreBauxite,blocks,Block,,,,Bauxite,,Bauxit,,,,,,,,,,,
-terrDoOreBauxiteDesc,blocks,Block,,,,Mine bauxite just above bedrock beneath desert iron veins. Refine it into aluminum for armor plates and light vehicle frames.,,Folge in der W√ºste den Eisenadern bis kurz vor das Grundgestein. Aus dem Bauxit dort gewinnst du Aluminium f√ºr Panzerplatten und leichte Fahrzeugrahmen.,,,,,,,,,,,
-terrDoOreTungsten,blocks,Block,,,,Tungsten Ore,,Wolframerz,,,,,,,,,,,
-terrDoOreTungstenDesc,blocks,Block,,,,Look below iron veins near bedrock in the snow biome and the wasteland. Turn tungsten into carbide for tool tips and armor-piercing ammo.,,Such im Schneebiom und im √ñdland unter Eisenadern knapp √ºber dem Grundgestein nach Wolfram. Daraus machst du Hartmetall f√ºr Werkzeugspitzen und panzerbrechende Munition.,,,,,,,,,,,
-doCopper,items,Item,,,,Copper Ore,,Kupfererz,,,,,,,,,,,
-doCopperDesc,items,Item,,,,From copper veins in the pine forest and the burnt forest. Makes brass and electrical parts.,,Aus Kupferadern im Kiefernwald und im verbrannten Wald. Daraus werden Messing und elektrische Teile.,,,,,,,,,,,
-doSulfur,items,Item,,,,Sulfur,,Schwefel,,,,,,,,,,,
-doSulfurDesc,items,Item,,,,From the burnt forest and the desert. Doubles your gunpowder and makes acid.,,Aus dem verbrannten Wald und der W√ºste. Verdoppelt dein Schie√üpulver und wird zu S√§ure.,,,,,,,,,,,
-doBauxite,items,Item,,,,Bauxite,,Bauxit,,,,,,,,,,,
-doBauxiteDesc,items,Item,,,,"Lies deep under the iron of the desert, just above the bedrock. Becomes aluminum.",,"Liegt tief unter dem Eisen der W√ºste, knapp √ºber dem Grundgestein. Daraus wird Aluminium.",,,,,,,,,,,
-doTungsten,items,Item,,,,Tungsten Ore,,Wolframerz,,,,,,,,,,,
-doTungstenDesc,items,Item,,,,"Lies at the very bottom, under the iron of the snow and the wasteland. Becomes carbide.",,"Liegt ganz unten, unter dem Eisen von Schnee und √ñdland. Daraus wird Hartmetall.",,,,,,,,,,,
-doAluminum,items,Item,,,,Aluminum,,Aluminium,,,,,,,,,,,
-doAluminumDesc,items,Item,,,,Light and strong. For a lighter vehicle and better armor plates.,,Leicht und fest. F√ºr ein leichteres Fahrzeug und bessere Panzerplatten.,,,,,,,,,,,
-doCarbide,items,Item,,,,Tungsten Carbide,,Hartmetall,,,,,,,,,,,
-doCarbideDesc,items,Item,,,,Harder than steel. For tool tips and armor piercing ammo.,,H√§rter als Stahl. F√ºr Werkzeugspitzen und panzerbrechende Munition.,,,,,,,,,,,
-doCarbideTip,item_modifiers,Item Modifier,,,,Carbide Tip Mod,,Hartmetallspitze-Mod,,,,,,,,,,,
-doCarbideTipDesc,item_modifiers,Item Modifier,,,,For tools and melee weapons. 30 percent more block damage and 30 percent less wear. It does not fit beside a tempered blade or a diamond tip.,,F√ºr Werkzeuge und Nahkampfwaffen. 30 Prozent mehr Blockschaden und 30 Prozent weniger Verschlei√ü. Passt nicht neben eine temperierte Klinge oder eine Diamantenspitzenklinge.,,,,,,,,,,,
-doAluminumPlates,item_modifiers,Item Modifier,,,,Aluminum Plating Mod,,Aluminiumplatten-Mod,,,,,,,,,,,
-doAluminumPlatesDesc,item_modifiers,Item Modifier,,,,"For light and medium armor. Adds 3 to armor, one more than Advanced Armor Plating.",,"F√ºr leichte und mittlere R√ºstung. Gibt 3 R√ºstung, eine mehr als fortgeschrittene Panzerplatten.",,,,,,,,,,,
-doLightFrame,item_modifiers,Item Modifier,,,,Light Frame Vehicle Mod,,Leichtbaurahmen-Mod,,,,,,,,,,,
-doLightFrameDesc,item_modifiers,Item Modifier,,,,"For every vehicle that can take armor, in place of it. 10 percent more pull and 8 percent more top speed.",,"F√ºr jedes Fahrzeug, das eine Panzerung aufnehmen kann, statt der Panzerung. 10 Prozent mehr Zugkraft und 8 Prozent mehr H√∂chstgeschwindigkeit.",,,,,,,,,,,
-wiki_DeepOres_title,UI,Wiki,,,,Deep ores,,Tiefe Erze,,,,,,,,,,,
-wiki_DeepOres,UI,Wiki,,,,"Copper, sulfur, bauxite and tungsten lie in the ground. The deeper and the more dangerous the area, the better the ore.",,"Kupfer, Schwefel, Bauxit und Wolfram liegen im Boden. Je tiefer und je gef√§hrlicher das Gebiet, desto besser das Erz.",,,,,,,,,,,
-wiki_DeepOres_text,UI,Wiki,,,,"# Where\n- Copper: in the lead veins of the pine forest and the burnt forest.\n- Sulfur: in the coal veins of the burnt forest and the nitrate veins of the desert.\n- Bauxite: under the iron of the desert, in the lowest layers above the bedrock.\n- Tungsten: at the very bottom, under the iron of the snow and the wasteland. The wasteland has more of it.\n- Only land where nobody has been yet can have them. In a world you already play, dig in new places.\n# What they become\n- Copper: brass at a Chemistry Station, electrical parts at a workbench.\n- Sulfur: twice as much gunpowder from the same coal and nitrate, and acid.\n- Bauxite: aluminum at a Chemistry Station. Use it for a light frame in your vehicle and for armor plates.\n- Tungsten: carbide at a Chemistry Station. Use it for a tool tip and for armor piercing ammo.\n# How to find them\n- Look for the same small rocks on the ground that mark the veins of the game, then dig down.\n- An ore of ours looks like two kinds of ground mixed.\n- Any pickaxe, auger or mining perk works on them as on iron.",,"# Wo\n- Kupfer: in den Bleiadern im Kiefernwald und im verbrannten Wald.\n- Schwefel: in den Kohleadern im verbrannten Wald und den Nitratadern in der W√ºste.\n- Bauxit: unter dem Eisen der W√ºste, in den untersten Schichten √ºber dem Grundgestein.\n- Wolfram: ganz unten, unter dem Eisen von Schnee und √ñdland. Im √ñdland gibt es mehr davon.\n- Es gibt sie nur in Land, in dem noch niemand war. In einer Welt, die ihr schon spielt, grabe an neuen Orten.\n# Was daraus wird\n- Kupfer: Messing an der Chemiestation, elektrische Teile an der Werkbank.\n- Schwefel: doppelt so viel Schie√üpulver aus derselben Menge Kohle und Nitrat, und S√§ure.\n- Bauxit: Aluminium an der Chemiestation. Nimm es f√ºr einen Leichtbaurahmen im Fahrzeug und f√ºr Panzerplatten.\n- Wolfram: Hartmetall an der Chemiestation. Nimm es f√ºr eine Werkzeugspitze und f√ºr panzerbrechende Munition.\n# So findest du sie\n- Suche dieselben kleinen Felsen am Boden, die auch die Adern des Spiels anzeigen, und grabe dann nach unten.\n- Eines dieser Erze sieht aus wie zwei Sorten Boden gemischt.\n- Jede Spitzhacke, jeder Erdbohrer und jedes Talent f√ºr Bergbau wirkt darauf wie auf Eisen.",,,,,,,,,,,
-wiki_DeepOres_info,UI,Wiki,,,,"section=industry;order=18;items=doCopper,doSulfur,doBauxite,doTungsten,doAluminum,doCarbide;see=LiquidOil",,,,,,,,,,,,,
-hint_doCopper_got,UI,Wiki,,,,Makes brass at a Chemistry Station and electrical parts at a workbench.,,Wird an der Chemiestation zu Messing und an der Werkbank zu elektrische Teilen.,,,,,,,,,,,
-hint_doSulfur_got,UI,Wiki,,,,Doubles your gunpowder at a Chemistry Station and makes acid.,,Verdoppelt an der Chemiestation dein Schie√üpulver und wird zu S√§ure.,,,,,,,,,,,
-hint_doBauxite_got,UI,Wiki,,,,"A Chemistry Station turns it into aluminum, for light vehicles and better plates.",,"Die Chemiestation macht daraus Aluminium, f√ºr leichte Fahrzeuge und bessere Platten.",,,,,,,,,,,
-hint_doTungsten_got,UI,Wiki,,,,"A Chemistry Station turns it into carbide, for tool tips and armor piercing ammo.",,"Die Chemiestation macht daraus Hartmetall, f√ºr Werkzeugspitzen und panzerbrechende Munition.",,,,,,,,,,,
-<configs>
-<insertBefore xpath="/worldgeneration/biomes/biome[@name='pine_forest']/subbiome/layers/layer[@depth='*' and resource[@blockname='terrOreLead']]/resource[@blockname='terrGravel']">
-<resource blockname="terrDoOreCopper" prob=".15" rwgGenerationType="all"/>
-</insertBefore>
-<insertBefore xpath="/worldgeneration/biomes/biome[@name='burnt_forest']/subbiome/layers/layer[@depth='*' and resource[@blockname='terrOreLead']]/resource[@blockname='terrGravel']">
-<resource blockname="terrDoOreCopper" prob=".18" rwgGenerationType="all"/>
-</insertBefore>
-<insertBefore xpath="/worldgeneration/biomes/biome[@name='burnt_forest']/subbiome/layers/layer[@depth='*' and resource[@blockname='terrOreCoal']]/resource[@blockname='terrGravel']">
-<resource blockname="terrDoOreSulfur" prob=".16" rwgGenerationType="all"/>
-</insertBefore>
-<insertBefore xpath="/worldgeneration/biomes/biome[@name='desert']/subbiome/layers/layer[@depth='*' and resource[@blockname='terrOrePotassiumNitrate']]/resource[@blockname='terrGravel']">
-<resource blockname="terrDoOreSulfur" prob=".18" rwgGenerationType="all"/>
-</insertBefore>
-<insertBefore xpath="/worldgeneration/biomes/biome[@name='desert']/subbiome/layers[layer[@depth='*']/resource[@blockname='terrOreIron']]/layer[@blockname='terrBedrock']">
-<layer depth="14" blockname="terrSandStone">
-<resource blockname="terrOreIron" prob=".5" rwgGenerationType="all"/>
-<resource blockname="terrDoOreBauxite" prob=".3" rwgGenerationType="all"/>
-<resource blockname="terrGravel" prob="1" rwgGenerationType="all"/>
-</layer>
-</insertBefore>
-<insertBefore xpath="/worldgeneration/biomes/biome[@name='snow']/subbiome/layers[layer[@depth='*']/resource[@blockname='terrOreIron']]/layer[@blockname='terrBedrock']">
-<layer depth="11" blockname="terrStone">
-<resource blockname="terrOreIron" prob=".5" rwgGenerationType="all"/>
-<resource blockname="terrDoOreTungsten" prob=".14" rwgGenerationType="all"/>
-<resource blockname="terrGravel" prob="1" rwgGenerationType="all"/>
-</layer>
-</insertBefore>
-<insertBefore xpath="/worldgeneration/biomes/biome[@name='wasteland']/subbiome/layers[layer[@depth='*']/resource[@blockname='terrOreIron']]/layer[@blockname='terrBedrock']">
-<layer depth="11" blockname="terrStone">
-<resource blockname="terrOreIron" prob=".5" rwgGenerationType="all"/>
-<resource blockname="terrDoOreTungsten" prob=".22" rwgGenerationType="all"/>
-<resource blockname="terrGravel" prob="1" rwgGenerationType="all"/>
-</layer>
-</insertBefore>
-</configs>
-<configs>
-<append xpath="/blocks">
-<block name="terrDoOreCopper">
-<property name="Extends" value="terrOreIron"/>
-<property name="DescriptionKey" value="terrDoOreCopperDesc"/>
-<property name="CustomIcon" value="terrOreIron"/>
-<property name="CustomIconTint" value="f0a070"/>
-<property name="MapColor" value="230,120,60"/>
-<property name="Material" value="MoreMetal"/>
-<property name="Texture" value="33,300,300,300,300,300"/>
-<dropextendsoff/>
-<drop event="Harvest" name="doCopper" count="50" tag="oreWoodHarvest"/>
-<drop event="Harvest" name="resourceRockSmall" count="14" tag="oreWoodHarvest"/>
-<drop event="Harvest" name="resourceRawDiamond" prob=".005" count="1" tag="artOfMiningLuckyStrikeHarvest"/>
-<drop event="Harvest" name="resourceSilverNugget" prob=".01" count="1" tag="artOfMiningLuckyStrikeHarvest"/>
-<drop event="Harvest" name="resourceGoldNugget" prob=".007" count="1" tag="artOfMiningLuckyStrikeHarvest"/>
-<drop event="Destroy" count="0"/>
-<drop event="Fall" name="doCopper" count="50" prob="0.4" stick_chance="0"/>
-<property name="SortOrder2" value="1200"/>
-</block>
-<block name="terrDoOreSulfur">
-<property name="Extends" value="terrOreIron"/>
-<property name="DescriptionKey" value="terrDoOreSulfurDesc"/>
-<property name="CustomIcon" value="terrOrePotassiumNitrate"/>
-<property name="CustomIconTint" value="f4e46a"/>
-<property name="MapColor" value="230,220,70"/>
-<property name="Material" value="MoreStone"/>
-<property name="Texture" value="300,184,184,184,184,184"/>
-<dropextendsoff/>
-<drop event="Harvest" name="doSulfur" count="50" tag="oreWoodHarvest"/>
-<drop event="Harvest" name="resourceRockSmall" count="14" tag="oreWoodHarvest"/>
-<drop event="Harvest" name="resourceRawDiamond" prob=".005" count="1" tag="artOfMiningLuckyStrikeHarvest"/>
-<drop event="Harvest" name="resourceSilverNugget" prob=".01" count="1" tag="artOfMiningLuckyStrikeHarvest"/>
-<drop event="Harvest" name="resourceGoldNugget" prob=".007" count="1" tag="artOfMiningLuckyStrikeHarvest"/>
-<drop event="Destroy" count="0"/>
-<drop event="Fall" name="doSulfur" count="50" prob="0.4" stick_chance="0"/>
-<property name="SortOrder2" value="1210"/>
-</block>
-<block name="terrDoOreBauxite">
-<property name="Extends" value="terrOreIron"/>
-<property name="DescriptionKey" value="terrDoOreBauxiteDesc"/>
-<property name="CustomIcon" value="terrOreIron"/>
-<property name="CustomIconTint" value="d08060"/>
-<property name="MapColor" value="190,90,60"/>
-<property name="Material" value="MoreStone"/>
-<property name="Texture" value="33,184,184,184,184,184"/>
-<dropextendsoff/>
-<drop event="Harvest" name="doBauxite" count="45" tag="oreWoodHarvest"/>
-<drop event="Harvest" name="resourceRockSmall" count="14" tag="oreWoodHarvest"/>
-<drop event="Harvest" name="resourceRawDiamond" prob=".005" count="1" tag="artOfMiningLuckyStrikeHarvest"/>
-<drop event="Harvest" name="resourceSilverNugget" prob=".01" count="1" tag="artOfMiningLuckyStrikeHarvest"/>
-<drop event="Harvest" name="resourceGoldNugget" prob=".007" count="1" tag="artOfMiningLuckyStrikeHarvest"/>
-<drop event="Destroy" count="0"/>
-<drop event="Fall" name="doBauxite" count="45" prob="0.4" stick_chance="0"/>
-<property name="SortOrder2" value="1220"/>
-</block>
-<block name="terrDoOreTungsten">
-<property name="Extends" value="terrOreIron"/>
-<property name="DescriptionKey" value="terrDoOreTungstenDesc"/>
-<property name="CustomIcon" value="terrOreLead"/>
-<property name="CustomIconTint" value="7f93a8"/>
-<property name="MapColor" value="90,110,130"/>
-<property name="Material" value="MoreMetal"/>
-<property name="Texture" value="316,34,34,34,34,34"/>
-<dropextendsoff/>
-<drop event="Harvest" name="doTungsten" count="25" tag="oreWoodHarvest"/>
-<drop event="Harvest" name="resourceRockSmall" count="14" tag="oreWoodHarvest"/>
-<drop event="Harvest" name="resourceRawDiamond" prob=".005" count="1" tag="artOfMiningLuckyStrikeHarvest"/>
-<drop event="Harvest" name="resourceSilverNugget" prob=".01" count="1" tag="artOfMiningLuckyStrikeHarvest"/>
-<drop event="Harvest" name="resourceGoldNugget" prob=".007" count="1" tag="artOfMiningLuckyStrikeHarvest"/>
-<drop event="Destroy" count="0"/>
-<drop event="Fall" name="doTungsten" count="25" prob="0.4" stick_chance="0"/>
-<property name="SortOrder2" value="1230"/>
-</block>
-</append>
-</configs>
-<configs>
-<append xpath="/item_modifiers">
-<item_modifier name="doCarbideTip" installable_tags="tool,perkBrawler,perkJavelinMaster,perkDeepCuts" modifier_tags="damage,durability" blocked_tags="noMods,noBlades" type="attachment">
-<property name="Extends" value="modGeneralMaster"/>
-<property name="DescriptionKey" value="doCarbideTipDesc"/>
-<property name="CustomIcon" value="modMeleeDiamondTip"/>
-<property name="CustomIconTint" value="8fa6ba"/>
-<property name="EconomicValue" value="2400"/>
-<effect_group tiered="false">
-<passive_effect name="BlockDamage" operation="perc_add" value=".3"/>
-<passive_effect name="DegradationPerUse" operation="perc_add" value="-.3" tags="perkMiner69r,perkSalvageOperations,perkElectrocutioner,perkJavelinMaster,perkPummelPete,perkSkullCrusher,perkDeepCuts,perkBrawler,admin"/>
-</effect_group>
-</item_modifier>
-<item_modifier name="doAluminumPlates" installable_tags="armor" modifier_tags="resistance" blocked_tags="noMods,heavyArmor" type="attachment">
-<property name="Extends" value="modGeneralMaster"/>
-<property name="DescriptionKey" value="doAluminumPlatesDesc"/>
-<property name="CustomIcon" value="modArmorPlatingReinforced"/>
-<property name="CustomIconTint" value="dfeaf2"/>
-<property name="EconomicValue" value="1200"/>
-<effect_group tiered="false">
-<passive_effect name="PhysicalDamageResist" operation="base_add" value="3"/>
-</effect_group>
-</item_modifier>
-<item_modifier name="doLightFrame" installable_tags="varmor" modifier_tags="armor" blocked_tags="noMods" type="attachment">
-<property name="Extends" value="modGeneralMaster"/>
-<property name="DescriptionKey" value="doLightFrameDesc"/>
-<property name="CustomIcon" value="modVehicleArmor"/>
-<property name="CustomIconTint" value="dfeaf2"/>
-<property name="EconomicValue" value="2000"/>
-<effect_group tiered="false">
-<passive_effect name="VehicleMotorTorquePer" operation="perc_add" value=".1"/>
-<passive_effect name="VehicleVelocityMaxPer" operation="perc_add" value=".08"/>
-</effect_group>
-</item_modifier>
-</append>
-</configs>
-<configs>
-<append xpath="/items">
-<item name="doCopper">
-<property name="HoldType" value="45"/>
-<property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
-<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
-<property name="Material" value="MresourceCoal"/>
-<property name="CustomIcon" value="resourceScrapBrass"/>
-<property name="CustomIconTint" value="e07a3c"/>
-<property name="DescriptionKey" value="doCopperDesc"/>
-<property name="Stacknumber" value="6000"/>
-<property name="EconomicValue" value="10"/>
-<property name="EconomicBundleSize" value="10"/>
-<property name="Group" value="Resources"/>
-<property name="SoundPickup" value="brass_grab"/>
-<property name="SoundPlace" value="brass_place"/>
-</item>
-<item name="doSulfur">
-<property name="HoldType" value="45"/>
-<property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
-<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
-<property name="Material" value="MresourceCoal"/>
-<property name="CustomIcon" value="resourcePotassiumNitratePowder"/>
-<property name="CustomIconTint" value="f2dc3c"/>
-<property name="DescriptionKey" value="doSulfurDesc"/>
-<property name="Stacknumber" value="6000"/>
-<property name="EconomicValue" value="10"/>
-<property name="EconomicBundleSize" value="10"/>
-<property name="Group" value="Resources"/>
-<property name="SoundPickup" value="coal_grab"/>
-<property name="SoundPlace" value="coal_place"/>
-</item>
-<item name="doBauxite">
-<property name="HoldType" value="45"/>
-<property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
-<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
-<property name="Material" value="MresourceCoal"/>
-<property name="CustomIcon" value="resourceScrapIron"/>
-<property name="CustomIconTint" value="c4603c"/>
-<property name="DescriptionKey" value="doBauxiteDesc"/>
-<property name="Stacknumber" value="6000"/>
-<property name="EconomicValue" value="12"/>
-<property name="EconomicBundleSize" value="10"/>
-<property name="Group" value="Resources"/>
-<property name="SoundPickup" value="coal_grab"/>
-<property name="SoundPlace" value="coal_place"/>
-</item>
-<item name="doTungsten">
-<property name="HoldType" value="45"/>
-<property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
-<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
-<property name="Material" value="MresourceCoal"/>
-<property name="CustomIcon" value="resourceScrapLead"/>
-<property name="CustomIconTint" value="5f7386"/>
-<property name="DescriptionKey" value="doTungstenDesc"/>
-<property name="Stacknumber" value="6000"/>
-<property name="EconomicValue" value="25"/>
-<property name="EconomicBundleSize" value="10"/>
-<property name="Group" value="Resources"/>
-<property name="SoundPickup" value="lead_grab"/>
-<property name="SoundPlace" value="lead_place"/>
-</item>
-<item name="doAluminum">
-<property name="HoldType" value="45"/>
-<property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
-<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
-<property name="Material" value="Mmetal"/>
-<property name="CustomIcon" value="resourceForgedIron"/>
-<property name="CustomIconTint" value="eef4f8"/>
-<property name="DescriptionKey" value="doAluminumDesc"/>
-<property name="Stacknumber" value="500"/>
-<property name="EconomicValue" value="160"/>
-<property name="EconomicBundleSize" value="1"/>
-<property name="Group" value="Resources"/>
-<property name="SoundPickup" value="forgedmetal_grab"/>
-<property name="SoundPlace" value="forgedmetal_place"/>
-</item>
-<item name="doCarbide">
-<property name="HoldType" value="45"/>
-<property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
-<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
-<property name="Material" value="Mmetal"/>
-<property name="CustomIcon" value="resourceForgedSteel"/>
-<property name="CustomIconTint" value="6a7480"/>
-<property name="DescriptionKey" value="doCarbideDesc"/>
-<property name="Stacknumber" value="500"/>
-<property name="EconomicValue" value="420"/>
-<property name="EconomicBundleSize" value="1"/>
-<property name="Group" value="Resources"/>
-<property name="SoundPickup" value="forgedmetal_grab"/>
-<property name="SoundPlace" value="forgedmetal_place"/>
-</item>
-</append>
-</configs>
-<configs>
-<append xpath="/recipes">
-<recipe name="resourceScrapBrass" count="10" craft_area="chemistryStation" craft_time="12" tags="chemStationCrafting">
-<ingredient name="doCopper" count="10"/>
-<ingredient name="resourceCoal" count="1"/>
-</recipe>
-<recipe name="resourceElectricParts" count="1" craft_area="workbench" craft_time="10" tags="workbenchCrafting">
-<ingredient name="doCopper" count="15"/>
-<ingredient name="resourceScrapPolymers" count="5"/>
-</recipe>
-<recipe name="resourceGunPowder" count="4" craft_area="chemistryStation" craft_time="4" tags="chemStationCrafting">
-<ingredient name="doSulfur" count="2"/>
-<ingredient name="resourceCoal" count="2"/>
-<ingredient name="resourcePotassiumNitratePowder" count="2"/>
-</recipe>
-<recipe name="resourceAcid" count="1" craft_area="chemistryStation" craft_time="30" tags="chemStationCrafting">
-<ingredient name="doSulfur" count="25"/>
-<ingredient name="drinkJarBoiledWater" count="1"/>
-</recipe>
-<recipe name="doAluminum" count="1" craft_area="chemistryStation" craft_time="25" tags="chemStationCrafting">
-<ingredient name="doBauxite" count="12"/>
-<ingredient name="resourceCoal" count="3"/>
-</recipe>
-<recipe name="doCarbide" count="1" craft_area="chemistryStation" craft_time="45" tags="chemStationCrafting">
-<ingredient name="doTungsten" count="15"/>
-<ingredient name="resourceCoal" count="10"/>
-</recipe>
-<recipe name="doLightFrame" count="1" craft_area="workbench" craft_time="90" tags="workbenchCrafting">
-<ingredient name="doAluminum" count="12"/>
-<ingredient name="resourceMechanicalParts" count="6"/>
-<ingredient name="resourceDuctTape" count="4"/>
-</recipe>
-<recipe name="doAluminumPlates" count="1" craft_area="workbench" craft_time="60" tags="workbenchCrafting">
-<ingredient name="doAluminum" count="8"/>
-<ingredient name="resourceDuctTape" count="3"/>
-<ingredient name="resourceCloth" count="10"/>
-</recipe>
-<recipe name="doCarbideTip" count="1" craft_area="workbench" craft_time="90" tags="workbenchCrafting">
-<ingredient name="doCarbide" count="4"/>
-<ingredient name="resourceForgedSteel" count="5"/>
-<ingredient name="resourceMechanicalParts" count="4"/>
-</recipe>
-<recipe name="ammo9mmBulletAP" count="20" craft_area="workbench" craft_time="50" tags="learnable,workbenchCrafting">
-<ingredient name="doCarbide" count="1"/>
-<ingredient name="resourceBulletTip" count="20"/>
-<ingredient name="resourceGunPowder" count="30"/>
-<ingredient name="resourceBulletCasing" count="20"/>
-</recipe>
-<recipe name="ammo762mmBulletAP" count="20" craft_area="workbench" craft_time="50" tags="learnable,workbenchCrafting">
-<ingredient name="doCarbide" count="1"/>
-<ingredient name="resourceBulletTip" count="20"/>
-<ingredient name="resourceGunPowder" count="70"/>
-<ingredient name="resourceBulletCasing" count="20"/>
-</recipe>
-</append>
-</configs>
-MZê       ˇˇ  ∏       @                                   Ä   ∫ ¥	Õ!∏LÕ!This program cannot be run in DOS mode.
-$       PE  L m8         ‡ " 0  4         JR       `                           †          `Ö                           ¯Q  O    `                     Ä     ‹Q                                                               H           .text   P2       4                    `.rsrc      `      6              @  @.reloc      Ä      :              @  B                ,R      H     ¸-  ‡#                                                         (  
-*^(  
-ç1  %ú}  *:(  
-}  *:(  
-}  *:(  
-}  *{  *"}  *  0 ù     (  
-
-}  }  }  (  -r  p(
-  ﬁg(  
--(  (  +-r'  p(
-  ﬁC(  }	  (  }
-  (  }  ﬁ	o  
-o  
-(
-  ﬁ *       ! gà   0 ⁄     {  -	(  3(  * ,(  +(  (  rÉ  p{  rù  p-r°  p+r©  p(  
-(  
-ﬁw
-(  ,(  (  ﬁBç4  %rÉ  p¢%{  ¢%rØ  p¢%o  
-o  
-¢%rÂ  p¢(  
-(  
-ﬁ o  
-%-&o  
-o  
-(
-  ﬁ (  *      ] t B     C\ w  ˆ}  ç4  %rÉ  p¢%{  ¢%rÎ  p¢%¢%r p¢(  
-(  
-*~,8o  
-%-&o  
-s  
-z*Í(  s  
-{  {	  (  {
-  (  {  (  (  
-&*z(  s  
-{  (  (  
-*J(   
--s!  
-**Fr	 p{  ("  
-*   0 ∂     ~  ,*r' p(  (#  
-,hr9 p(  %-&+
-r' po$  
-
--ﬁvo%  
-‘ç1  +	éi	Yo&  
-%-ﬁO	X	éi2ﬂ('  
-&ﬁ
-,o(  
-‹()  
-~  %-&~  ˛  s*  
-%Ä  o+  
-%Ä  **     7 By 
-    0 )     s   
-}  ()  
-o,  
-˛!  s-  
-(  +*   0 6    o/  
-%-&+o0  
-%-&s1  
-z
-o2  
-o3  
-o4  
--(  ++o6  
-s7  
-8ò  ~  ë ˛   .ë+  ˛  X%ë`ho8  
-X	(9  
-o:  
- o;  
-&(<  
-		YE   ;   P   ,   P   ;   	YE      &   &            &      +$+"+++(=  
-ZX+(<  
-		.	.	Y5
-+
-
-,Fo>  
-(=  
-o?  
-	o2  
-%-&+o  
-o:  
-.o;  
-o  
-o:  
-&+V(<  
-
-3	o>  
-(=  
-o@  
-o:  
-&+/(<  
-	3	rg po:  
-&+1	(A  
-o:  
-&	
-o;  
-&Xéi?^˛ˇˇ(B  
-(C  
-	oD  
-oE  
-oF  
-(A  
-r{ pr poG  
-ﬁ,o(  
-‹*     ˆ1'    0 A       –D  (H  
-oI  
-~  ˛  sJ  
-(  +~  ˛  sL  
-(  +Ä  *   0 —     c ˇˇ  _!. ,  ." <  .$8û    ∏   .P ,  .8â    ∏   ."+".M+x(  (  sN  
-sO  
-
-+i(  (  sN  
-sO  
-
-+P(  (  sN  
-sO  
-
-+7(  "    "    "  Ä?"  Ä?s"  sN  
-sO  
-
-+
-˛  	
-*n"    "    "    "  Ä?s"  *‚ |P  
-(+  ."    +"   ? |Q  
-(+  ."    +"   ?X*  0 ∏     (R  
-,*~S  
-
-{T  
-3{U  
-3{V  
-23
-{W  
-.1rÅ p{U  
-åJ  {V  
-åJ  {W  
-åJ  (X  
-(  
-*~Y  
-~  %-&~  ˛7  sZ  
-%Ä  o[  
-~\  
-~  %-&~  ˛8  s]  
-%Ä  o^  
-*0 Y       ~  ,*rH p–M  (H  
-rR p4(  
-ç4  %rt p¢–	  (H  
-rñ ps  Ä  ~  o	  &*   0 ˙     {_  
--{`  
-(  (a  
-,
-(b  
-
-+*%{P  
-{Q  
-(#  (#  X"   @[(%  (%  X"   @[('  ('  X"   @[()  ()  X"   @[sc  
-}d  
-(  (  se  
-}f  
-(  (  se  
-}g  
-(  (  se  
-}h  
-(  (  se  
-}i  
-*(  
-*.s  Ä  *(  
-*¶oj  
-sk  
-(l  
-r' p(m  
--*r' p(  *6on  
-•  *"(o  
-*(  
-*^op  
-ol  
-{  (m  
-*ö}  }  }  }  }  *{  *"}  *{  *"}  *{  *"}  *{  *"}  *{  *"}  * 0 @   	  s7  
-
-rû po:  
-&r® po:  
-&(.  ,	 o;  
-&}o;  
-&oD  
-*0 ≈   
-  r∞ po:  
-&(#  
- ˛Q  oD  
-o:  
-&ræ po:  
-&(%  
- ˛Q  oD  
-o:  
-&r‘ po:  
-&('  
- ˛Q  oD  
-o:  
-&rË po:  
-&()  
- ˛Q  oD  
-o:  
-&r˛ po:  
-&(+  ˛J  oD  
-o:  
-&*.(0  ˛*& (3  * 0 m       (q  
-{  or  
- )UU•Z(q  
-{  or  
-X )UU•Z(q  
-{  or  
-X )UU•Z(q  
-{  or  
-X )UU•Z(s  
-{  ot  
-X*^u  ,•  (3  **   0 y       (q  
-{  {  ou  
-,_(q  
-{  {  ou  
-,G(q  
-{  {  ou  
-,/(q  
-{  {  ou  
-,(s  
-{  {  ov  
-**Æ(#  V(%  V('  V()  V(+  T*.s6  Ä  *(  
-*(  *(  * BSJB         v4.0.30319     l     #~  Ä    #Strings    à    #US ú     #GUID   ¨  4  #Blob         W¢		
-   ˙3      R         8   4      v      M   
-                             b      ©|	 (|	 ¨_	 §	   ˚Ø  W  1 … “ y|	 <í V
-í îí †
-í > x )– –
- í ^í
- „∏ Çm ∞ ∏@ Pè À–
- É ¯í Ù	í n é|	 è í í ˚|	 Ëí ® í ÈË 8   ¡   ˇ   N  Ø T   Ö
-  ∑ ¡   ∑ †  ∑ ç   Fí &û ö – ·í    Á	 $í
- ¿∏
- ∏ 1í …í µ í oí Ñ ;í 	í É ¶@ ôè ú	–
- =í í Œ   g
-  ´ ◊   í∑ ¸   ∑ Ó    Â   @	≠ <≠ õ aí € –    d        g
-5     ¿|	5     ‚|	5     v|	5     9
-A   Ä Á
-|	A   Ä ´«	A    ‡«	A   ! Ã  A    3   A     D  ï  " ! Ã  A  5 & Ÿ	†& °§& ˆÑSÄÿßSÄ‡ß! ®ß! h™! æ
-Æ! /≤! 	≤! _≤ Ô dÔ {Ô1 ≥	∂ Iø6 `√  « ®ß! 9À! xÀ! NÀ! "À! èÑ6 `Œ  “ f ‹P     ÜR	  X     ÜR	Ê p     ÜR	Î      ÜR	Ê é     ÜR	  ù     ÉßA •     ÅÆÒ ∞     ÉR	ˆ l!    É ∫
-	 p"    Å Q 
- Æ"    ë 7	 Œ"   Å π  	#   Å ó  (#   ë Í ;#    ÅÎR  P#    ë uv $$    ë  \$    ì  ∞&    ëX	$  '    ì û( ›'    ë è
-: ˘'    ì @ 4(    ÊΩN ¯(    ë O$ `)    ë `U f*    ÜR	  n*    ëX	$ z*    ÜR	  Ç*    É $ ] ¨*    É I e ∫*    É  m √*    ÜR	  À*    É Y s „*    ÜR	y 
-+    Ü¸Ç" +    ÜÜ" +    ÜµÇ# #+    ÜøÜ# ,+    ÜKÇ$ 4+    ÜTÜ$ =+    ÜyÇ% E+    ÜÉÜ% N+    Ü ç& V+    Ü)ë& `+    ∆ ﬂR ' ¨+    Å ,
-ò' },    ñÚû( â,    ñÊû* î,    ∆ ç, -    ∆ 
-¶, (-    Ê
-´- ≠-    Ü Æ
-±. Ÿ-    ëX	$3 Â-    ÜR	 3 Ì-    É 
- ø3 Ù-    É o «4    }   ®   æ
-   h    / 	 _   e   ¨      ®   Ò         ®   Ò         6   2   5	   2       ≤   w      ü   È   ∂      √   X   á   -   }   }   }   }   }   ∆   ≈
-    
-   ≈
-    
-   @   ⁄    √  X  á  -   w   w	 °   	 R	  R	  R	
- ) R	 1 R	 9 R	 A R	 I R	 Q R	 Y R	 a R	 y R	 	R	 !R	 9R	 i R	 Å R	 â Ê3 ë#
-; ± M È äR °í
-] ©<e °í
-j ©…e ± Up © Ÿu πR	~ ¡R	 ¡Ñ ¡ì ë Êù π R	• °í
-´ … Êª … o√ ¡ -… ¡ ÚÕ … ˜’ —I Ÿ”‹ Ò R	‚ ŸÉË Ÿπ	Û  R	‚ È∏â Å0Òd6˘R	 È ÚM © q
-;â ≈AÈ Eâ q
-;— R	  âY° äR — ±`— ±f° «lqÈ hx	™~	—äﬂèŸ XóWúÅ ﬂR –	¢!®°¯Ø© Oµ© r	Ω$ R	‚ ëß
-“, R	‚ ë»˛4 R	K< R	b4 h4 6l9	vA˛zQ‹Q:	ÑQL	ÑQ•Ñ°ô
-ái˛èD R	‚ L Ëbiπ∞T R	‚ \ ËbaYÔa6Ñ< gA< ÚqR	˜aF	ˇyR	aL
-aD
-aH
-aL
-˘ äR ÅR	 ÅäR °Êt° ]… ìd ˆ
-5d ?l ˆ
-5l ?d 
-Ll 
-L  ]  n  õ  õ ! õ' * ).  ﬂ.  Ë.  . # . + X. 3 f. ; s. C Ä. K X. S XC [ ãC 
- ãD  ñc [ ãc 
- ãc c ¢É [ ãÉ 
- ãÉ c …Ñ  ñ£ [ ã£ 
- ã£ c §  ñ¿ [ ã√ " ñ√  ú‡ [ ã " ê ê! ê#{ ãA êC[ ã`" êa êc[ ãd ñÉs ã°[ ã£[ ã¿" êƒ ê ê! ú$k A úa úÅ[ ãÑk °[ ã¡[ ã‡" ñ·[ ã[ ã†" ú¿" ú " ú`[ ãÄ[ ã†[ ã¿[ ã‡[ ã [ ã [ ã@[ ã`[ ãÄ[ ã†[ ã¿[ ã‡[ ã [ ã [ ã@[ ã`[ ãÄ[ ã) V ± Ó  p—$)      ≤œ  Ô”  ◊  √◊  X◊  á◊  -€          #   $   % 	  & 	  '   (   )   *   +   ,  ! ˘ Q«ıASô¢∫√.EÄ               «	             T√               ø                  s                  é               T#                  ’    
-       	 ' I ] k Ló Ìõ    <>9__1_0 <InitMod>b__1_0 <>9__23_0 <Ready>b__23_0 <>c__DisplayClass24_0 <.cctor>b__27_0 <Loaded>b__0 <>9__1_1 <InitMod>b__1_1 <.cctor>b__27_1 Nullable`1 IEnumerable`1 IEquatable`1 Predicate`1 ModEventHandlerDelegate`1 EqualityComparer`1 ModEventAbs`1 ModEvent`1 Item1 ToInt32 Func`2 ValueTuple`2 Dictionary`2 Item2 Vector2 uv2 uv3 uv4 SHA256 get_UTF8 <>9 <Module> System.IO _ get_Alpha set_Alpha SGameStartDoneData SGameStartingData _data HarmonyLib mscorlib <>c System.Collections.Generic get_Id Read Load get_Red set_Red Loaded refused wanted <Alpha>k__BackingField <Red>k__BackingField <Blue>k__BackingField <On>k__BackingField <Green>k__BackingField <Slot>k__BackingField Build Blend Append Find InitMod get_IsGenericMethod GetMethod HarmonyMethod method Replace modInstance source GetHashCode OpCode Enumerable IDisposable RuntimeTypeHandle GetTypeFromHandle Single get_Module UnityEngine.CoreModule get_Name GetName AssemblyName name UnityEngine GameStartDone get_OperandType EGameReleaseType ValueType get_DeclaringType HarmonyPatchType GetType Share System.Core before texture MethodBase Dispose Refuse Create rewrite EmbeddedAttribute CompilerGeneratedAttribute AttributeUsageAttribute DebuggableAttribute NullableAttribute AssemblyTitleAttribute PreserveAttribute TargetFrameworkAttribute AssemblyFileVersionAttribute AssemblyInformationalVersionAttribute AssemblyConfigurationAttribute RefSafetyRulesAttribute TupleElementNamesAttribute CompilationRelaxationsAttribute AssemblyProductAttribute NullableContextAttribute IsReadOnlyAttribute AssemblyCompanyAttribute RuntimeCompatibilityAttribute Byte get_Blue set_Blue get_Value get_HasValue GetValue value add_AssemblyResolve Remove Of Flag Encoding System.Runtime.Versioning Warning ResolveString ToString UnityEngine.Scripting GameStarting Log CorePatch Unpatch ComputeHash get_Length IModApi obj Look look Transvoxel bTopSoil DeepOres.dll GetManifestResourceStream get_Item System HashAlgorithm get_On set_On get_Green set_Green AppDomain get_CurrentDomain VoxelMeshTerrain Version cVersionInformation System.Reflection MissingMethodException InvalidOperationException get_InnerException known FieldInfo MethodInfo MemberInfo Assembly-CSharp System.Linq ResolveMember StringBuilder builder GameManager other Carrier RegisterHandler ResolveEventHandler after BitConverter get_IsDedicatedServer pair Major Color color Minor .ctor .cctor System.Diagnostics GetFields System.Runtime.CompilerServices OpCodes DebuggingModes codes GetAssemblies DeepOres GetBytes NullableFlags BindingFlags ResolveEventArgs Microsoft.CodeAnalysis Equals Contains PrintMembers IndustrialAge.ServerAdapters AttributeTargets Constants GetGenericArguments ModEvents At Concat Format Object Select Deconstruct Set target left right System.Reflection.Emit IsExternalInit get_Default GetValueOrDefault Fingerprint get_Slot set_Slot slot Part Out System.Text uv Show BuildVertex Mix GetILAsByteArray Ready ready GetMethodBody System.Security.Cryptography why Assembly Apply 0Harmony ToDictionary LogLibrary Entry op_Equality op_Inequality Empty    %H a r m o n y   i s   m i s s i n g  [t h i s   v e r s i o n   o f   t h e   g a m e   h a s   o t h e r   c o d e   t h e r e  [ C o r e P a t c h ]       o f f  o n  5  c o u l d   n o t   b e   t a k e n   b a c k   (  ) .    s t a y s   o f f ,    .  I n d u s t r i a l A g e .  0 H a r m o n y  -I n d u s t r i a l A g e . C o r e C o d e  s i g n a t u r e  -  Ä≈[ D e e p O r e s ]   T h e   o r e s   l o o k   l i k e   c o m m o n   o n e s .   T h i s   b u i l d   i s   f o r   V 3 . 5 0   b 1 6 ,   t h e   g a m e   i s   V { 0 } . { 1 }   b { 2 } .  	O r e s  !G e t C o l o r F o r T e x I d  !6 F 9 A F 2 6 2 E 5 A 6 E D 6 8  M i x  	L o o k    {    R e d   =    ,   G r e e n   =    ,   B l u e   =    ,   A l p h a   =    ,   S l o t   =      €gq÷:Dπ¬Ï¶)÷       9 Äô0	EY EEÄÕ  
-  U  YY     Y IÄŸ  IE]]]]	 EÄÂ II I 	a ee a  
-  e  ÄÌ  y,  eÄÒe  ÄÒ 
-eUUimQqu  Ä˘    U    
-UMQ   i i  q   Å uUU    m  Å	    UÅ	 ÄÅÄŸ
-ÅÄÅQÄÕÄÕ Å 
-ÄÅQÅQM ÄÕ Å 
-Q ÄâÄç00ÄâÄç00	Äç00  ÄâÄç00   Ä©  Ä©Å% 	Å-ÄΩÄπÄΩÅ1ÄπÄΩ	Å-Ä¡ÄπÄ¡Å1ÄπÄ¡Äç0000ÄâÄç00    Å9 Å=      ÅAiÅI	  ÅI   ÅI   ∑z\V4‡â0 H a r m o n y ,I n d u s t r i a l A g e . C o r e C o d e     EIMQ(y4	ÄπÄΩ	ÄπÄ¡    EU  IU ]I e E   ÄâÄç00 0 Äç00 Ä• Ä± e} QÄÅ Q e        i 00  0  ÄΩ Ä¡( ( ( (         TWrapNonExceptionThrows      G .NETStandard,Version=v2.1 TFrameworkDisplayName.NET Standard 2.1 DeepOres   Release   1.0.0.0  
- 1.0.0               & Ñk   TAllowMultiple T	Inherited & L   TAllowMultiple T	Inherited &     TAllowMultiple T	Inherited     TopSide                                      R          :R                          ,R            _CorDllMain mscoree.dll     ˇ%                                                                                                                                                                                                                                                                                                                                                                                                                                                                       Ä                  0  Ä                   H   X`  ¿          ¿4   V S _ V E R S I O N _ I N F O     ΩÔ˛                 ?                         D    V a r F i l e I n f o     $    T r a n s l a t i o n       ∞    S t r i n g F i l e I n f o   ¸   0 0 0 0 0 4 b 0   2 	  C o m p a n y N a m e     D e e p O r e s     : 	  F i l e D e s c r i p t i o n     D e e p O r e s     0   F i l e V e r s i o n     1 . 0 . 0 . 0   :   I n t e r n a l N a m e   D e e p O r e s . d l l     (   L e g a l C o p y r i g h t       B   O r i g i n a l F i l e n a m e   D e e p O r e s . d l l     2 	  P r o d u c t N a m e     D e e p O r e s     0   P r o d u c t V e r s i o n   1 . 0 . 0   8   A s s e m b l y   V e r s i o n   1 . 0 . 0 . 0                                                                                                                                                                                                                                            P     L2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <xml>
-<Name value="DeepOres"/>
-<DisplayName value="Deep Ores"/>
-<Version value="0.1.1"/>
-<Description value="Copper, sulfur, bauxite and tungsten in the ground, and what they are good for: brass, acid, electrical parts, light vehicle frames, better plates and tool tips of carbide."/>
-<Author value="Avolicious"/>
-<SkipWithAntiCheat value="true"/>
-</xml>
