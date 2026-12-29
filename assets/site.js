@@ -208,7 +208,33 @@ for (const b of document.querySelectorAll('[data-os]')) b.onclick = () => { syst
 if (user) user.oninput = steps;
 const root = document.documentElement;
 steps();
-fetch('/join.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(join => {
+const versionPattern = /^(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d{0,8})){2}$/;
+function newer(version, shown) {
+if (!versionPattern.test(shown)) return false;
+const left = version.split('.'), right = shown.split('.');
+for (let i = 0; i < 3; i++) {
+if (+left[i] !== +right[i]) return +left[i] > +right[i];
+}
+return false;
+}
+function refreshChangelog(version) {
+if (typeof version !== 'string' || !versionPattern.test(version)) return;
+const shown = picker && document.querySelector('details.release')?.id.slice(1);
+if (shown && newer(shown, version)) return;
+for (const link of document.querySelectorAll('a[href]')) {
+if (link.origin !== location.origin || !/^\/(de\/)?changelog\/$/.test(link.pathname) ||
+link.getAttribute('href').startsWith('#')) continue;
+const url = new URL(link.href);
+url.searchParams.set('release', version);
+if (link.href !== url.href) link.href = url.href;
+}
+if (!shown || !newer(version, shown)) return;
+const url = new URL(location.href);
+if (url.searchParams.get('release') === version) return; // propagation delay, never loop
+url.searchParams.set('release', version);
+location.replace(url.href);
+}
+function showDownloads(join) {
 const web = address => /^https:\/\//.test(address || '');
 if (web(join.serverZip)) for (const link of document.querySelectorAll('[data-server]')) link.href = join.serverZip;
 else root.classList.remove('served');
@@ -223,11 +249,33 @@ if (!time.hidden) {
 time.dateTime = day;
 time.textContent = new Date(day + 'T12:00').toLocaleDateString(german ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 }
-link.href = link.pathname + (known ? '#v' + join.release : '');
+link.href = link.pathname + link.search + (known ? '#v' + join.release : '');
 }
 if (join.folder) systems.win.folder = join.folder;
 steps();
-}).catch(() => root.classList.remove('out', 'served'));
+}
+let checkingRelease = false;
+async function checkRelease(initial = false) {
+if (checkingRelease) return;
+checkingRelease = true;
+try {
+const response = await fetch('/join.json', { cache: 'no-store' });
+if (!response.ok) throw new Error('Release unavailable');
+const join = await response.json();
+refreshChangelog(join.release);
+if (initial) showDownloads(join);
+} catch {
+if (initial) root.classList.remove('out', 'served');
+} finally {
+checkingRelease = false;
+}
+}
+checkRelease(true);
+if (picker) {
+window.addEventListener('pageshow', event => { if (event.persisted) checkRelease(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkRelease(); });
+setInterval(() => { if (!document.hidden) checkRelease(); }, 300000);
+}
 for (const gallery of document.querySelectorAll('.compare')) {
 const picks = gallery.querySelector('.compare-picks');
 const buttons = [...picks.children];
