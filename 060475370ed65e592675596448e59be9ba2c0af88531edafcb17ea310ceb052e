@@ -1,0 +1,126 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+wiki_FrontierBiomes_title,UI,Wiki,,,,Windfall Pines and Bone Wash,,Windbruch und Knochenrinne,,,,,,,,,,,
+wiki_FrontierBiomes,UI,Wiki,,,,Two rare patches of land. You know them by what lies on the ground.,,"Zwei seltene Landstriche. Du erkennst sie an dem, was am Boden liegt.",,,,,,,,,,,
+wiki_FrontierBiomes_text,UI,Wiki,,,,"Pines, oaks and firs grow more densely in two woodland areas. Places you have already visited stay as they are.\n# Look for\n- Windfall Pines, in the pine forest: tall dry pines above low junipers and stumps\n- Bone Wash, in the desert: cattle skulls and bleached driftwood between cacti\nMap, compass, weather and dangers are those of the land around them.",,"In zwei Waldgebieten wachsen Kiefern, Eichen und Tannen dichter. Bereits erkundete Gebiete bleiben unverändert.\n# Achte auf\n- Windbruch, im Kiefernwald: hohe trockene Kiefern über Wacholder und Stümpfen\n- Knochenrinne, in der Wüste: Tierschädel und bleiches Treibholz zwischen Kakteen\nKarte, Kompass, Wetter und Gefahren entsprechen dem Land ringsum.",,,,,,,,,,,
+wiki_FrontierBiomes_info,UI,Wiki,,,,"section=world;order=12;see=FrontierLands,DrownedOrchards",,,,,,,,,,,,,
+<configs>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .38' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeOakLrg01' and @prob='.004']/@prob">.0056</set>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .38' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeMountainPine48m' and @prob='.007']/@prob">.0098</set>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .38' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeFirLrg01' and @prob='.007']/@prob">.0098</set>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .38' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeMountainPine41m' and @prob='.008']/@prob">.0112</set>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .38' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeMountainPine31m' and @prob='.01']/@prob">.014</set>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .38' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeMountainPineDry21m' and @prob='.01']/@prob">.014</set>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .38' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeOakMed01' and @prob='.01']/@prob">.014</set>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .38' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeOakMed02' and @prob='.01']/@prob">.014</set>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .38' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeMountainPine27m' and @prob='.013']/@prob">.0182</set>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .38' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeOakSml01' and @prob='.017']/@prob">.0238</set>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .38' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeMountainPine19m' and @prob='.018']/@prob">.0252</set>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .38' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeMountainPine12m' and @prob='.023']/@prob">.0322</set>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .46' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeOakSml01' and @prob='.012']/@prob">.0168</set>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .46' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeMountainPine19m' and @prob='.015']/@prob">.021</set>
+<set xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]/biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8][count(layers/layer)=4 and not(layers/layer/*)][layers/layer[1][@depth='1' and @blockname='terrForestGround']][layers/layer[2][@depth='3' and @blockname='terrDirt']][layers/layer[3][@depth='*' and @blockname='terrStone']][layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      [subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]]
+      /subbiome[@noise='.014, 0, .46' and not(@noiseoffset)]/decorations/decoration[@type='block' and @blockname='treeMountainPine12m' and @prob='.018']/@prob">.0252</set>
+<insertAfter xpath="/worldgeneration/biomes[count(biome[@name='pine_forest'])=1]
+      /biome[@name='pine_forest' and @biomemapcolor='#004000' and count(subbiome)=8]
+      [count(layers/layer)=4 and not(layers/layer/*)]
+      [layers/layer[1][@depth='1' and @blockname='terrForestGround']]
+      [layers/layer[2][@depth='3' and @blockname='terrDirt']]
+      [layers/layer[3][@depth='*' and @blockname='terrStone']]
+      [layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      /subbiome[last()][@noise='.014, 0, .46' and not(@noiseoffset)]">
+<subbiome noise=".014, .62, .74">
+<layers>
+<layer depth="1" blockname="terrForestGround"/>
+<layer depth="3" blockname="terrDirt"/>
+<layer depth="*" blockname="terrStone"/>
+<layer depth="3" blockname="terrBedrock"/>
+</layers>
+<decorations>
+<decoration type="block" blockname="treeStump" prob=".0006" rotatemax="7"/>
+<decoration type="block" blockname="cntForestRandomLootHelper" prob=".00025"/>
+<decoration type="block" blockname="resourceRock01" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="resourceRock02" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="plantedCotton3Harvest" prob=".001" rotatemax="7"/>
+<decoration type="block" blockname="cntBirdnest" prob=".001"/>
+<decoration type="block" blockname="plantedChrysanthemum3Harvest" prob=".001" rotatemax="7"/>
+<decoration type="block" blockname="plantedSnowberry3Harvest" prob=".002" rotatemax="7"/>
+<decoration type="block" blockname="treeMountainPineDry21m" prob=".0037" rotatemax="7"/>
+<decoration type="block" blockname="treeJuniper4m" prob=".002" rotatemax="7"/>
+<decoration type="block" blockname="treeDeadTree01" prob=".0009" rotatemax="7"/>
+<decoration type="block" blockname="treeAzalea" prob=".0008" rotatemax="3"/>
+<decoration type="block" blockname="treeTallGrassDiagonal" prob=".08"/>
+<decoration type="block" blockname="treeShortGrass" prob=".28"/>
+</decorations>
+</subbiome>
+</insertAfter>
+<insertAfter xpath="/worldgeneration/biomes[count(biome[@name='desert'])=1]
+      /biome[@name='desert' and @biomemapcolor='#FFE477' and count(subbiome)=7]
+      [count(layers/layer)=4 and not(layers/layer/*)]
+      [layers/layer[1][@depth='4' and @blockname='terrDesertGround']]
+      [layers/layer[2][@depth='*' and @blockname='terrSandStone']]
+      [layers/layer[3][@depth='1' and @blockname='terrSandStone']]
+      [layers/layer[4][@depth='3' and @blockname='terrBedrock']]
+      /subbiome[last()][@noise='.04, 0, .3' and not(@noiseoffset)]">
+<subbiome noise=".04, .68, .82">
+<layers>
+<layer depth="4" blockname="terrDesertGround"/>
+<layer depth="*" blockname="terrSandStone"/>
+<layer depth="1" blockname="terrSandStone"/>
+<layer depth="3" blockname="terrBedrock"/>
+</layers>
+<decorations>
+<decoration type="block" blockname="cntDesertRandomLootHelper" prob=".00025"/>
+<decoration type="block" blockname="decoCowSkull" prob=".0013" rotatemax="3"/>
+<decoration type="block" blockname="resourceRock02" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="resourceRock03" prob=".00033" rotatemax="3"/>
+<decoration type="block" blockname="treeCactus01" prob=".00045" rotatemax="3"/>
+<decoration type="block" blockname="treeCactus04" prob=".00045" rotatemax="3"/>
+<decoration type="block" blockname="cntBirdnest" prob=".001"/>
+<decoration type="block" blockname="plantedYucca3Harvest" prob=".002" rotatemax="3"/>
+<decoration type="block" blockname="plantedAloe3Harvest" prob=".003" rotatemax="3"/>
+<decoration type="block" blockname="driftwood" prob=".004" rotatemax="7"/>
+<decoration type="block" blockname="driftwood2" prob=".004" rotatemax="7"/>
+<decoration type="block" blockname="driftwood3" prob=".003" rotatemax="7"/>
+<decoration type="block" blockname="plantShrubDead" prob=".007" rotatemax="7"/>
+<decoration type="block" blockname="treeDesertShrub" prob=".008" rotatemax="7"/>
+<decoration type="block" blockname="treeBrownGrassDiagonal" prob=".015"/>
+</decorations>
+</subbiome>
+</insertAfter>
+</configs>
+<xml>
+<Name value="FrontierBiomes"/>
+<DisplayName value="Frontier Biomes"/>
+<Version value="0.2.0"/>
+<Description value="Denser pine woods, Windfall Pines and Bone Wash for fresh worlds."/>
+<Author value="Avolicious"/>
+</xml>
