@@ -23,32 +23,52 @@ return result;
 }
 const expected = ordinary();
 let checksum = 0;
+let previous = 0;
+function now() {
+const tick = performance.now();
+if (!Number.isFinite(tick) || tick < previous) throw Error('Clock reading');
+previous = tick;
+return tick;
+}
 function sample(sort, loops) {
-const start = performance.now();
+const start = now();
 let result;
 for (let i = 0; i < loops; i++) {
 result = sort();
 checksum += result[i % count];
 }
-const elapsed = performance.now() - start;
+const elapsed = now() - start;
 if (!expected.every((id, i) => result[i] === id)) throw Error('Different ordering');
 return elapsed;
 }
-let loops = 128;
-while (loops < 65536 && Math.min(sample(ordinary, loops), sample(grouped, loops)) < 6) loops *= 2;
+function rounds(loops) {
 const times = [[], []];
 for (let pair = 0; pair < 8; pair++) {
 for (const side of [pair % 2, 1 - pair % 2]) {
 const elapsed = sample(side ? grouped : ordinary, loops);
-if (!(elapsed > 0)) throw Error('Clock resolution');
-times[side].push(elapsed * 1000 / loops);
+if (elapsed === 0) return null;
+const time = elapsed * 1000 / loops;
+if (!Number.isFinite(time) || time <= 0) throw Error('Clock reading');
+times[side].push(time);
 }
 progress(pair + 1);
+}
+return times;
 }
 function median(data) {
 data.sort((a, b) => a - b);
 return (data[3] + data[4]) / 2;
 }
+const limit = 65536;
+let loops = 128;
+while (loops < limit && Math.min(sample(ordinary, loops), sample(grouped, loops)) < 6) loops *= 2;
+let times = rounds(loops);
+while (!times && loops < limit) {
+loops *= 2;
+progress(0);
+times = rounds(loops);
+}
+if (!times) throw Error('Clock resolution');
 return {before: median(times[0]), after: median(times[1]), loops, checksum};
 }
 self.onmessage = ({ data }) => {
