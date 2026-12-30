@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/assets/icon-180.png?v=e6ca7893">
 <link rel="preload" href="/assets/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=226edcbd">
-<script src="/assets/site.js?v=aaa0fdeb" defer></script><link rel="stylesheet" href="/assets/bench.css?v=83ed988c">
+<script src="/assets/site.js?v=aaa0fdeb" defer></script><link rel="stylesheet" href="/assets/bench.css?v=bcf9a71a">
 <script src="/assets/bench.js?v=19b6cc4c" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://7-days-to-die-next-gen.github.io/#site", "name": "7 Days to Die Next Gen", "url": "https://7-days-to-die-next-gen.github.io/", "inLanguage": ["en", "de"]}, {"@type": "WebPage", "@id": "https://7-days-to-die-next-gen.github.io/stats/", "url": "https://7-days-to-die-next-gen.github.io/stats/", "name": "Stats for nerds", "description": "Compare Vanilla with Next Gen, explore measured improvements and run a local CPU test.", "inLanguage": "en", "isPartOf": {"@id": "https://7-days-to-die-next-gen.github.io/#site"}}]}</script>
 </head><body>
@@ -41,10 +41,16 @@
 <main id="content">
 <div class="build-hero"><div class="log-width">
 <div class="build-intro"><div>
-<p class="build-tag">Development build 0.2.19 · Collection 1</p>
+<p class="build-tag">V3.50 b16 · Next Gen 0.2.20</p>
 <h1>Stats for <span>nerds</span></h1>
-<p class="lead">What happens when a player joins mid-shot, a lift restarts or two people grab the same battery bank?</p>
-<a class="bench-link" href="#hordes">Horde tests</a> <a class="bench-link" href="#improvements">See improvements</a> <a class="bench-link" href="#self-test">Run self-test <span aria-hidden="true">↓</span></a>
+<p class="lead">See what changes when zombies surround you, your storage refreshes or a character moves into view.</p>
+<div class="test-links" role="group" aria-label="Test sections">
+<a href="#multiplayer">Multiplayer</a>
+<a href="#server-scale">Server load</a>
+<a href="#hordes">Hordes</a>
+<a href="#improvements">Vanilla comparison</a>
+<a href="#self-test">Test my CPU</a>
+</div>
 </div>
 <div class="build-art" aria-hidden="true"><img src="/assets/items/iaHomeComputer.webp?v=6d427e45" width="240" height="240" alt="">
 <svg viewBox="0 0 320 320" fill="none" stroke="currentColor" stroke-linecap="round">
@@ -53,59 +59,113 @@
 <path d="M0 26h41m7 0h18M0 36h12m7 0h32M0 46h27" stroke-width="3" opacity=".58"/>
 <path d="M77 36l10 10 21-24" stroke-width="5" stroke-linejoin="round"/>
 </g></svg></div></div>
-<dl class="build-metrics" id="pack-checks"><div><dt>Test projects passed</dt><dd>248</dd></div><div><dt>Multiplayer scenarios</dt><dd>20</dd></div><div><dt>Projects compiled</dt><dd>106</dd></div><div><dt>Server mods loaded in simulation</dt><dd>138</dd></div><div><dt>Client mods loaded in simulation</dt><dd>137</dd></div></dl>
+<section class="outcomes" id="results" aria-labelledby="outcome-title">
+<h2 id="outcome-title">What changed in play?</h2>
+<p>Offline comparisons with the same inputs. Lower is better for each measure. These tests cannot predict your FPS.</p>
+<div><article>
+<h3>Character movement</h3>
+<p class="difference"><strong>−76.3 %</strong> vs. Vanilla</p>
+<p>Bytes allocated per animation sort</p>
+<dl><div><dt>Vanilla</dt><dd><span><i aria-hidden="true" style="width:100.000%"></i></span>3,472</dd></div><div><dt>0.2.19</dt><dd><span><i aria-hidden="true" style="width:23.733%"></i></span>824</dd></div><div><dt>0.2.20</dt><dd><span><i aria-hidden="true" style="width:23.733%"></i></span>824</dd></div></dl>
+<p>We sorted the same 96 animation parts with the original game method and both packs. The order matched every time.</p>
+<details><summary>How we checked</summary><p>Three runs per pack on Linux with the b16 game libraries. Each run paired seven batches of 2,000 sorts after warmup. Memory allocation stayed the same as in 0.2.19.</p></details>
+</article><article>
+<h3>Surrounded by zombies</h3>
+<p class="difference"><strong>−96.9 %</strong> vs. 0.2.19</p>
+<p>Zombie position reads per check</p>
+<dl><div><dt>Vanilla</dt><dd><span></span>Mod only</dd></div><div><dt>0.2.19</dt><dd><span><i aria-hidden="true" style="width:100.000%"></i></span>8,192</dd></div><div><dt>0.2.20</dt><dd><span><i aria-hidden="true" style="width:3.125%"></i></span>256</dd></div></dl>
+<p>We put eight zombies around each of 32 simulated players. Both packs agreed on who was surrounded in all five checks.</p>
+<details><summary>How we checked</summary><p>Players stood 16 m apart. We counted position reads and checked the penalty and its refresh. With four players and 32 zombies, both packs made 128 reads.</p></details>
+</article><article>
+<h3>Keeping ME open</h3>
+<p class="difference"><strong>−99.0 %</strong> vs. 0.2.19</p>
+<p>Bytes per unchanged refresh</p>
+<dl><div><dt>Vanilla</dt><dd><span></span>Mod only</dd></div><div><dt>0.2.19</dt><dd><span><i aria-hidden="true" style="width:100.000%"></i></span>6,250</dd></div><div><dt>0.2.20</dt><dd><span><i aria-hidden="true" style="width:0.960%"></i></span>60</dd></div></dl>
+<p>We opened 32 linked crates with 512 item types, refreshed the window, then changed one stack. Only an unchanged window got the short reply.</p>
+<details><summary>How we checked</summary><p>Request plus reply before compression. Opening took 6,250 bytes in both packs. After the change both clients received the new count. The exchange grew from 6,250 to 6,254 bytes.</p></details>
+</article></div>
+</section>
+</div></div>
+<section class="log-width build-run" id="multiplayer" aria-labelledby="run-title">
+<div class="run-heading"><div><h2 id="run-title">Multiplayer checks</h2>
+<p>Open a scenario to see what the simulated players did and what we checked. <a href="#recovery">See recovery tests</a></p></div>
+<div class="run-total"><strong>20 / 20</strong>scenarios passed</div></div>
+<details class="technical"><summary>Build and test records · Linux · V3.50 b16 · Collection 1</summary>
+<dl class="build-metrics" id="pack-checks"><div><dt>Test projects passed</dt><dd>251</dd></div><div><dt>Multiplayer scenarios</dt><dd>20</dd></div><div><dt>Projects compiled</dt><dd>106</dd></div><div><dt>Server mods loaded in simulation</dt><dd>138</dd></div><div><dt>Client mods loaded in simulation</dt><dd>137</dd></div></dl>
 <dl class="build-times">
 <div><dt>Full pack rehearsal</dt><dd>2.3 min</dd></div>
-<div><dt>All test projects</dt><dd>4.5 min</dd></div><div><dt>Multiplayer with build</dt><dd>37.746 s</dd></div>
+<div><dt>All test projects</dt><dd>5.6 min</dd></div><div><dt>Multiplayer with build</dt><dd>42.390 s</dd></div>
 </dl>
 <p class="build-files">Player files verified <strong>1,323</strong>
-<span>Full player download <strong>173.9 MiB</strong></span></p>
-</div></div>
+<span>Full player download <strong>174.0 MiB</strong></span></p>
+<details class="run-step" id="step-build">
+<summary><span>Build the test projects</span><span class="verified">Passed</span></summary>
+<p>We compiled the selected tests, Power Watch, Clan Fleet, Quest Care, Shared Access and Core Code from clean output folders. The dependencies were already cached.</p></details>
+<dl class="step-log"><div><dt>Build the test projects</dt><dd><time datetime="PT6.997S">6.997 s</time></dd></div><div><dt>Two clients, one host</dt><dd><time datetime="PT0.080S">80 ms</time></dd></div><div><dt>Billiards with packet loss</dt><dd><time datetime="PT2.704S">2.704 s</time></dd></div><div><dt>Four seats and a spectator</dt><dd><time datetime="PT0.290S">290 ms</time></dd></div><div><dt>Changing sled riders</dt><dd><time datetime="PT0.211S">211 ms</time></dd></div><div><dt>Moving crates and battery banks</dt><dd><time datetime="PT0.185S">185 ms</time></dd></div><div><dt>Two people waiting at the forge</dt><dd><time datetime="PT1.244S">1.244 s</time></dd></div><div><dt>Joining while the leader is offline</dt><dd><time datetime="PT0.565S">565 ms</time></dd></div><div><dt>Supplies for a parked drone</dt><dd><time datetime="PT1.722S">1.722 s</time></dd></div><div><dt>Interrupted backpack transfer</dt><dd><time datetime="PT0.181S">181 ms</time></dd></div><div><dt>Who gets the map ping?</dt><dd><time datetime="PT0.095S">95 ms</time></dd></div><div><dt>Rewiring a busy base</dt><dd><time datetime="PT0.370S">370 ms</time></dd></div><div><dt>Two turbines, one battery bank</dt><dd><time datetime="PT0.112S">112 ms</time></dd></div><div><dt>A truck in the lift doorway</dt><dd><time datetime="PT0.289S">289 ms</time></dd></div><div><dt>Switching voice channels</dt><dd><time datetime="PT1.453S">1.453 s</time></dd></div><div><dt>Server totals without private messages</dt><dd><time datetime="PT0.802S">802 ms</time></dd></div><div><dt>Sharing XP across two vehicles</dt><dd><time datetime="PT3.961S">3.961 s</time></dd></div><div><dt>Two players at a busy workbench</dt><dd><time datetime="PT4.244S">4.244 s</time></dd></div><div><dt>The last battery and a full crate</dt><dd><time datetime="PT5.548S">5.548 s</time></dd></div><div><dt>A different trader on the way home</dt><dd><time datetime="PT6.133S">6.133 s</time></dd></div><div><dt>Two copies of a power link</dt><dd><time datetime="PT5.175S">5.175 s</time></dd></div></dl>
+<p>These durations include whole test projects. Other work can run at the same time. We checked player files byte for byte and simulated loading the pack on both sides.</p>
+</details>
+<div class="run-timings"><details class="run-step" id="step-peers">
+<summary><span>Two clients, one host</span><span class="verified">Passed</span></summary>
+<p>Two client processes exchange settings packets with a simulated host. Only the admin can change loot. When the guest rejoins with sharing off, a late packet from the old connection must leave their pack status unknown.</p></details><details class="run-step" id="step-billiards">
+<summary><span>Billiards with packet loss</span><span class="verified">Passed</span></summary>
+<p>Each unreliable packet has a one-in-four chance of being dropped. A spectator watches and another player joins while the balls are rolling. Everyone must agree on where the balls stop.</p></details><details class="run-step" id="step-race">
+<summary><span>Four seats and a spectator</span><span class="verified">Passed</span></summary>
+<p>Four people play Supply Race while a fifth watches. We simulate turn requests and check that a spectator cannot move another player’s cargo.</p></details><details class="run-step" id="step-sled">
+<summary><span>Changing sled riders</span><span class="verified">Passed</span></summary>
+<p>We give two simulated peers the same input. Only the one controlling the sled may push it. When the rider gets off, the brake must engage. This checks the controls without simulating the terrain physics of a real descent.</p></details><details class="run-step" id="step-pickup">
+<summary><span>Moving crates and battery banks</span><span class="verified">Passed</span></summary>
+<p>An ally and the owner both try to pick up the same battery bank. A single battery in the last slot blocks pickup. Once empty, the bank goes to exactly one player. We also try to move a crate just as an ally puts something in it. The crate and its contents must stay together.</p></details><details class="run-step" id="step-turns">
+<summary><span>Two people waiting at the forge</span><span class="verified">Passed</span></summary>
+<p>Two visitors ask for a turn. The player at the forge gets one reminder. Both visitors hear when the station is free. A replaced forge or a new user must stop the notice.</p></details><details class="run-step" id="step-clans">
+<summary><span>Joining while the leader is offline</span><span class="verified">Passed</span></summary>
+<p>A player accepts an invitation after the leader leaves. The new member can see who is online. A second acceptance and an expired invitation must both fail.</p></details><details class="run-step" id="step-drone">
+<summary><span>Supplies for a parked drone</span><span class="verified">Passed</span></summary>
+<p>A repair drone takes 50 wood from the adjacent ME crate. We check that 20 reserved wood stay in place, that the drone leaves the steel alone and that the next check takes nothing.</p></details><details class="run-step" id="step-sleeper">
+<summary><span>Interrupted backpack transfer</span><span class="verified">Passed</span></summary>
+<p>A player moves items to or from a sleeping player's backpack. The connection drops or an old save arrives late. The transfer must count once and leave unrelated items alone.</p></details><details class="run-step" id="step-pings">
+<summary><span>Who gets the map ping?</span><span class="verified">Passed</span></summary>
+<p>Nearby party members and confirmed allies should receive the marker. Strangers, unanswered ally requests and players who are leaving must stay off the recipient list.</p></details><details class="run-step" id="step-power">
+<summary><span>Rewiring a busy base</span><span class="verified">Passed</span></summary>
+<p>Power Watch waits while a chunk unloads or a device is in use. When ten connections need repair, it fixes up to eight in one pass and finishes the rest without sending the first updates twice.</p></details><details class="run-step" id="step-wind">
+<summary><span>Two turbines, one battery bank</span><span class="verified">Passed</span></summary>
+<p>Two turbines each deliver 150 W. Their switch uses 1 W, leaving 299 W for the bank. Switching off the second feed must return the first turbine to its own output.</p></details><details class="run-step" id="step-lifts">
+<summary><span>A truck in the lift doorway</span><span class="verified">Passed</span></summary>
+<p>A truck is still in the save when the lift gets a call. The platform must wait until the truck loads, then bring it to the correct floor. In a second test, the gate must wait while a vehicle blocks the entrance. The next trip should succeed once the doorway is clear.</p></details><details class="run-step" id="step-voice">
+<summary><span>Switching voice channels</span><span class="verified">Passed</span></summary>
+<p>A synthetic microphone feeds a partial word into party chat. Releasing the key or switching to nearby chat must never send those samples to other listeners.</p></details><details class="run-step" id="step-feedback">
+<summary><span>Server totals without private messages</span><span class="verified">Passed</span></summary>
+<p>A guest who sent no reports asks for the list. Only four counts should reach them. We also check a reopened issue and what happens when the oldest report leaves a full history.</p></details><details class="run-step" id="step-vehicle">
+<summary><span>Sharing XP across two vehicles</span><span class="verified">Passed</span></summary>
+<p>A car crosses the 58 m sharing limit in both directions. We compare XP for the driver, the passenger and a teammate on foot before and after the server moves the car. Vehicle kills and shots should reach the same people. At 200 m a second driver also earns XP.</p></details><details class="run-step" id="step-station">
+<summary><span>Two players at a busy workbench</span><span class="verified">Passed</span></summary>
+<p>The local queue looks empty. The open window shows four batches of boards and two of nails. A second player must see these counts without changing either order or taking over the window. When the visitor requests cancellation, only the person at the station can return the ingredients. If the queue shifts, even an identical replacement must lose the marker.</p></details><details class="run-step" id="step-banks">
+<summary><span>The last battery and a full crate</span><span class="verified">Passed</span></summary>
+<p>We trace six different batteries to the point where the game requests a loot bag. We remove them one by one. Only the empty bank can move. Removing a full crate must request its contents exactly once. We also craft an industrial bank with six loose batteries in the backpack. All six must keep their quality and wear. The actual bags still need a game client.</p></details><details class="run-step" id="step-jobs">
+<summary><span>A different trader on the way home</span><span class="verified">Passed</span></summary>
+<p>We take a completed building job to a second shop and check which reward dialog the game selects. A shared copy and a special delivery must keep their original destination. This test stops before payout.</p></details><details class="run-step" id="step-wires">
+<summary><span>Two copies of a power link</span><span class="verified">Passed</span></summary>
+<p>The game's b16 code writes and reads the wiring data. Two simulated copies of the device must agree on the link. This checks the saved connection. Drawing the wire still needs a game client.</p></details></div>
+<aside class="run-scope" id="scope"><h3>What still needs a real game?</h3>
+<p>We loaded 427 data files and 162 mod classes on the simulated server and 427 files and 162 classes on the client. Both loaded without errors. The pack check covered 1491 files in 167 mod folders, including 96 managed libraries.</p>
+<p>No game clients or live server took part. Graphics, voice quality and connection delays still need testing in a real match.</p></aside>
+</section>
 
-<section class="log-width bench" id="hordes" aria-labelledby="wave-title">
-<p class="bench-kicker">Test builds after 0.2.16 · Linux x64</p>
-<h2 id="wave-title">Inside a horde</h2>
-<p class="bench-lead">Before → after for each mod on the same task. These offline tests measure individual parts of the game. Live FPS and server tick rates still need a real match.</p>
-<div class="wave-columns"><div><h3>Game client</h3><article class="wave-case">
-<p class="wave-mod">Dark Nights · 0.1.3</p><h4>Listening for zombies</h4>
-<div class="wave-pair"><strong>5,120 → 521</strong><b class="fall">−89.8 %</b></div>
-<p>Checks for living zombies in ten scans of 512</p>
-<details><summary>Breakdown and method</summary>
-<dl><div><dt>Ten scans between voice selections</dt><dd>5,120 → 10</dd></div></dl><p>Linux · b16 simulation. One of the ten scans selected a voice. We ordered the crowd from farthest to nearest. Between calls, the first living, awake zombie within 28 m is enough. A full voice selection still scans the crowd. Other orders change the count.</p></details></article><article class="wave-case">
-<p class="wave-mod">Dark Nights · 0.1.3</p><h4>Impacts behind walls</h4>
-<div class="wave-pair"><strong>400 → 12</strong><b class="fall">−97.0 %</b></div>
-<p>Sound range reads for 200 impacts in one frame</p>
-<details><summary>Breakdown and method</summary>
-<dl><div><dt>Sounds muffled</dt><dd>12 → 12</dd></div></dl><p>Linux · b16 simulation. Once the wall check budget runs out, further impacts keep their normal sound. The budget resets on the next frame. Listening tests on a real client are pending.</p></details></article><article class="wave-case">
-<p class="wave-mod">Steady Sync · 0.4.4</p><h4>Moving a crowd</h4>
-<div class="wave-pair"><strong>370.6 ns → 346.4 ns</strong><b class="fall">−6.5 %</b></div>
-<p>CPU time per figure per frame</p>
-<details><summary>Breakdown and method</summary>
-<dl><div><dt>Process 1</dt><dd>361.1 ns → 355.2 ns</dd></div><div><dt>Process 2</dt><dd>452.2 ns → 366.2 ns</dd></div><div><dt>Process 3</dt><dd>327.9 ns → 284.5 ns</dd></div></dl><p>Linux · Mono 6.12. Median of 27 paired runs with 160 figures over 7,200 frames each. Movement calculations were faster in 24 pairs. That saves about 0.004 ms per frame at this size. Rendering was excluded.</p></details></article></div><div><h3>On the server</h3><article class="wave-case">
-<p class="wave-mod">Settlers · 0.10.2</p><h4>Guards choosing targets</h4>
-<div class="wave-pair"><strong>31.70 ms → 10.90 ms</strong><b class="fall">−65.6 %</b></div>
-<p>100 rounds of target selection by five guards facing 512 attackers</p>
-<details><summary>Breakdown and method</summary>
-<dl><div><dt>100 decisions, 100 attackers</dt><dd>6.86 ms → 2.18 ms</dd></div><div><dt>Distances per decision at 512</dt><dd>6,169 → 2,560</dd></div><div><dt>Planner allocations for 100 decisions</dt><dd>602,400 B → 0 B</dd></div><div><dt>Including enemy reports and roster lookups</dt><dd>53,834,400 B → 0 B</dd></div></dl><p>Linux · .NET 10. Median of seven runs with simulated actors after warm-up. All 256 checks of the original targeting rules matched. The planner stores up to 4,096 distances and recalculates the rest.</p></details></article><article class="wave-case">
-<p class="wave-mod">City Blocks · 0.1.2</p><h4>Simultaneous gunfire</h4>
-<div class="wave-pair"><strong>3,074 → 50</strong><b class="fall">−98.4 %</b></div>
-<p>Target checks for 64 noisy players and 48 zombies</p>
-<details><summary>Breakdown and method</summary>
-<dl><div><dt>First volley · .NET 10</dt><dd>29,736 B → 13,240 B</dd></div><div><dt>.NET 10</dt><dd>15.53 ms → 1.04 ms</dd></div><div><dt>.NET 10</dt><dd>1,796,200 B → 41,000 B</dd></div><div><dt>Mono 6.12</dt><dd>66.190 ms → 4.074 ms</dd></div><div><dt>Mono 6.12</dt><dd>3,046,400 B → 64,000 B</dd></div></dl><p>A model city outside Blood Moon. One search and two final checks produced the same first responders. Timings cover 100 volleys, including reports. Linux medians after warm-up over seven .NET runs and 21 standalone Mono runs. This is a simulation of player noise.</p></details></article><article class="wave-case">
-<p class="wave-mod">Horde Sense · 0.6.9</p><h4>Finding a route</h4>
-<div class="wave-pair"><strong>3.192 ms → 2.740 ms</strong><b class="fall">−14.2 %</b></div>
-<p>Build and search a 128 × 128 grid with 512 starts</p>
-<details><summary>Breakdown and method</summary>
-<dl><div><dt>Including one work buffer</dt><dd>3,620,868 B → 2,973,700 B</dd></div><div><dt>Finished map alone</dt><dd>3,620,868 B → 2,187,268 B</dd></div></dl><p>Linux · Mono 6.12. Median of nine pairs with 12 runs per batch. All 16,384 cells agreed. The sizes below count array contents only. One 786,432 byte buffer may stay available for reuse. Obstructions can require more memory.</p></details></article></div></div>
-<details class="wave-limits"><summary>How many shadows can change? · Horde Frame 0.5.0</summary>
-<p>Simulated limits for ordinary shadows that can be paused. Heavy mode → sustained low FPS. After three seconds at 20 FPS or below, Auto can reduce more shadows if at least 48 awake zombies are within 32 m. Zombies stay visible. A 10,000-frame steady loop allocated 0 B. GPU savings remain unknown.</p>
-<dl><div><dt>96 Zombies</dt><dd>32 → 64</dd></div><div><dt>128 Zombies</dt><dd>64 → 96</dd></div><div><dt>256 Zombies</dt><dd>96 → 128</dd></div><div><dt>512 Zombies</dt><dd>128 → 128</dd></div></dl></details>
-<details id="tree-map"><summary>World loading · Tree map · Even Server 0.5.3</summary>
-<p>Packed tree map before → after. Linux Mono, five pairs of processes, seven batches of 1,024 changes to a 4 × 4 region. The uncompressed game map still writes faster at about 57 ns. The packed map trades speed for memory. Allocation figures come from .NET 10. Each timing covers one operation during loading.</p>
-<dl><div><dt>Write 16 cells</dt><dd>376,962 ns → 18,433 ns</dd></div><div><dt>Check 16 cells</dt><dd>972 ns → 622 ns</dd></div><div><dt>Read one cell</dt><dd>23.5 ns → 23.1 ns</dd></div><div><dt>Allocated per write</dt><dd>21,376 B → 288 B</dd></div></dl></details>
-<details id="trial-checks"><summary>Full pack checks for these test builds</summary>
-<p>Linux · SDK 10.0.405 · V3.50 b16. The pack, test projects and multiplayer scenarios ran separately. The smaller checks below can overlap. A distant gunshot still needs a game client to verify.</p>
-<dl><div><dt>Projects built</dt><dd>102</dd></div><div><dt>Pack build</dt><dd>2.0 min</dd></div><div><dt>Uncompressed player files</dt><dd>173.9 MiB</dd></div><div><dt>Test projects passed</dt><dd>244 / 244 · 5.3 min</dd></div><div><dt>Server and client mods loaded in simulation</dt><dd>138 / 137</dd></div><div><dt>Inventory definitions on each side</dt><dd>454</dd></div><div><dt>Multiplayer scenarios including test build</dt><dd>20 / 20 · 32.21 s</dd></div><div><dt>Guard targeting comparisons</dt><dd>256</dd></div><div><dt>Settlers with game configuration</dt><dd>47,250</dd></div><div><dt>City Blocks model checks</dt><dd>5,235</dd></div><div><dt>Dark Nights standalone and b16 checks</dt><dd>57,480 / 118</dd></div><div><dt>Power Watch logic and wire checks</dt><dd>189 / 4,152</dd></div></dl></details></section>
+<section class="log-width build-run" id="recovery" aria-labelledby="recovery-title">
+<div class="run-heading"><div><h2 id="recovery-title">When play gets interrupted</h2>
+<p>Five offline tests on Linux using simulated players and V3.50 b16 game libraries.</p></div></div>
+<p class="run-guide">Open a result to see what changed. Memory figures cover new managed allocations in the warmed test loop. Total game memory and live server performance are outside these tests.</p>
+<div class="run-timings"><details class="run-step recovery-case">
+<summary><span class="wave-mod">Quest Care</span><span>Saving a full quest</span><strong>255 / 255 fields</strong></summary>
+<p>Adding a trader to a job with 255 custom fields broke the next load. We saved the job in memory and read it back with the game’s b16 code. All 255 fields survived. With 253 fields, the original shop and one pending reward also fit.</p></details><details class="run-step recovery-case">
+<summary><span class="wave-mod">Last Letters</span><span>A late reply after changing jobs</span><strong>0 stray entries</strong></summary>
+<p>Two jobs shared a number. The old reply wrote a hiding place into an unrelated trader job. The reply now leaves that job untouched. We also tested letters with 251 to 255 existing fields. The house and stash must fit together or both stay as they were.</p></details><details class="run-step recovery-case">
+<summary><span class="wave-mod">Clan Fleet</span><span>Packing a crate while it loads</span><strong>48, 64 or 80 slots</strong></summary>
+<p>We placed a battery in the very last slot of each crate size. A missing row or a slot pointing to the wrong place stopped pickup. In a separate host simulation, a cancelled confirmation could never drop a bag later.</p></details><details class="run-step recovery-case">
+<summary><span class="wave-mod">Power Watch</span><span>Switching off one input</span><strong>1,200 → 1,050 W</strong></summary>
+<p>A 600 W generator and four 150 W inputs supplied the bank. Disconnecting one input left the old total on the meter. It now hides that reading until the next complete update. We measured 0 B of allocations on the test thread in 10,000 steady updates and again in 10,000 meter reads.</p></details><details class="run-step recovery-case">
+<summary><span class="wave-mod">Drone Hub</span><span>A guest loses access in flight</span><strong>1 → 0 bookings</strong></summary>
+<p>The landing pad became free on the next check. Restoring permission did not revive the old booking. With permission active, 100,000 simulated flight checks issued no extra orders and allocated 0 B on the test thread.</p></details></div>
+</section>
 
 <section class="log-width bench" id="improvements" aria-labelledby="measured">
 <p class="bench-kicker">Measured in the lab · V3.50 b16</p>
@@ -172,118 +232,183 @@
 <div><div class="bench-line"><span>Standard</span><b></b><div><i style="width:0.00%"></i></div></div><div class="bench-line"><span>Grouped</span><b></b><div><i style="width:0.00%"></i></div></div></div></div>
 <p class="bench-foot">Median of eight paired rounds after warm-up. Keep this tab visible. These browser times are separate from the game code measurements above.</p>
 </div></section>
-<section class="log-width build-run" id="multiplayer" aria-labelledby="run-title">
-<div class="run-heading"><div><h2 id="run-title">Multiplayer checks</h2>
-<p>Linux · V3.50 b16 · Clean build with cached dependencies</p></div>
-<div class="run-total"><span>Short run including build</span>
-<strong>37.746 s</strong></div></div>
-<p class="run-guide">Open a step to see an example. Each bar shows the time for the whole step in this offline run. <a href="#recovery">See recovery tests</a></p>
-<div class="run-timings"><details class="run-step" id="step-build">
-<summary><span>Build the test projects</span>
-<span class="time-track" aria-hidden="true"><i style="width:90.224%"></i></span>
-<time datetime="PT5.925S">5.925 s</time></summary>
-<p>We compiled the selected tests, Power Watch, Clan Fleet, Quest Care, Shared Access and Core Code from clean output folders. The dependencies were already cached.</p></details><details class="run-step" id="step-peers">
-<summary><span>Two clients, one host</span>
-<span class="time-track" aria-hidden="true"><i style="width:1.584%"></i></span>
-<time datetime="PT0.104S">104 ms</time></summary>
-<p>Two client processes exchange settings packets with a simulated host. Only the admin can change loot. When the guest rejoins with sharing off, a late packet from the old connection must leave their pack status unknown.</p></details><details class="run-step" id="step-billiards">
-<summary><span>Billiards with packet loss</span>
-<span class="time-track" aria-hidden="true"><i style="width:34.719%"></i></span>
-<time datetime="PT2.280S">2.280 s</time></summary>
-<p>Each unreliable packet has a one-in-four chance of being dropped. A spectator watches and another player joins while the balls are rolling. Everyone must agree on where the balls stop.</p></details><details class="run-step" id="step-race">
-<summary><span>Four seats and a spectator</span>
-<span class="time-track" aria-hidden="true"><i style="width:1.949%"></i></span>
-<time datetime="PT0.128S">128 ms</time></summary>
-<p>Four people play Supply Race while a fifth watches. We simulate turn requests and check that a spectator cannot move another player’s cargo.</p></details><details class="run-step" id="step-sled">
-<summary><span>Changing sled riders</span>
-<span class="time-track" aria-hidden="true"><i style="width:2.360%"></i></span>
-<time datetime="PT0.155S">155 ms</time></summary>
-<p>We give two simulated peers the same input. Only the one controlling the sled may push it. When the rider gets off, the brake must engage. This checks the controls without simulating the terrain physics of a real descent.</p></details><details class="run-step" id="step-pickup">
-<summary><span>Moving crates and battery banks</span>
-<span class="time-track" aria-hidden="true"><i style="width:1.782%"></i></span>
-<time datetime="PT0.117S">117 ms</time></summary>
-<p>An ally and the owner both try to pick up the same battery bank. A single battery in the last slot blocks pickup. Once empty, the bank goes to exactly one player. We also try to move a crate just as an ally puts something in it. The crate and its contents must stay together.</p></details><details class="run-step" id="step-turns">
-<summary><span>Two people waiting at the forge</span>
-<span class="time-track" aria-hidden="true"><i style="width:12.639%"></i></span>
-<time datetime="PT0.830S">830 ms</time></summary>
-<p>Two visitors ask for a turn. The player at the forge gets one reminder. Both visitors hear when the station is free. A replaced forge or a new user must stop the notice.</p></details><details class="run-step" id="step-clans">
-<summary><span>Joining while the leader is offline</span>
-<span class="time-track" aria-hidden="true"><i style="width:6.198%"></i></span>
-<time datetime="PT0.407S">407 ms</time></summary>
-<p>A player accepts an invitation after the leader leaves. The new member can see who is online. A second acceptance and an expired invitation must both fail.</p></details><details class="run-step" id="step-drone">
-<summary><span>Supplies for a parked drone</span>
-<span class="time-track" aria-hidden="true"><i style="width:18.167%"></i></span>
-<time datetime="PT1.193S">1.193 s</time></summary>
-<p>A repair drone takes 50 wood from the adjacent ME crate. We check that 20 reserved wood stay in place, that the drone leaves the steel alone and that the next check takes nothing.</p></details><details class="run-step" id="step-sleeper">
-<summary><span>Interrupted backpack transfer</span>
-<span class="time-track" aria-hidden="true"><i style="width:1.873%"></i></span>
-<time datetime="PT0.123S">123 ms</time></summary>
-<p>A player moves items to or from a sleeping player's backpack. The connection drops or an old save arrives late. The transfer must count once and leave unrelated items alone.</p></details><details class="run-step" id="step-pings">
-<summary><span>Who gets the map ping?</span>
-<span class="time-track" aria-hidden="true"><i style="width:0.990%"></i></span>
-<time datetime="PT0.065S">65 ms</time></summary>
-<p>Nearby party members and confirmed allies should receive the marker. Strangers, unanswered ally requests and players who are leaving must stay off the recipient list.</p></details><details class="run-step" id="step-power">
-<summary><span>Rewiring a busy base</span>
-<span class="time-track" aria-hidden="true"><i style="width:4.599%"></i></span>
-<time datetime="PT0.302S">302 ms</time></summary>
-<p>Power Watch waits while a chunk unloads or a device is in use. When ten connections need repair, it fixes up to eight in one pass and finishes the rest without sending the first updates twice.</p></details><details class="run-step" id="step-wind">
-<summary><span>Two turbines, one battery bank</span>
-<span class="time-track" aria-hidden="true"><i style="width:0.883%"></i></span>
-<time datetime="PT0.058S">58 ms</time></summary>
-<p>Two turbines each deliver 150 W. Their switch uses 1 W, leaving 299 W for the bank. Switching off the second feed must return the first turbine to its own output.</p></details><details class="run-step" id="step-lifts">
-<summary><span>A truck in the lift doorway</span>
-<span class="time-track" aria-hidden="true"><i style="width:3.015%"></i></span>
-<time datetime="PT0.198S">198 ms</time></summary>
-<p>A truck is still in the save when the lift gets a call. The platform must wait until the truck loads, then bring it to the correct floor. In a second test, the gate must wait while a vehicle blocks the entrance. The next trip should succeed once the doorway is clear.</p></details><details class="run-step" id="step-voice">
-<summary><span>Switching voice channels</span>
-<span class="time-track" aria-hidden="true"><i style="width:24.882%"></i></span>
-<time datetime="PT1.634S">1.634 s</time></summary>
-<p>A synthetic microphone feeds a partial word into party chat. Releasing the key or switching to nearby chat must never send those samples to other listeners.</p></details><details class="run-step" id="step-feedback">
-<summary><span>Server totals without private messages</span>
-<span class="time-track" aria-hidden="true"><i style="width:17.101%"></i></span>
-<time datetime="PT1.123S">1.123 s</time></summary>
-<p>A guest who sent no reports asks for the list. Only four counts should reach them. We also check a reopened issue and what happens when the oldest report leaves a full history.</p></details><details class="run-step" id="step-vehicle">
-<summary><span>Sharing XP across two vehicles</span>
-<span class="time-track" aria-hidden="true"><i style="width:92.036%"></i></span>
-<time datetime="PT6.044S">6.044 s</time></summary>
-<p>A car crosses the 58 m sharing limit in both directions. We compare XP for the driver, the passenger and a teammate on foot before and after the server moves the car. Vehicle kills and shots should reach the same people. At 200 m a second driver also earns XP.</p></details><details class="run-step" id="step-station">
-<summary><span>Two players at a busy workbench</span>
-<span class="time-track" aria-hidden="true"><i style="width:100.000%"></i></span>
-<time datetime="PT6.567S">6.567 s</time></summary>
-<p>The local queue looks empty. The open window shows four batches of boards and two of nails. A second player must see these counts without changing either order or taking over the window. When the visitor requests cancellation, only the person at the station can return the ingredients. If the queue shifts, even an identical replacement must lose the marker.</p></details><details class="run-step" id="step-banks">
-<summary><span>The last battery and a full crate</span>
-<span class="time-track" aria-hidden="true"><i style="width:54.545%"></i></span>
-<time datetime="PT3.582S">3.582 s</time></summary>
-<p>We trace six different batteries to the point where the game requests a loot bag. We remove them one by one. Only the empty bank can move. Removing a full crate must request its contents exactly once. We also craft an industrial bank with six loose batteries in the backpack. All six must keep their quality and wear. The actual bags still need a game client.</p></details><details class="run-step" id="step-jobs">
-<summary><span>A different trader on the way home</span>
-<span class="time-track" aria-hidden="true"><i style="width:60.499%"></i></span>
-<time datetime="PT3.973S">3.973 s</time></summary>
-<p>We take a completed building job to a second shop and check which reward dialog the game selects. A shared copy and a special delivery must keep their original destination. This test stops before payout.</p></details><details class="run-step" id="step-wires">
-<summary><span>Two copies of a power link</span>
-<span class="time-track" aria-hidden="true"><i style="width:44.571%"></i></span>
-<time datetime="PT2.927S">2.927 s</time></summary>
-<p>The game's b16 code writes and reads the wiring data. Two simulated copies of the device must agree on the link. This checks the saved connection. Drawing the wire still needs a game client.</p></details></div>
-<aside class="run-scope" id="scope"><h3>What the numbers cover</h3>
-<p>File checks compare the player pack byte for byte with the rehearsal download. A routine update can be smaller. The project count includes generators and the tools we use to rehearse an update. We simulated loading the full pack on both server and client. The three longer runs can overlap. The bars show a separate short run on the same machine. Other tests can run at the same time and affect the timings.</p>
-<p>No game clients or live server took part. Graphics, voice quality and connection delays still need testing in a real match.</p></aside>
-</section>
 
-<section class="log-width build-run" id="recovery" aria-labelledby="recovery-title">
-<div class="run-heading"><div><h2 id="recovery-title">When play gets interrupted</h2>
-<p>Five offline tests on Linux using simulated players and V3.50 b16 game libraries.</p></div></div>
-<p class="run-guide">Open a result to see what changed. Memory figures cover new managed allocations in the warmed test loop. Total game memory and live server performance are outside these tests.</p>
-<div class="run-timings"><details class="run-step recovery-case">
-<summary><span class="wave-mod">Quest Care</span><span>Saving a full quest</span><strong>255 / 255 fields</strong></summary>
-<p>Adding a trader to a job with 255 custom fields broke the next load. We saved the job in memory and read it back with the game’s b16 code. All 255 fields survived. With 253 fields, the original shop and one pending reward also fit.</p></details><details class="run-step recovery-case">
-<summary><span class="wave-mod">Last Letters</span><span>A late reply after changing jobs</span><strong>0 stray entries</strong></summary>
-<p>Two jobs shared a number. The old reply wrote a hiding place into an unrelated trader job. The reply now leaves that job untouched. We also tested letters with 251 to 255 existing fields. The house and stash must fit together or both stay as they were.</p></details><details class="run-step recovery-case">
-<summary><span class="wave-mod">Clan Fleet</span><span>Packing a crate while it loads</span><strong>48, 64 or 80 slots</strong></summary>
-<p>We placed a battery in the very last slot of each crate size. A missing row or a slot pointing to the wrong place stopped pickup. In a separate host simulation, a cancelled confirmation could never drop a bag later.</p></details><details class="run-step recovery-case">
-<summary><span class="wave-mod">Power Watch</span><span>Switching off one input</span><strong>1,200 → 1,050 W</strong></summary>
-<p>A 600 W generator and four 150 W inputs supplied the bank. Disconnecting one input left the old total on the meter. It now hides that reading until the next complete update. We measured 0 B of allocations on the test thread in 10,000 steady updates and again in 10,000 meter reads.</p></details><details class="run-step recovery-case">
-<summary><span class="wave-mod">Drone Hub</span><span>A guest loses access in flight</span><strong>1 → 0 bookings</strong></summary>
-<p>The landing pad became free on the next check. Restoring permission did not revive the old booking. With permission active, 100,000 simulated flight checks issued no extra orders and allocated 0 B on the test thread.</p></details></div>
-</section></main>
+<section class="log-width bench" id="server-scale" aria-labelledby="scale-title">
+<p class="bench-kicker">Test builds after 0.2.18 · Linux · .NET 10</p>
+<h2 id="scale-title">Where the server saves work</h2>
+<p class="bench-lead">Offline simulations compare the earlier and revised code for each task. The window example compares two replies in the same build. Live player capacity and tick rate still need a multiplayer test.</p>
+<div class="wave-columns"><div><h3>Crowds and combat</h3><article class="wave-case">
+<p class="wave-mod">Horde Sense · 0.7.0</p><h4>Separate groups on the map</h4>
+<div class="wave-pair"><strong>149.845 ms → 1.697 ms</strong><b class="fall">−98.9 %</b></div>
+<p>Time per simulated contact check</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>Pairs checked</dt><dd>33,554,432 → 8,192</dd></div><div><dt>Cells on one thread → multiple threads</dt><dd>2.410 ms → 1.697 ms</dd></div></dl><p>4,096 simulated players, 8,192 zombies, 4,096 locations. All counts and closed rings matched a full scan. Cells group nearby positions. Up to three workers checked numeric data on four available CPU cores. Median of three runs of five samples after one warmup each. Excludes real clients, Unity physics, paths and network traffic.</p></details></article><article class="wave-case">
+<p class="wave-mod">Horde Sense · 0.7.0</p><h4>Fighting in 32 groups</h4>
+<div class="wave-pair"><strong>161.979 ms → 8.278 ms</strong><b class="fall">−94.9 %</b></div>
+<p>Time per simulated contact check</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>Pairs checked</dt><dd>33,554,432 → 1,048,576</dd></div><div><dt>Cells on one thread → multiple threads</dt><dd>13.726 ms → 8.278 ms</dd></div></dl><p>4,096 simulated players, 8,192 zombies, 32 locations. All counts and closed rings matched a full scan. Cells group nearby positions. Up to three workers checked numeric data on four available CPU cores. Median of three runs of five samples after one warmup each. Excludes real clients, Unity physics, paths and network traffic.</p></details></article><article class="wave-case">
+<p class="wave-mod">Horde Sense · 0.7.0</p><h4>Which players are near an attack?</h4>
+<div class="wave-pair"><strong>57.439 ms → 0.936 ms</strong><b class="fall">−98.4 %</b></div>
+<p>One pass across 512 groups</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>32 groups</dt><dd>59.180 ms → 4.182 ms</dd></div><div><dt>Everyone in one group</dt><dd>57.692 ms → 44.035 ms</dd></div></dl><p>4,096 simulated targets and 4,096 attacks on structures. The old loop checked every trail. The new one checks nearby cells within the same 20 m radius. In a single cell it scans the crowd directly. We checked every count. Median of 11 alternating pairs after two warmup pairs. Only the notification pass was timed. Building the index and game physics were outside the timer.</p></details></article><article class="wave-case">
+<p class="wave-mod">Horde Sense · 0.7.0</p><h4>Finding players in quest rooms</h4>
+<div class="wave-pair"><strong>23.670 ms → 0.945 ms</strong><b class="fall">−96.0 %</b></div>
+<p>Time per room search pass</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>Player health checks</dt><dd>4,194,304 → 2,050</dd></div></dl><p>2,048 open quest rooms and 4,096 simulated players spaced 64 m apart. Each room looks for the first eligible player. Cells narrow the search to nearby positions. Both builds counted health checks. First paired run, median of 11 passes after two warmups. Crowded rooms can still need a full scan.</p></details></article><article class="wave-case">
+<p class="wave-mod">City Blocks · 0.1.3</p><h4>One busy district</h4>
+<div class="wave-pair"><strong>24.195 ms → 6.831 ms</strong><b class="fall">−71.8 %</b></div>
+<p>Time for 400 updates</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>Player health checks</dt><dd>665,600 → 64,000</dd></div><div><dt>Allocation after warmup</dt><dd>8,448 B → 8,448 B</dd></div></dl><p>128 simulated players, 48 zombies and 640 towers. We timed 400 crowd updates per sample. Each update represents 250 ms of game time. We took the median of seven samples in each of three runs, then the median of the runs. The cells help find nearby players and buildings. The first volley needed 3,232 extra bytes in a separate test.</p></details></article><article class="wave-case">
+<p class="wave-mod">City Blocks · 0.1.3</p><h4>Pairs in 64 districts</h4>
+<div class="wave-pair"><strong>30.188 ms → 9.822 ms</strong><b class="fall">−67.5 %</b></div>
+<p>Time for 400 updates</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>Player health checks</dt><dd>665,600 → 64,000</dd></div><div><dt>Allocation after warmup</dt><dd>399,488 B → 399,488 B</dd></div></dl><p>128 simulated players, 48 zombies and 640 towers. We timed 400 crowd updates per sample. Each update represents 250 ms of game time. We took the median of seven samples in each of three runs, then the median of the runs. The cells help find nearby players and buildings. The first volley needed 3,232 extra bytes in a separate test.</p></details></article><article class="wave-case">
+<p class="wave-mod">Strongrooms · 0.13.7</p><h4>Finding the nearest camps</h4>
+<div class="wave-pair"><strong>1.608 ms → 0.281 ms</strong><b class="fall">−82.5 %</b></div>
+<p>Median time to order 512 locations</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>Managed allocation per list</dt><dd>57,896 B → 8,344 B</dd></div></dl><p>One mod published 512 locations. Another sorted them once instead of repeatedly asking for the next nearest location. All positions, ties and values matched. Three runs, each with 32 warmups and seven samples of eight lists. We show the median of the three medians.</p></details></article><article class="wave-case">
+<p class="wave-mod">Strongrooms · 0.13.7</p><h4>Enemies near a blast</h4>
+<div class="wave-pair"><strong>1,640,800 B → 0 B</strong><b class="fall">−100.0 %</b></div>
+<p>Managed allocation for 100 snapshots</p>
+<details><summary>Breakdown and method</summary>
+<dl></dl><p>Each simulated blast saw 256 enemy entries among 2,048 entities. Both versions visited 25,600 enemies. After 64 warmups the new list reused its memory. This isolates target selection and excludes damage, effects and rendering.</p></details></article></div>
+<div><h3>Clans, storage and radio</h3><article class="wave-case">
+<p class="wave-mod">Clan Fleet · 0.7.0</p><h4>Who is online in my clan?</h4>
+<div class="wave-pair"><strong>513 → 2</strong><b class="fall">−99.6 %</b></div>
+<p>Account lookups when opening the roster</p>
+<details><summary>Breakdown and method</summary>
+<dl></dl><p>The clan leader came last in a simulated player list. The old scan stopped after 512 entries and showed the leader offline. The new scan checks all 4,096 entries and finds the leader. It looks up connections by account only for the two clan members, including the player opening the list. We counted those lookups only, with no timing or live load test.</p></details></article><article class="wave-case">
+<p class="wave-mod">Radio Network · 0.5.5</p><h4>Checking unchanged radios</h4>
+<div class="wave-pair"><strong>8,192 → 0</strong><b class="fall">−100.0 %</b></div>
+<p>Inventory blocks decoded on the second pass</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>After one backpack changed</dt><dd>2 → 1</dd></div></dl><p>4,096 radios on simulated guests. Both versions first decoded each backpack and belt. We then checked the same roster again in order. Each connection now keeps its own result for each block. Changing one backpack required one new read. These counts measure work on the server. They exclude network traffic.</p></details></article><article class="wave-case">
+<p class="wave-mod">13 mods · shared save writer</p><h4>Saving unchanged data</h4>
+<div class="wave-pair"><strong>6,029,312 B → 512 B</strong><b class="fall">−99.992 %</b></div>
+<p>Caller allocation across 16 requests</p>
+<details><summary>Breakdown and method</summary>
+<dl></dl><p>One writer received the same 4,096 prepared text rows 16 times. Comparing rows in place avoids building a duplicate copy. Measured on the calling thread after four warmups. Excludes preparing the rows, disk writes and the game’s world save.</p></details></article><article class="wave-case">
+<p class="wave-mod">ME Stock · 0.10.0</p><h4>Merging across a warehouse</h4>
+<div class="wave-pair"><strong>1,535 → 95</strong><b class="fall">−93.8 %</b></div>
+<p>Scheduler updates until the stacks merged</p>
+<details><summary>Breakdown and method</summary>
+<dl></dl><p>One relay, 2,048 connected crates. The first and last slots held 98 and 245 rounds. Both tests ended with 43 and 300. Larger networks now inspect more slots per visit. These are simulated steps. The test does not measure seconds or server load. A separate relay test matched 129, 512 and 4,096 simulated players to their accounts. A disconnect stopped the refill. Once the list matched again, the relay moved 15 items exactly once in each case.</p></details></article><article class="wave-case">
+<p class="wave-mod">ME Stock Service · 0.8.0</p><h4>128 relays on disk</h4>
+<div class="wave-pair"><strong>140,008 B → 89,962 B</strong><b class="fall">−35.7 %</b></div>
+<p>Streamed text → binary file with checksum</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>Median save time</dt><dd>0.891 ms → 0.976 ms</dd></div><div><dt>Managed allocation per save</dt><dd>568 B → 5,224 B</dd></div></dl><p>The same world with 16 links and 16 targets per relay. The raw Protocol Buffers payload shrank from 120,638 B in revision 1 to 89,918 B in revision 2. The file adds a 44-byte header. Smaller files took a little longer to save in this separate test. We measured three fresh runs per format with 25 writes after five warmups each.</p></details></article><article class="wave-case">
+<p class="wave-mod">ME Stock · 0.10.0</p><h4>An unchanged storage window</h4>
+<div class="wave-pair"><strong>9,414 B → 24 B</strong><b class="fall">−99.7 %</b></div>
+<p>Full reply → confirmation before compression</p>
+<details><summary>Breakdown and method</summary>
+<dl></dl><p>One build, 128 links and 512 item types. The server rechecks access and stock on every read. If every field still matches it sends a short confirmation. The request grows by four bytes. A new connection, a change or an expired comparison needs a full reply. Actual traffic depends on compression and transport.</p></details></article><article class="wave-case">
+<p class="wave-mod">ME Stock · 0.10.0</p><h4>Reusing the refresh buffer</h4>
+<div class="wave-pair"><strong>43,576 B → 560 B</strong><b class="fall">−98.7 %</b></div>
+<p>Managed allocation per refresh</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>Request and reply before transport</dt><dd>60 B → 44 B</dd></div><div><dt>Time for 2,000 refreshes</dt><dd>42.665 ms → 34.817 ms</dd></div></dl><p>An unchanged window with 128 links and 512 item types. We timed encoding and decoding on both ends, with the view already built. Buffer reuse alone took allocation to 1,352 B. After both sides agreed to use Protobuf, it fell to 560 B. With small coordinates and IDs, the request and reply together took 34 B. The larger example below took 44 B. A changed window still needs a full reply. We took the median of seven samples after 256 warmups in each of three runs, then the median of the runs. Network transit and game simulation are excluded.</p></details></article><article class="wave-case">
+<p class="wave-mod">ME Stock Service · 0.8.0</p><h4>Writing the text backup format</h4>
+<div class="wave-pair"><strong>2.147 ms → 1.265 ms</strong><b class="fall">−41.1 %</b></div>
+<p>Median time per save</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>Managed bytes allocated per save</dt><dd>2,360,496 B → 632 B</dd></div></dl><p>Each relay had 16 links and 16 supply targets. Each run wrote the same 140,008 bytes to local disk 25 times after five warmups, including flush and backup. Values are medians of three run medians. Disk speed affects the result.</p></details></article></div></div></section>
+
+<section class="log-width bench" id="hordes" aria-labelledby="wave-title">
+<p class="bench-kicker">Test builds after 0.2.16 · Linux x64</p>
+<h2 id="wave-title">Inside a horde</h2>
+<p class="bench-lead">Before → after for each mod on the same task. These offline tests measure individual parts of the game. Live FPS and server tick rates still need a real match.</p>
+<div class="wave-columns"><div><h3>Game client</h3><article class="wave-case">
+<p class="wave-mod">Dark Nights · 0.1.3</p><h4>Listening for zombies</h4>
+<div class="wave-pair"><strong>5,120 → 521</strong><b class="fall">−89.8 %</b></div>
+<p>Checks for living zombies in ten scans of 512</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>Ten scans between voice selections</dt><dd>5,120 → 10</dd></div></dl><p>Linux · b16 simulation. One of the ten scans selected a voice. We ordered the crowd from farthest to nearest. Between calls, the first living, awake zombie within 28 m is enough. A full voice selection still scans the crowd. Other orders change the count.</p></details></article><article class="wave-case">
+<p class="wave-mod">Dark Nights · 0.1.3</p><h4>Impacts behind walls</h4>
+<div class="wave-pair"><strong>400 → 12</strong><b class="fall">−97.0 %</b></div>
+<p>Sound range reads for 200 impacts in one frame</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>Sounds muffled</dt><dd>12 → 12</dd></div></dl><p>Linux · b16 simulation. Once the wall check budget runs out, further impacts keep their normal sound. The budget resets on the next frame. Listening tests on a real client are pending.</p></details></article><article class="wave-case">
+<p class="wave-mod">Steady Sync · 0.4.4</p><h4>Moving a crowd</h4>
+<div class="wave-pair"><strong>370.6 ns → 346.4 ns</strong><b class="fall">−6.5 %</b></div>
+<p>CPU time per figure per frame</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>Process 1</dt><dd>361.1 ns → 355.2 ns</dd></div><div><dt>Process 2</dt><dd>452.2 ns → 366.2 ns</dd></div><div><dt>Process 3</dt><dd>327.9 ns → 284.5 ns</dd></div></dl><p>Linux · Mono 6.12. Median of 27 paired runs with 160 figures over 7,200 frames each. Movement calculations were faster in 24 pairs. That saves about 0.004 ms per frame at this size. Rendering was excluded.</p></details></article></div><div><h3>On the server</h3><article class="wave-case">
+<p class="wave-mod">Settlers · 0.10.2</p><h4>Guards choosing targets</h4>
+<div class="wave-pair"><strong>31.70 ms → 10.90 ms</strong><b class="fall">−65.6 %</b></div>
+<p>100 rounds of target selection by five guards facing 512 attackers</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>100 decisions, 100 attackers</dt><dd>6.86 ms → 2.18 ms</dd></div><div><dt>Distances per decision at 512</dt><dd>6,169 → 2,560</dd></div><div><dt>Planner allocations for 100 decisions</dt><dd>602,400 B → 0 B</dd></div><div><dt>Including enemy reports and roster lookups</dt><dd>53,834,400 B → 0 B</dd></div></dl><p>Linux · .NET 10. Median of seven runs with simulated actors after warm-up. All 256 checks of the original targeting rules matched. The planner stores up to 4,096 distances and recalculates the rest.</p></details></article><article class="wave-case">
+<p class="wave-mod">City Blocks · 0.1.2</p><h4>Simultaneous gunfire</h4>
+<div class="wave-pair"><strong>3,074 → 50</strong><b class="fall">−98.4 %</b></div>
+<p>Target checks for 64 noisy players and 48 zombies</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>First volley · .NET 10</dt><dd>29,736 B → 13,240 B</dd></div><div><dt>.NET 10</dt><dd>15.53 ms → 1.04 ms</dd></div><div><dt>.NET 10</dt><dd>1,796,200 B → 41,000 B</dd></div><div><dt>Mono 6.12</dt><dd>66.190 ms → 4.074 ms</dd></div><div><dt>Mono 6.12</dt><dd>3,046,400 B → 64,000 B</dd></div></dl><p>A model city outside Blood Moon. One search and two final checks produced the same first responders. Timings cover 100 volleys, including reports. Linux medians after warm-up over seven .NET runs and 21 standalone Mono runs. This is a simulation of player noise.</p></details></article><article class="wave-case">
+<p class="wave-mod">Horde Sense · 0.6.9</p><h4>Finding a route</h4>
+<div class="wave-pair"><strong>3.192 ms → 2.740 ms</strong><b class="fall">−14.2 %</b></div>
+<p>Build and search a 128 × 128 grid with 512 starts</p>
+<details><summary>Breakdown and method</summary>
+<dl><div><dt>Including one work buffer</dt><dd>3,620,868 B → 2,973,700 B</dd></div><div><dt>Finished map alone</dt><dd>3,620,868 B → 2,187,268 B</dd></div></dl><p>Linux · Mono 6.12. Median of nine pairs with 12 runs per batch. All 16,384 cells agreed. The sizes below count array contents only. One 786,432 byte buffer may stay available for reuse. Obstructions can require more memory.</p></details></article></div></div>
+<details class="wave-limits"><summary>How many shadows can change? · Horde Frame 0.5.0</summary>
+<p>Simulated limits for ordinary shadows that can be paused. Heavy mode → sustained low FPS. After three seconds at 20 FPS or below, Auto can reduce more shadows if at least 48 awake zombies are within 32 m. Zombies stay visible. A 10,000-frame steady loop allocated 0 B. GPU savings remain unknown.</p>
+<dl><div><dt>96 Zombies</dt><dd>32 → 64</dd></div><div><dt>128 Zombies</dt><dd>64 → 96</dd></div><div><dt>256 Zombies</dt><dd>96 → 128</dd></div><div><dt>512 Zombies</dt><dd>128 → 128</dd></div></dl></details>
+<details id="tree-map"><summary>World loading · Tree map · Even Server 0.5.3</summary>
+<p>Packed tree map before → after. Linux Mono, five pairs of processes, seven batches of 1,024 changes to a 4 × 4 region. The uncompressed game map still writes faster at about 57 ns. The packed map trades speed for memory. Allocation figures come from .NET 10. Each timing covers one operation during loading.</p>
+<dl><div><dt>Write 16 cells</dt><dd>376,962 ns → 18,433 ns</dd></div><div><dt>Check 16 cells</dt><dd>972 ns → 622 ns</dd></div><div><dt>Read one cell</dt><dd>23.5 ns → 23.1 ns</dd></div><div><dt>Allocated per write</dt><dd>21,376 B → 288 B</dd></div></dl></details>
+<details id="trial-checks"><summary>Full pack checks for these test builds</summary>
+<p>Linux · SDK 10.0.405 · V3.50 b16. The pack, test projects and multiplayer scenarios ran separately. The smaller checks below can overlap. A distant gunshot still needs a game client to verify.</p>
+<dl><div><dt>Projects built</dt><dd>102</dd></div><div><dt>Uncompressed player files</dt><dd>173.9 MiB</dd></div><div><dt>Test projects passed</dt><dd>244 / 244</dd></div><div><dt>Server and client mods loaded in simulation</dt><dd>138 / 137</dd></div><div><dt>Inventory definitions on each side</dt><dd>454</dd></div><div><dt>Multiplayer scenarios</dt><dd>20 / 20</dd></div><div><dt>Guard targeting comparisons</dt><dd>256</dd></div><div><dt>Settlers with game configuration</dt><dd>47,250</dd></div><div><dt>City Blocks model checks</dt><dd>5,235</dd></div><div><dt>Dark Nights standalone and b16 checks</dt><dd>57,480 / 118</dd></div><div><dt>Power Watch logic and wire checks</dt><dd>189 / 4,152</dd></div></dl></details></section>
+
+<section class="log-width bench" id="world-cells" aria-labelledby="cell-title">
+<p class="bench-kicker">Map streaming · offline prototype</p>
+<h2 id="cell-title">What loads when you move?</h2>
+<p class="bench-lead">Today the game needs the complete map before you can join. In this experiment a client keeps just the nearby terrain in memory. Move one cell east to see which data it can reuse.</p>
+<fieldset class="cell-view">
+<legend>Choose a position</legend>
+<input type="radio" name="map-step" id="cell-start" checked><label for="cell-start">Arrival</label>
+<input type="radio" name="map-step" id="cell-east"><label for="cell-east">128 blocks east</label>
+<div class="cell-demo">
+<svg viewBox="0 0 288 216" aria-hidden="true" focusable="false">
+<g><rect class="cell-col-0" x="2" y="2" width="68" height="68" rx="4"/><rect class="cell-col-1" x="74" y="2" width="68" height="68" rx="4"/><rect class="cell-col-2" x="146" y="2" width="68" height="68" rx="4"/><rect class="cell-col-3" x="218" y="2" width="68" height="68" rx="4"/><rect class="cell-col-0" x="2" y="74" width="68" height="68" rx="4"/><rect class="cell-col-1" x="74" y="74" width="68" height="68" rx="4"/><rect class="cell-col-2" x="146" y="74" width="68" height="68" rx="4"/><rect class="cell-col-3" x="218" y="74" width="68" height="68" rx="4"/><rect class="cell-col-0" x="2" y="146" width="68" height="68" rx="4"/><rect class="cell-col-1" x="74" y="146" width="68" height="68" rx="4"/><rect class="cell-col-2" x="146" y="146" width="68" height="68" rx="4"/><rect class="cell-col-3" x="218" y="146" width="68" height="68" rx="4"/></g>
+<g fill="none" stroke-linecap="round">
+<path d="M5 190 C97 190 58 26 170 46 S220 120 283 120" stroke="#101c20" stroke-width="9"/>
+<path d="M5 190 C97 190 58 26 170 46 S220 120 283 120" stroke="#e1cfb1" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M4 50 L94 140 Q125 171 170 171 H283" stroke="#13202a" stroke-width="6"/>
+<path d="M4 50 L94 140 Q125 171 170 171 H283" stroke="#f8eaca" stroke-width="2"/>
+</g>
+<g class="cell-player"><circle cx="108" cy="108" r="13" fill="#141b1d"/><path d="M103 101 L116 108 103 115 106 108Z" fill="white"/></g>
+</svg>
+<div>
+<div class="cell-at-start"><strong>9 new cells</strong>
+<p>The white arrow marks your position. The nine amber cells carry terrain heights, roads, water and rail markings. The client gets a small directory and four nearby index pages.</p></div>
+<div class="cell-at-east"><strong>3 new · 6 reused</strong>
+<p>Only the amber column arrives. Six green cells stay in memory and the left column drops out. A teleport beyond this area needs a fresh view.</p></div>
+<p class="cell-memory">432 KiB · decoded terrain in both views</p>
+</div></div></fieldset>
+<details class="cell-results"><summary>Transfer sizes and route tests</summary>
+<p>Linux · .NET 10. Two synthetic maps with the same repeating slopes. All file and transfer sizes are in bytes. Real terrain can compress very differently. The memory figure excludes the index, buffers and game objects.</p>
+<table><thead><tr><th scope="col">Measurement</th><th scope="col">16K</th><th scope="col">30K</th></tr></thead><tbody><tr><th scope="row">Map width in blocks</th><td>16,384</td><td>30,720</td></tr><tr><th scope="row">Total cells</th><td>16,384</td><td>57,600</td></tr><tr><th scope="row">Server archive</th><td>12,057,955</td><td>42,378,557</td></tr><tr><th scope="row">Full index on server</th><td>589,840</td><td>2,073,616</td></tr><tr><th scope="row">Index sent at spawn</th><td>17,424</td><td>38,032</td></tr><tr><th scope="row">First nine cells</th><td>6,478</td><td>6,478</td></tr><tr><th scope="row">Next three cells</th><td>2,099</td><td>2,099</td></tr></tbody></table>
+<p>On the larger test map, paging cut the index transfer by 98.2%. The first view needed 38,032 bytes of index data and 6,478 bytes of terrain. Moving east reused all four index pages. Farther away, each new page costs 2,304 bytes.</p>
+<p>4,096 simulated requests for one cell shared one archive read. Sending a copy to each recipient still cost 3,096,576 bytes. With requests spread across the map, the sender served 64 cells per pass for 64 passes. This tests scheduling. Live player capacity and join time remain unknown.</p>
+<p>Two separate route tests with extra connections enabled. Rail lines between 16 stations went from 19 → 31. Road exits on an enlarged test map went from 4 → 7. A fully explored test map stayed unchanged.</p>
+</details>
+<details class="cell-results" id="meridian-results"><summary>Meridian · a million blocks per side</summary>
+<p>This offline plan covers 1,000,000 × 1,000,000 blocks. It is not playable yet. The generator can recreate the ground for any of the 3,906,250,000 chunks from a seed and a layout. The game still needs a complete local world.</p>
+<table><thead><tr><th scope="col">Measured separately</th><th scope="col">Bytes</th></tr></thead>
+<tbody><tr><th scope="row">World plan with roads and stations</th><td>74,452</td></tr>
+<tr><th scope="row">Haven terrain archive, 4,096 × 4,096</th><td>8,153,782</td></tr>
+<tr><th scope="row">First index pages and directory</th><td>9,744</td></tr>
+<tr><th scope="row">Terrain at Haven station</th><td>8,478</td></tr>
+<tr><th scope="row">New terrain after 128 blocks east</th><td>2,302</td></tr></tbody></table>
+<p>Roads from Haven reach 2,576 of 2,709 settlements. The plan has 3,491 road links and 1,394 rail corridors. All 70,652,607 samples along the centre lines were above water. Grades and crossings still need a driving test.</p>
+<p>The Haven region has 180,080 possible tree locations and 2,126 possible zombie locations. These are placement checks. Live player and zombie capacity remain unknown.</p>
+</details></section></main>
 <footer><p>This is a fan project. It is not made or endorsed by The Fun Pimps.</p><p>Made by Avolicious</p>
 <a class="stats-link" href="/stats/" aria-current="page">Stats for nerds<svg class="glyph" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></footer>
 </body>
