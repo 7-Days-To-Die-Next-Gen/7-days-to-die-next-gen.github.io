@@ -304,3 +304,55 @@ select(0);
 picks.hidden = buttons.length < 2;
 mode.hidden = false;
 }
+for (const turn of document.querySelectorAll('.model-turn')) {
+const images = [...turn.closest('figure').querySelectorAll('.frames img')];
+if (images.length !== 2 || !('decode' in Image.prototype)) continue;
+const views = turn.dataset.views.split(' ');
+const angles = turn.dataset.angles.split(',');
+if (views.length !== angles.length * 2) continue;
+const label = turn.querySelector('output');
+const buttons = turn.querySelectorAll('button');
+let shown = 0, wanted = 0, busy = false;
+function draw() {
+label.textContent = say('Rotate both models', 'Beide Modelle drehen') + ' · ' + angles[shown] + '°';
+}
+async function step(delta) {
+wanted = (wanted + delta + angles.length) % angles.length;
+if (busy) return;
+busy = true;
+try {
+while (wanted !== shown) {
+const next = wanted;
+label.textContent = say('Loading view…', 'Ansicht lädt…');
+const urls = views.slice(next * 2, next * 2 + 2);
+try {
+const pair = urls.map(url => {
+const image = new Image();
+image.src = url;
+return image;
+});
+await Promise.all(pair.map(image => image.decode()));
+if (next !== wanted) continue;
+images.forEach((image, i) => { image.src = urls[i]; });
+shown = next;
+} catch {
+if (next !== wanted) continue;
+wanted = shown;
+label.textContent = say('View unavailable', 'Ansicht nicht verfügbar');
+return;
+}
+}
+draw();
+} finally {
+busy = false;
+}
+}
+buttons[0].onclick = () => step(-1);
+buttons[1].onclick = () => step(1);
+turn.onkeydown = event => {
+if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+event.preventDefault();
+step(event.key === 'ArrowLeft' ? -1 : 1);
+};
+turn.hidden = false;
+}

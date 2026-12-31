@@ -1,4 +1,5 @@
 'use strict';
+class ClockError extends Error {}
 function measure(count, progress) {
 if (![8, 56, 96, 256].includes(count)) throw Error('Unsupported size');
 const indices = Array.from({length: count}, (_, i) => i);
@@ -26,7 +27,7 @@ let checksum = 0;
 let previous = 0;
 function now() {
 const tick = performance.now();
-if (!Number.isFinite(tick) || tick < previous) throw Error('Clock reading');
+if (!Number.isFinite(tick) || tick < previous) throw new ClockError('Clock reading');
 previous = tick;
 return tick;
 }
@@ -48,7 +49,7 @@ for (const side of [pair % 2, 1 - pair % 2]) {
 const elapsed = sample(side ? grouped : ordinary, loops);
 if (elapsed === 0) return null;
 const time = elapsed * 1000 / loops;
-if (!Number.isFinite(time) || time <= 0) throw Error('Clock reading');
+if (!Number.isFinite(time) || time <= 0) throw new ClockError('Clock reading');
 times[side].push(time);
 }
 progress(pair + 1);
@@ -68,14 +69,14 @@ loops *= 2;
 progress(0);
 times = rounds(loops);
 }
-if (!times) throw Error('Clock resolution');
+if (!times) throw new ClockError('Clock resolution');
 return {before: median(times[0]), after: median(times[1]), loops, checksum};
 }
 self.onmessage = ({ data }) => {
 try {
 const result = measure(data, step => self.postMessage({step}));
 self.postMessage({result});
-} catch {
-self.postMessage({failed:true});
+} catch (error) {
+self.postMessage({failed:true, clock:error instanceof ClockError});
 }
 };

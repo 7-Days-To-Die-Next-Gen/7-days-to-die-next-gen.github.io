@@ -449,7 +449,22 @@ if (visible) draw();
 }).observe(target);
 draw();
 }
-const targets = document.querySelectorAll("[data-assembly]");
+for (const link of document.querySelectorAll("a[data-preview]")) {
+const dialog = document.getElementById("preview-" + link.dataset.preview);
+if (!dialog || typeof dialog.showModal !== "function") continue;
+const target = dialog.querySelector("[data-assembly]");
+if (!target) continue;
+link.setAttribute("aria-haspopup", "dialog");
+link.setAttribute("aria-controls", dialog.id);
+link.addEventListener("click", event => {
+if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+if (!target.classList.contains("assembly-ready")) assemble(target);
+if (!target.classList.contains("assembly-ready")) return; // No canvas. Follow the illustrated guide.
+dialog.showModal();
+event.preventDefault();
+});
+}
+const targets = [...document.querySelectorAll("[data-assembly]")].filter(el => !el.closest("dialog"));
 if ("IntersectionObserver" in window) {
 const observer = new IntersectionObserver(entries => {
 for (const entry of entries) if (entry.isIntersecting) {

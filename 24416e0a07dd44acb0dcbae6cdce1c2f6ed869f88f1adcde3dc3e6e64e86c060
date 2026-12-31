@@ -1,0 +1,461 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+wiki_GateHorn_title,UI,Wiki,,,,Gate Horn,,Torhupe,,,,,,,,,,,
+wiki_GateHorn,UI,Wiki,,,,Honk in front of your garage door and it opens. Honk again and it closes behind you.,,Hupe vor deinem Garagentor und es √∂ffnet sich. Hupe noch einmal und es schlie√üt sich hinter dir.,,,,,,,,,,,
+wiki_GateHorn_text,UI,Wiki,,,,"# Use it\n1. Drive up to about 13 blocks in front of the gate.\n2. Use the horn of your vehicle. Only the driver can honk or switch the headlights.\n# Truck garage\nFor the Freight Hauler, search for 5x6 at the workbench. Bring 45 forged steel, 30 springs and 30 mechanical parts. Leave five blocks across and six high. For the electric version, add electrical parts to an unplaced steel door at Electrician 55. Connect a switch or sensor.\n# Gates that listen\n- Garage doors of iron, wood and steel, also powered ones\n- Roll-up doors and roll-up gates\n- The reinforced drawbridge\n- The double chain-link gate\n# Who can open it\nOnly the owner of the claim and allies. A locked gate opens too, and stays locked, if you own it or know its code.\n# Powered drawbridges\nIf the switch changed while a bridge was unloaded, give it a few seconds to catch up when you come back.",,"# So geht es\n1. Fahre bis auf etwa 13 Bl√∂cke an das Tor heran.\n2. Benutze die Hupe deines Fahrzeugs. Nur der Fahrer bedient Hupe und Scheinwerfer.\n# Lkw-Garage\nSuche f√ºr den Schwerlastwagen an der Werkbank nach 5x6. Du brauchst 45 geschmiedeten Stahl, 30 Federn und 30 mechanische Teile. Lass f√ºnf Bl√∂cke in der Breite und sechs in der H√∂he frei. Ab Elektrik 55 kannst du das Stahltor vor dem Einbau mit elektrischen Teilen umr√ºsten. Schlie√üe einen Schalter oder Sensor an.\n# Tore, die h√∂ren\n- Garagentore aus Eisen, Holz und Stahl, auch elektrische\n- Rolltore\n- Die verst√§rkte Zugbr√ºcke\n- Das doppelte Maschendrahttor\n# Wer es √∂ffnen kann\nNur der Besitzer des Landanspruchs und Verb√ºndete. Ein verschlossenes Tor √∂ffnet sich auch und bleibt verschlossen, wenn es dir geh√∂rt oder du den Code kennst.\n# Elektrische Zugbr√ºcken\nWurde der Schalter bet√§tigt, w√§hrend die Br√ºcke nicht geladen war, braucht sie bei deiner R√ºckkehr ein paar Sekunden.",,,,,,,,,,,
+wiki_GateHorn_info,UI,Wiki,,,,section=base;order=61;see=Hauler,,,,,,,,,,,,,
+hint_vehicleMinibike_ride,UI,Wiki,,,,Press [action:vehicle:HonkHorn] in front of your own garage door and it opens.,,Dr√ºcke [action:vehicle:HonkHorn] vor deinem eigenen Garagentor und es √∂ffnet sich.,,,,,,,,,,,
+ghFreightDoor,blocks,Block,,,,Steel Garage Door 5x4,,Stahlgaragentor 5x4,,,,,,,,,,,
+ghFreightDoorDesc,blocks,Block,,,,[DECEA3]Mod ¬∑ Gate Horn[-]\n\nFor the Freight Hauler use the 5x6 door.\n1. Clear five blocks across and four high.\n2. Place on level ground. Open by hand or honk on your claim.\n3. Repair with forged steel.,,[DECEA3]Mod ¬∑ Torhupe[-]\n\nNimm f√ºr den Schwerlastwagen das 5x6-Tor.\n1. Lass f√ºnf Bl√∂cke in der Breite und vier in der H√∂he frei.\n2. Stelle es auf ebenen Boden. √ñffne es von Hand oder hupe auf deinem Grundst√ºck.\n3. Repariere es mit geschmiedetem Stahl.,,,,,,,,,,,
+ghFreightDoorPowered,blocks,Block,,,,Powered Steel Garage Door 5x4,,Elektrisches Stahlgaragentor 5x4,,,,,,,,,,,
+ghFreightDoorPoweredDesc,blocks,Block,,,,[DECEA3]Mod ¬∑ Gate Horn[-]\n\nFor the Freight Hauler use the powered 5x6 door.\n1. Leave a level 5x4 opening.\n2. Connect power through a switch or sensor with the Wire Tool.\n3. Wait until the door is fully open before driving through.,,[DECEA3]Mod ¬∑ Torhupe[-]\n\nNimm f√ºr den Schwerlastwagen das elektrische 5x6-Tor.\n1. Lass eine ebene √ñffnung von 5x4 Bl√∂cken frei.\n2. Schlie√üe mit dem Drahtwerkzeug Strom √ºber einen Schalter oder Sensor an.\n3. Warte vor der Durchfahrt bis das Tor ganz offen ist.,,,,,,,,,,,
+ghTruckBay,blocks,Block,,,,Steel Garage Door 5x6,,Stahlgaragentor 5x6,,,,,,,,,,,
+ghTruckBayDesc,blocks,Block,,,,"[DECEA3]Mod ¬∑ Gate Horn[-]\n\nExtra headroom for the Freight Hauler.\n1. Clear five blocks across and six high. Keep the approach level.\n2. Open by hand or honk on your claim.\n3. For a motor, upgrade at the workbench before placing.",,[DECEA3]Mod ¬∑ Torhupe[-]\n\nMehr H√∂he f√ºr den Schwerlastwagen.\n1. Lass f√ºnf Bl√∂cke in der Breite und sechs in der H√∂he frei. Halte die Zufahrt eben.\n2. √ñffne von Hand oder hupe auf deinem Grundst√ºck.\n3. F√ºr einen Antrieb r√ºste das Tor vor dem Einbau an der Werkbank um.,,,,,,,,,,,
+ghTruckBayPowered,blocks,Block,,,,Powered Steel Garage Door 5x6,,Elektrisches Stahlgaragentor 5x6,,,,,,,,,,,
+ghTruckBayPoweredDesc,blocks,Block,,,,[DECEA3]Mod ¬∑ Gate Horn[-]\n\nA powered door for the Freight Hauler.\n1. Leave a level 5x6 opening.\n2. Wire a switch or sensor to the door.\n3. Wait until it is fully open before driving through.,,"[DECEA3]Mod ¬∑ Torhupe[-]\n\nMit Elektroantrieb f√ºr den Schwerlastwagen.\n1. Lass eine ebene √ñffnung von 5x6 Bl√∂cken frei.\n2. Verbinde das Tor mit einem Schalter oder Sensor.\n3. Warte vor der Durchfahrt, bis das Tor ganz offen ist.",,,,,,,,,,,
+<configs>
+<append xpath="/blocks/block[@name='ironGarageDoorWhite' or @name='woodenGarageDoor3x3White' or @name='woodenGarageDoor4x3White' or @name='woodenGarageDoor5x3White' or @name='steelGarageDoor3x3White' or @name='steelGarageDoor4x3White' or @name='steelGarageDoor5x3White' or @name='rollUpGate3x3White' or @name='rollUpGate4x3White' or @name='rollUpGate5x3White' or @name='rollUpDoor3x3White' or @name='rollUpDoor5x4White' or @name='rollUpDoor7x4White' or @name='metalReinforcedWoodDrawBridge' or @name='chainlinkGateDouble']/property[@class='CompositeFeatures']/property[@class='TEFeatureDoor' and property]">
+<property name="HonkOpenType" value="LandClaim"/>
+</append>
+<append xpath="/blocks">
+<block name="ghFreightDoor">
+<property name="Extends" value="rollUpDoor5x4White" param1="RepairItems"/>
+<property name="CreativeMode" value="Player"/>
+<property name="CustomIcon" value="rollUpDoor5x4White"/>
+<property name="CustomIconTint" value="879391"/>
+<property name="TintColor" value="879391"/>
+<property name="DescriptionKey" value="ghFreightDoorDesc"/>
+<property name="Material" value="Msteel"/>
+<property name="MaxDamage" value="30000"/>
+<property name="MeshDamage" value="DMG0,30000,DMG1,20000,DMG2,10000"/>
+<property class="RepairItems">
+<property name="resourceForgedSteel" value="20"/>
+</property>
+</block>
+<block name="ghFreightDoorPowered">
+<property name="Extends" value="ghFreightDoor"/>
+<property name="Class" value="PoweredDoor"/>
+<property name="DescriptionKey" value="ghFreightDoorPoweredDesc"/>
+<property name="UnlockedBy" value="craftingElectrician"/>
+<property name="CustomIcon" value="rollUpDoor5x4White"/>
+<property name="ItemTypeIcon" value="electric_power"/>
+<property name="Tags" value="door,electricianSkill,scrap100"/>
+<property name="CreativeMode" value="Player"/>
+</block>
+<block name="ghTruckBay">
+<property name="Extends" value="ghFreightDoor"/>
+<property name="Class" value="GhTruckBay, GateHorn"/>
+<property name="MultiBlockDim" value="5,6,1"/>
+<property name="DescriptionKey" value="ghTruckBayDesc"/>
+<property name="CustomIconTint" value="CC9D55"/>
+<property name="TintColor" value="CC9D55"/>
+</block>
+<block name="ghTruckBayPowered">
+<property name="Extends" value="ghFreightDoorPowered"/>
+<property name="Class" value="GhTruckBayPowered, GateHorn"/>
+<property name="MultiBlockDim" value="5,6,1"/>
+<property name="DescriptionKey" value="ghTruckBayPoweredDesc"/>
+<property name="CustomIconTint" value="CC9D55"/>
+<property name="TintColor" value="CC9D55"/>
+</block>
+</append>
+</configs>
+<configs>
+<append xpath="/gameevents/action_sequence[@name='honk_trader_doors']">
+<action class="Delay">
+<property name="phase" value="1"/>
+<property name="time" value=".5"/>
+</action>
+</append>
+</configs>
+<configs>
+<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/effect_group[passive_effect[@name='RecipeTagUnlocked' and @tags='carBattery']]">
+<passive_effect name="RecipeTagUnlocked" operation="base_set" level="55,100" value="1" tags="ghFreightDoorPowered"/>
+<passive_effect name="RecipeTagUnlocked" operation="base_set" level="55,100" value="1" tags="ghTruckBayPowered"/>
+</append>
+<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/display_entry[starts-with(@name_key,'electricianT4')]">
+<unlock_entry item="ghFreightDoorPowered" unlock_tier="1"/>
+<unlock_entry item="ghTruckBayPowered" unlock_tier="1"/>
+</append>
+</configs>
+<configs>
+<append xpath="/recipes">
+<recipe name="ghFreightDoor" count="1" craft_area="workbench" tags="workbenchCrafting">
+<ingredient name="resourceForgedSteel" count="30"/>
+<ingredient name="resourceSpring" count="20"/>
+<ingredient name="resourceMechanicalParts" count="20"/>
+</recipe>
+<recipe name="ghFreightDoorPowered" count="1" craft_area="workbench" tags="perkAdvancedEngineering,learnable">
+<ingredient name="ghFreightDoor" count="1"/>
+<ingredient name="resourceElectricParts" count="20"/>
+</recipe>
+<recipe name="ghTruckBay" count="1" craft_area="workbench" tags="workbenchCrafting">
+<ingredient name="resourceForgedSteel" count="45"/>
+<ingredient name="resourceSpring" count="30"/>
+<ingredient name="resourceMechanicalParts" count="30"/>
+</recipe>
+<recipe name="ghTruckBayPowered" count="1" craft_area="workbench" tags="perkAdvancedEngineering,learnable">
+<ingredient name="ghTruckBay" count="1"/>
+<ingredient name="resourceElectricParts" count="20"/>
+</recipe>
+</append>
+</configs>
+MZê       ˇˇ  ∏       @                                   Ä   ∫ ¥	Õ!∏LÕ!This program cannot be run in DOS mode.
+$       PE  L $Ù6å        ‡ " 0  6         ûT       `                           †          `Ö                           LT  O    `                     Ä     0T                                                               H           .text   §4       6                    `.rsrc      `      8              @  @.reloc      Ä      <              @  B                ÄT      H     Ã-  d&                                                         (  
+*^(  
+çA  %ú}  *:(  
+}  *:(  
+}  *:(  
+}  *b(  
+{  
+(  *  0 Ç     (  
+o  
+u  
+,fo  +%-&+{  
+,P(  
+,Ho  
+{  
+(  
+,4o  
+"  Ä@}  
+o  
+o  
+"t⁄;}  
+	o  
+*(  
+*b(  
+{  
+(  *(  
+* 0 2     (  
+-*o  
+
+{  
+"  ¿?3* "  ¿?}  
+o  
+*  0 õ     o  
+
+(  
+,
+{   
+-*{!  
+("  
+,	(#  
++-*($  
+u  -	u  ,+˛,*{%  
+	(  
+,"	o&  
+o'  
+,	o(  
+3	o)  
+(  *Ç}  }  s*  
+}  (+  
+*0 ÷     {
+  ,*~,  
+
+{-  
+3{.  
+3{/  
+23
+{0  
+.Jr  pç  %{  ¢%{.  
+åG  ¢%{/  
+åG  ¢%{0  
+åG  ¢(1  
+(2  
+*}
+  (  }  ~3  
+˛  s4  
+o5  
+~6  
+˛  s7  
+o8  
+~9  
+˛  s:  
+o;  
+*  0 ?     (<  
+,,o=  
+-~>  
+%-&+(?  
+.*~@  
+
+(  
+,oA  
+** 0 î     (  ~>  
+%-&+(?  
+
+,(  -* {  oB  
+}	  {	  -rí  p{  rñ  p(C  
+(2  
+ﬁ8}  {  oD  
+rí  p{  r¸  p(C  
+(E  
+ﬁ
+(  ﬁ *    % dâ 
+&  0 Q     {	  
+,
+{  -*(  -(  *{  oF  
+{  j/* o  ﬁ
+	(  ﬁ *       < 
+F 
+&  (  *û(  rí  p{  r p(  (G  
+(2  
+*0 i     {	  
+}	  }  {  oH  
+,o  ﬁ=çH  %rí  p¢%{  ¢%rp p¢%(  ¢%rñ p¢(I  
+(2  
+ﬁ *         + =&  0 H   	  (J  
+
+rú poK  
+u	  ,éi.rú pçG  %oL  
+èG  %JXT(  *fj 2n	 jZ @B j] Ë  j[i*  0 õ   
+  oM  
+%sN  
+oO  
+
+oP  
+oQ  
++eö%-&+oR  
+(S  
+-F	%X,rÊ p+rÓ poT  
+-r¯ p+oQ  
+r˙ p(U  
+oQ  
+(G  
+X-+éi/	2ã* 0 ‰    {  2"{  0{  0	{  1(V  
+-* –  jX}  ~W  
+{X  
+oY  
+oZ  
+
+8s   ([  
+{\  
+9`  {\  
+{  .{\  
+{  .{\  
+{  @3  {]  
+9(  {^  
+u.  9  o_  
+:  {`  
+9˙   {a  
+9Í   ˛{b  
+:‹   {c  
+@–   od  
+(e  
+:ø   {  of  
+,	{  :§   {g  
+o  
+@í   {g  
+oh  
+(#  
+-{("  
+{\  
+3l($  
+u  ,^oi  
+(j  
+(k  
+˛˛	- {  s'  %˛}  ol  
++	}  ,	{  3	om  
+& (n  
+:Å˛ˇˇﬁ ˛  oo  
+‹*A     O   Ü  ’         0 ≥     (  (p  
+{q  
+
+{  or  
+Y+${  os  
+ot  
+-{  ou  
+Y/ÿ+Zos  
+	{v  
+r˛ p(w  
+-<{  	ot  
+-.{  	ox  
+	{y  
+u7  ,(  
+,(  Xor  
+2ù*2{  oz  
+*0 ñ     {{  
+u8  
+,a(  
+,Yo|  
+3P~>  
+o}  
+%-&+{~  
+(  
+,0{Ä  
+(  , o  +	,	oÅ  
+,	oÇ  
+oÉ  
+-*o  +oÑ  
+,oÖ  
+˛oÜ  
+*  0 l    
+"  )C{á  
+l(à  
+i{â  
+l(à  
+iYc8,  	Yc8  oä  
+u6  9Ó   ˛{b  
+:‡   oã  
+%-&+{å  
+9ƒ   8Æ   oç  
+u  		9ç   o_  
+:Å   	o  +,t{é  
+3j	oè  
+
+
+{ê  
+k"   ?X{á  
+Y
+{ë  
+k"   ?X{â  
+YZZX0!
+{í  
+k{  
+Y(ì  
+"  †@0	
+Xoî  
+?DˇˇˇX	Xc>Á˛ˇˇXXc>«˛ˇˇ*0 t       sï  
+}  r" p(ñ  
+%-&+{ó  
+}  rl p(ñ  
+%-&+{ó  
+}  rñ p(ñ  
+%-&+{ó  
+}  sò  
+}  (+  
+*r~  ~>  
+%-&+(?  
+o$  *   0 i       ~  ,*r∫ p~  %-&~  ˛*  sô  
+%Ä  s  Ä  ~  o  -*~6  
+~  %-&˛   s7  
+%Ä  o8  
+*(+  
+*.s&  Ä  *   0 É     -+oö  
+
+{  .{  (%  }  (  
+,*(  {{  
+u8  (e  
+,o|  
+˛˛+˛,oõ  
+˛+(%  ,}ú  
+* 0 E     -+(ù  
+
+-*oû  
+{ü  
+o†  
+oû  
+{°  
+o†  
+o¢  
+{£  
+o†  
+*(+  
+*:}  (+  
+*.s)  Ä  *(+  
+*s  * BSJB         v4.0.30319     l   ÿ  #~  D  ê  #Strings    ‘  Ã  #US †     #GUID   ∞  ¥  #Blob         W	
+   ˙3      `         *   +      £      9                              €¸
+ F¸
+ ˘—
+    H∞ -Ω §Ω aΩ ~Ω ˚Ω Ω ∆¸
+ Z $ ·
+ 6· /   Z   /   w   i   ó  
+ *Ù
+ Ø Ù w
+    å   Û	   ÷   d   ∏   s  —
+ é   ñ	   F  ì 
+   	ì   ì -   i ‰—
+ dΩ A z ¸
+ J   f î    ¢ î« œ  À ü
+   ˛   )   p   W
+   ú   D   i   à
+   K   8   »  ì     û   d
+ Ù
+ ÁÙ
+ lÙ <  ã    m  “   ì [   ì M    |	   ä	   4    Í—
+ Q	Ω ®	   ™¸
+ { µ	   w   J   ∑
+   * o   ë   Ô M   
+   á   ∞◊ ·◊ –      ª         ¥ê5     ¸
+5     ¸
+5     √¸
+5    ≤  E      e  	 Ä π  i   †  |ˆ      dˆi   Ä ·ˆi   Ä }ˆi     [	i    	i      ∆		i  $  ±  i  ' É Ó   i  ( ! ê  i  ( & Çx& ó|& Ö∏ SÄ"e  Ú Ù ˚ ! Ôä æè áì ˘y 4	∏ SÄÙQÄn∏ ! ßó! =∏ ! ö∏ ! ¬∏  2£SÄ*	ÙSÄ∏ SÄì∏ ! K	’ s¶1 ™ îÆ# :
+y 	y ≤6 ∑ º  P     Ü™
+  X     Ü™
+∆ p     Ü™
+À      Ü™
+∆ é     Ü™
+  ù     ∆ ;  ∏     ∆ a  F!    Ü™
+ 	 N!    ∆ ; 	 g!    Ü™
+  p!    ì ¿— ∞!    ì £◊       ∆\	›       ∆o  W"    Ü™
+‰ x"    É 
+ì  \#    ì ˜Ú ®#    Å À¯ X$    Å á  »$    Å Ÿ –$    É ≈ ¯$    Å a	  Ä%    ì ê ‘%    ì [ %    ì î  ò&    Å +› §(    Ê\	› c)    Êo  p)    ë j' *    ë ?0  å+    Ü™
+ # ,    ë 9# ,,    ÊƒA$ °,    Ü™
+ % ©,    ë∞
+H% ∏,    É \	L% H-    ë PR& ô-    Ü™
+ ) °-    Ü™
+‰) ∞-    ë∞
+H* º-    Ü™
+ * ƒ-    É 
+ Z*    æ   Ú   é   y   æ   Ú   é   y   æ   Ú   é   y   ø   Ò   æ   ´   π   d      y   y   y   Ø   s   Ø   æ   ´   æ   ´   æ   &
+         æ   i   y   ı   æ   d
+   /	   5   @
+          $  ı 	 ™
+  ™
+  ™
+
+ ) ™
+ 1 ™
+ 9 ™
+ A ™
+ I ™
+ Q ™
+ Y ™
+ a ™
+ y ™
+ Å ™
+ i ™
+ Ò ; © 4' â a ë H6 ± O> Ÿ"' ƒJ π ¯Q V π K` ¡ äe π Zh π ﬂ` π Òh â ™
+ … ™
+ Ÿ ‡	Ç · (á È iã ° Fè ° ¢ì ° @ó È ï' wú !—ì π è π ô¢ 	™
+ — ™
+ )çÆ ≥ k
+∏ q
+∏ Æ∏ Aeª I ¬ ! «  ™
+⁄  –	Ó !ÉÙ  ™
+⁄ $ –	Ó !9	, ™
+⁄ 4 –	Ó a”<ë ´ì i@i¥E< S-
+ì D DiA^p	7 Ix¬ 	‰
+ÇA^Ü	ç A^ñIs•IY´Ia≥1	…y™
+œyC◊1>ﬁÅÃ‰QÃËYÓÅﬁA^¯â<ââÁ"T w9\ ú
+Pd g°ƒ l°Òo°Kt·ˇì ©~y·v|±úÅ©˛o©Q !V l Çí°˙õë aü°ì ° ~¶… J™l ‡Ø©é∑d åì ôu °œ°a’t è t ıËt ∞Ót U ÅﬂÙA!˜t ‡Ó ÅÜ˝t v	 ©m˝©ViG© ∏ ±‘ ©	&—‰ì …º0—Ü6Ÿ>=ŸUì Ÿ\D¡ ∞e ¡ñ
+m¡ åe ë Ør±3z| _íÑ ıËŸ1§·Á©ô ∞∏ ô å∏ ô ä∏ ¡Õ
+ÆÑ è l ™
+ Ò ’≥Ò Ã ∏ t ™
+ D ™
+⁄ ë F
+√¡¢ì ¡°»Ÿ |”πŸÈ&	ﬂ˘Ì‰ÈØﬂÃÈØﬂ  ¯ 0 ˝ 4 F L K P n T s%  ¿' * ´.  a.  j.  â. # í. + ⁄. 3 Ë. ; ı. C . K ⁄. S ⁄C [ C 
+ c [ c 
+ c c 6É [ É 
+ É c ]° [ £ [ £ 
+ £ c Ñ¡  ¡ [ √ " √  ¿√ k „ k  "  ¿ " ! #" C" C ¿Å £" £ ¿√k „" „ ¿" ¿ " #[ C[ D ·   " ¡ *  " @" D + n s ® 6Wwéúπ˛ºJ∫Õ— ‡ ˛ (J_∞.E\áﬂáõÄ               	             Ôá                  µ                  f	               Ô                  ˚                  ◊          ' D ' *   <>9__3_0 <InitMod>b__3_0 ModEventHandlerDelegate`1 SingletonMonoBehaviour`1 ModEventAbs`1 ModEvent`1 List`1 Int32 Func`2 ConditionalWeakTable`2 DictionaryList`2 Dictionary`2 Vector3 <>9 <Module> BlockID blockID GetPlayerDataFromEntityID <>O <label>P <open>P _ area SGameStartDoneData SGameUpdateData SWorldShuttingDownData PersistentPlayerData GetData SetData BlockEntityData data get_meta mscorlib <>c System.Collections.Generic GetChunkSync get_PrimaryId entityId IsMainThread Add IsLocked set_Enabled registered get_IsPowered BlockGhTruckBayPowered TileEntityPowered OnBlockEntityTransformBeforeActivated OnBlockEntityTransformAfterActivated IsUserAllowed held GetChild get_ischild Build get_World world InitMod GetMethod RenderDisplacedCube StackTrace modInstance get_HasInstance instance GameEventActionSequence nextBridge bridge Invoke get_localScale set_localScale TEFeatureLockable IDisposable PlayerActionsVehicle EntityVehicle IsVolatile UnityEngine.CoreModule get_Name GetBlockByName StackFrame time UnityEngine GameStartDone EGameReleaseType get_DeclaringType HonkOpenType GetType get_type GetFeature WorldBase MethodBase Close Dispose Cause GameUpdate Activate TileEntityComposite IsRemote EmbeddedAttribute CompilerGeneratedAttribute AttributeUsageAttribute DebuggableAttribute NullableAttribute AssemblyTitleAttribute PreserveAttribute TargetFrameworkAttribute AssemblyFileVersionAttribute AssemblyInformationalVersionAttribute AssemblyConfigurationAttribute RefSafetyRulesAttribute CompilationRelaxationsAttribute AssemblyProductAttribute NullableContextAttribute AssemblyCompanyAttribute RuntimeCompatibilityAttribute Byte focusTransformBlockValue TryGetValue value Of Flag InProgressUnloading System.Runtime.Versioning Warning String Closing UnityEngine.Scripting Hosting get_IsRemoving Log Reach Stopwatch Stretch Math Vector3i IModApi get_Block TileEntityPoweredBlock GetBlock Honk IChunk chunk IWorldTask task EntityPlayerLocal PlayerActionsLocal Arrival label model Fail GateHorn.dll InControl OneAxisInputControl get_Item PowerItem System get_BlockTransform honkDoorTransform transform CanHonkOpen IsDoorOpen IsOpen SetOpen open AppDomain get_CurrentDomain Version cVersionInformation HornActivation PlayerAction System.Reflection ValueCollection get_localPosition set_localPosition position GetBaseException GateHorn HonkHorn horn turn WorldShuttingDown known MemberInfo Step Stop Assembly-CSharp Clear ThreadManager GameManager ConnectionManager PowerManager GameEventManager Passenger RegisterHandler get_MoveController PlayerMoveController TraderDoorController Register driver get_IsServer Power power GetPrimaryPlayer EntityPlayer player Major Minor BlockPoweredDoor TEFeatureDoor Floor GetEnumerator .ctor .cctor PlatformUserIdentifierAbs System.Diagnostics get_ElapsedMilliseconds System.Runtime.CompilerServices DebuggingModes Bridges GetTileEntities GetFrames HonkOpenTypes Gates ActionSequenceUpdates get_Values NullableFlags Microsoft.CodeAnalysis arrivals Contains get_VehicleActions get_PermanentActions Turns ToWorldPos pos IndustrialAge.ServerAdapters <0>__Seats seats AttributeTargets lights Constants ModEvents Keys RemoveAt Concat Format GameObject get_gameObject Target Reset Height freight HasHeadlight ToggleFlashlight Fit op_Implicit PlayerActionsPermanent Component Parent get_parent get_Current get_Count get_childCount focusBoxScript Restart Nearest GetPersistentPlayerList list WorldHost Most host Out get_playerInput MoveNext transformBlockPreview now ex BlockGhTruckBay truckBay Ready get_activeInHierarchy PowerItemDictionary LogLibrary Entry Registry op_Equality op_Inequality BlockCompositeTileEntity GetTileEntity get_AttachedMainEntity AttachedToEntity activateDirty z    Äè[ { 0 } ]   I n a c t i v e .   T h i s   b u i l d   i s   f o r   V 3 . 5 0   b 1 6 ,   t h e   g a m e   i s   V { 1 } . { 2 }   b { 3 } .  [  e]   I n a c t i v e .   T h e   m o d ' s   b l o c k s   o r   i t e m s   a r e   m i s s i n g . ]   H o s t   r e a d y  Y]   S t o p p e d   u n t i l   t h e   n e x t   w o r l d   s t a r t .   c a u s e =  %]   C l e a n u p   f a i l e d   (  ) .  II n d u s t r i a l A g e . S e r v e r A d a p t e r s . T u r n s . 1    <    	  a t     .  #h o n k _ t r a d e r _ d o o r s  Im e t a l R e i n f o r c e d W o o d D r a w B r i d g e P o w e r e d  )g h F r e i g h t D o o r P o w e r e d  #g h T r u c k B a y P o w e r e d  G a t e H o r n  „\üú¨ƒ@û”Íé∆Eﬂ9       9 IMQU]
+Y]aa ÄÒM0  
+ÄÌ Å	  ]	 Å	Å	  a aaquQ]y  quQ      y  Å ]ÄâÄâÅ  	Å)ÄïÄ˝Äï Å-Ä˝Äï  	Å)ÄùÄ˝ÄùÅ-Ä˝Äù	Å)Ä°Ä˝Ä°Å-Ä˝Ä°Äç  Å5  }Å9Äç }Äô	ÄÅ}$   
+$}
+Äô  
+ $Äô Ä•  Ä•  Ä©Ä≠Ä±  Äô Äô  Ä©  Ä±    Ä≠	 Ä≠Ä≠ 	ÄÕMÄ—Ä—Äπ@QÄ’ÄŸÅEÄ≈MÄ—
+Ä≈MÄ—  Ä… 
+Ä…MÄ—  ÄÕ 
+ÄÕMÄ—  Ä—Ä’ÄŸÅI
+ÄµÄπ@  M QM      ÄΩÄ¡Ä¡Ä›  ÅQ	ÄΩÄ¡ÄΩÄ¡     ÅUÄ·ÄÂYÄÈÄÌ  ÅU  ÅY ÄÂa
+ÄÈ  Å] Å] Ä› "YÄŸÄΩÄÒYMÄÒÄÌ  Åe  ÅiMÄÒ
+ÅiMÄÒÄΩÄΩÄÒÅm  M  ymÄ·  mÅqÅ  Å  ÅuÅy   ÅÅ∑z\V4‡â  ¿?HI n d u s t r i a l A g e . S e r v e r A d a p t e r s . T u r n s . 1    "h o n k _ t r a d e r _ d o o r s       
+ÄÅ}$ÄÖ}$ÄµÄπ@
+(<m	Ä˝ÄùH       ] m }
+ ÄÅ}$ } Äï Äù Ä° Äô    Äô }Ä› Y}a Äù Ä˘   } m $}        TWrapNonExceptionThrows      G .NETStandard,Version=v2.1 TFrameworkDisplayName.NET Standard 2.1 GateHorn   Release   1.0.0.0  
+ 1.0.0                        & Ñk   TAllowMultiple T	Inherited & L   TAllowMultiple T	Inherited &     TAllowMultiple T	Inherited                                  tT          éT                          ÄT            _CorDllMain mscoree.dll     ˇ%                                                                                                                                                                                                                                                                                                                                                                                   Ä                  0  Ä                   H   X`  ¿          ¿4   V S _ V E R S I O N _ I N F O     ΩÔ˛                 ?                         D    V a r F i l e I n f o     $    T r a n s l a t i o n       ∞    S t r i n g F i l e I n f o   ¸   0 0 0 0 0 4 b 0   2 	  C o m p a n y N a m e     G a t e H o r n     : 	  F i l e D e s c r i p t i o n     G a t e H o r n     0   F i l e V e r s i o n     1 . 0 . 0 . 0   :   I n t e r n a l N a m e   G a t e H o r n . d l l     (   L e g a l C o p y r i g h t       B   O r i g i n a l F i l e n a m e   G a t e H o r n . d l l     2 	  P r o d u c t N a m e     G a t e H o r n     0   P r o d u c t V e r s i o n   1 . 0 . 0   8   A s s e m b l y   V e r s i o n   1 . 0 . 0 . 0                                                                                                                                                                                                                                            P     †4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      <xml>
+<Name value="GateHorn"/>
+<DisplayName value="Gate Horn"/>
+<Version value="0.4.1"/>
+<Description value="Honk to open or close the garage doors, roll-up doors and drawbridges in your own or an ally's land claim. Only the driver can honk."/>
+<Author value="Avolicious"/>
+<SkipWithAntiCheat value="true"/>
+</xml>
