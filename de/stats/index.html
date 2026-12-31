@@ -26,8 +26,8 @@
 <link rel="icon" href="/favicon.ico?v=0f18bb44" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/icon-180.png?v=e6ca7893">
 <link rel="preload" href="/assets/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=b8764625">
-<script src="/assets/site.js?v=a9633ae3" defer></script><link rel="stylesheet" href="/assets/bench.css?v=bcf9a71a">
+<link rel="stylesheet" href="/assets/site.css?v=9168ae83">
+<script src="/assets/site.js?v=a9633ae3" defer></script><link rel="stylesheet" href="/assets/bench.css?v=49bf8231">
 <script src="/assets/bench.js?v=ef13b206" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://7-days-to-die-next-gen.github.io/#site", "name": "7 Days to Die Next Gen", "url": "https://7-days-to-die-next-gen.github.io/", "inLanguage": ["en", "de"]}, {"@type": "WebPage", "@id": "https://7-days-to-die-next-gen.github.io/de/stats/", "url": "https://7-days-to-die-next-gen.github.io/de/stats/", "name": "Statistiken für Nerds", "description": "Vergleiche Vanilla mit Next Gen, entdecke gemessene Verbesserungen und teste deine CPU.", "inLanguage": "de", "isPartOf": {"@id": "https://7-days-to-die-next-gen.github.io/#site"}}]}</script>
 </head><body>
@@ -48,6 +48,7 @@
 <a href="#multiplayer">Mehrspieler</a>
 <a href="#server-scale">Serverlast</a>
 <a href="#hordes">Horden</a>
+<a href="#model-loading">Modelle laden</a>
 <a href="#improvements">Vanilla-Vergleich</a>
 <a href="#self-test">CPU testen</a>
 </div>
@@ -152,9 +153,11 @@
 
 <section class="log-width build-run" id="recovery" aria-labelledby="recovery-title">
 <div class="run-heading"><div><h2 id="recovery-title">Wenn etwas dazwischenkommt</h2>
-<p>Fünf Offline-Tests unter Linux mit simulierten Spielern und Spielbibliotheken aus V3.50 b16.</p></div></div>
+<p>Sechs Offline-Tests unter Linux mit simulierten Spielern und Spielbibliotheken aus V3.50 b16.</p></div></div>
 <p class="run-guide">Öffne ein Ergebnis für die Details. Die Speicherwerte erfassen neue Zuweisungen im verwalteten Speicher nach dem Aufwärmen. Den gesamten Speicherbedarf und die Leistung im laufenden Spiel haben wir hier nicht gemessen.</p>
 <div class="run-timings"><details class="run-step recovery-case">
+<summary><span class="wave-mod">Regionentest</span><span>Neustart beim Regionswechsel</span><strong>4.096 Inventare</strong></summary>
+<p>Wir übertrugen simulierte Rucksäcke, Werkzeugleisten und Ausrüstung nacheinander zwischen zwei lokalen Prozessen. Der Spielcode aus b16 las nach dem Neustart jedes Inventar wieder ein. Zwei absichtlich vertauschte Datensätze wies die Prüfung zurück. Jede Probe belegte 544 Byte, insgesamt 2.228.224 Byte. Im separaten Absturztest konnte nur eine Seite fortfahren. Regionswechsel im Spiel sind noch in Arbeit.</p></details><details class="run-step recovery-case">
 <summary><span class="wave-mod">Quest Care</span><span>Einen vollen Auftrag speichern</span><strong>255 / 255 Felder</strong></summary>
 <p>Ein zusätzlicher Händler machte einen Auftrag mit 255 eigenen Feldern unlesbar. Wir haben den Auftrag im Speicher gesichert und mit dem Spielcode aus b16 wieder geladen. Alle 255 Felder blieben erhalten. Bei 253 Feldern war auch Platz für den ursprünglichen Laden und eine offene Belohnung.</p></details><details class="run-step recovery-case">
 <summary><span class="wave-mod">Last Letters</span><span>Späte Antwort nach einem Auftragswechsel</span><strong>0 falsche Einträge</strong></summary>
@@ -319,6 +322,51 @@
 <p>Median pro Speichervorgang</p>
 <details><summary>Details und Messmethode</summary>
 <dl><div><dt>Neu belegter Speicher pro Vorgang</dt><dd>2.360.496 B → 632 B</dd></div></dl><p>Jedes Relais hatte 16 Verbindungen und 16 Vorratsziele. Nach fünf Probeläufen schrieben wir pro Durchlauf 25-mal dieselben 140.008 Byte auf die lokale Platte, einschließlich Leeren des Puffers und Sicherung. Wir zeigen den Median der drei Durchlaufmediane. Die Festplatte beeinflusst das Ergebnis.</p></details></article></div></div></section>
+<section class="log-width bench" id="crowding" aria-labelledby="crowd-title">
+<p class="bench-kicker">Offline-Versuche · Simulierte Daten</p>
+<h2 id="crowd-title">Was passiert, wenn alle dieselbe Basis verteidigen?</h2>
+<p class="bench-lead">Wir haben 4.096 simulierte Spieler auf einer Karte verteilt. Wechsle den Ort und vergleiche, wie viele Zombies in besonders belebten Bereichen stehen. Daraus lassen sich weder Serverkapazität noch FPS ableiten.</p>
+<fieldset class="cell-view crowd-switch">
+<legend>Wo sind die Spieler?</legend>
+<input type="radio" name="crowding" id="site-spread"><label for="site-spread">Verteilt</label><input type="radio" name="crowding" id="site-towns" checked><label for="site-towns">64 Städte</label><input type="radio" name="crowding" id="site-siege"><label for="site-siege">Eine Belagerung</label>
+<div aria-live="polite"><div class="crowd-spread"><dl><div><dt>25.000 Zombies</dt>
+<dd><strong>7</strong> im Umkreis von 64 m</dd>
+<dd><b>3</b> im Umkreis von 16 m</dd></div><div><dt>50.000 Zombies</dt>
+<dd><strong>13</strong> im Umkreis von 64 m</dd>
+<dd><b>5</b> im Umkreis von 16 m</dd></div></dl>
+<p>Weitere Spieler im Umkreis von 64 m <b>0</b></p></div><div class="crowd-towns"><dl><div><dt>25.000 Zombies</dt>
+<dd><strong>282</strong> im Umkreis von 64 m</dd>
+<dd><b>25</b> im Umkreis von 16 m</dd></div><div><dt>50.000 Zombies</dt>
+<dd><strong>564</strong> im Umkreis von 64 m</dd>
+<dd><b>47</b> im Umkreis von 16 m</dd></div></dl>
+<p>Weitere Spieler im Umkreis von 64 m <b>47</b></p></div><div class="crowd-siege"><dl><div><dt>25.000 Zombies</dt>
+<dd><strong>4.902</strong> im Umkreis von 64 m</dd>
+<dd><b>331</b> im Umkreis von 16 m</dd></div><div><dt>50.000 Zombies</dt>
+<dd><strong>9.802</strong> im Umkreis von 64 m</dd>
+<dd><b>653</b> im Umkreis von 16 m</dd></div></dl>
+<p>Weitere Spieler im Umkreis von 64 m <b>847</b></p></div></div>
+</fieldset>
+<p class="bench-foot">Jede Zahl ist ein eigenes 95. Perzentil. Mindestens 95 % der Spieler hatten jeweils so viele Nachbarn oder weniger. Der Test misst Abstände auf ebenem Boden, auch durch Wände.</p>
+<details><summary>So haben wir die Gruppen verteilt</summary>
+<p>Im ersten Versuch stand jeder Spieler in der Mitte eines Quadrats mit 64 m Seitenlänge. Die Städte waren 128 m breit, der gemeinsame Platz bei der Belagerung 256 m. Die Spieler blieben bei beiden Hordengrößen am selben Ort.</p></details>
+<div class="wave-columns">
+<div><h3>Wie Zombies dich umgehen</h3>
+<article class="wave-case"><p class="wave-mod">Horde Sense · 0.8.0 → 0.8.1</p>
+<h4>Positionsabfragen pro Schritt</h4>
+<div class="wave-pair"><strong>262.144 → 32.768</strong><b class="fall">−87,5 %</b></div>
+<p>64 Verteidiger, 4.096 Zombies. Mit gemeinsam genutzten Positionen wählten die Zombies dieselben Wege mit weniger Abfragen.</p>
+<details><summary>Kleine und große Gruppen</summary>
+<p>Pro Verteidiger gab es eine Anfrage. Wir verglichen die bisherige Suche mit einem gemeinsamen Raster. Gezählt wurden Zugriffe auf simulierte Spielobjekte. Die Arbeit im Raster kommt hinzu. Vanilla hat keine entsprechende Routine.</p>
+<p>Vier Verteidiger und 512 Zombies<br><b>2.048 → 2.048</b></p>
+<p>4.096 Verteidiger und 50.000 Zombies<br><b>204.800.000 → 400.000</b></p></details></article></div>
+<div><h3>Wechsel in eine andere Region</h3>
+<article class="wave-case"><p class="wave-mod">Zwei lokale Prozesse</p>
+<h4>Erhaltene Inventardaten</h4>
+<div class="wave-pair"><strong>4.096 / 4.096</strong></div>
+<p>Nach dem Beenden beider Prozesse prüften wir jedes Byte der simulierten Inventare. Jeder Eintrag hatte genau einen Besitzer.</p>
+<details><summary>Abbrüche und Wiederholungen</summary>
+<p>Wir wiederholten 512 abgebrochene Wechsel und wiesen 4.608 verspätete Nachrichten ab. Jeder Eintrag enthielt 16.384 Byte. Beide Prozesse nutzten dieselbe lokale Datenbank. Es waren keine Spielclients verbunden.</p></details></article></div>
+</div></section>
 
 <section class="log-width bench" id="hordes" aria-labelledby="wave-title">
 <p class="bench-kicker">Testversionen nach 0.2.16 · Linux x64</p>
@@ -358,12 +406,54 @@
 <details class="wave-limits"><summary>Wie viele Schatten können sich ändern? · Horde Frame 0.5.0</summary>
 <p>Simulierte Obergrenzen für vorübergehend abgeschaltete Schatten. Hohe Last → anhaltend niedrige FPS. Nach drei Sekunden mit höchstens 20 FPS kann die Automatik ab 48 wachen Zombies im Umkreis von 32 m weitere Schatten ausblenden. Die Zombies bleiben sichtbar. In 10.000 stabilen Bildern wurden 0 B neu zugewiesen. Die GPU-Ersparnis ist noch offen.</p>
 <dl><div><dt>96 Zombies</dt><dd>32 → 64</dd></div><div><dt>128 Zombies</dt><dd>64 → 96</dd></div><div><dt>256 Zombies</dt><dd>96 → 128</dd></div><div><dt>512 Zombies</dt><dd>128 → 128</dd></div></dl></details>
+<details id="spawn-reads"><summary>Wann kommt die nächste Gruppe? · Horde Sense</summary>
+<p>Der Server kann die Entfernungsmessung beenden, sobald ein weiterer Zombie die Entscheidung über Nachschub nicht mehr ändern kann. Jeder lebende Zombie zählt weiterhin. Wir vergleichen die Positionsabfragen pro Entscheidung in 0.2.27 und einer Testversion.</p>
+<dl><div><dt>Blutmond · alle noch unterwegs</dt><dd>50.000 → 24</dd></div><div><dt>Blutmond · alle an der Mauer</dt><dd>50.000 → 53</dd></div><div><dt>Im Freien · Spielerpositionen</dt><dd>8.192 → 4.096</dd></div><div><dt>Wanderhorde · Spielerpositionen</dt><dd>8.192 → 4.096</dd></div></dl>
+<p>Eine simulierte Blutmondgruppe hatte 50.000 lebende Zombies bei einem Wellenlimit von 30. Mit einem Spieler und mit 4.096 ergaben sich dieselben Werte. Bei 20.000 wechselnden Situationen entschieden beide Versionen gleich über den Nachschub.</p>
+<p>Die beiden anderen Tests lesen die Positionen von 4.096 simulierten Spielern, um die Stärke der Zombies zu bestimmen. Die Schwierigkeit blieb gleich. Die Zahlen gelten für einzelne Prüfungen. Serverkapazität und Bildrate im Spiel sind noch offen.</p></details>
 <details id="tree-map"><summary>Welt laden · Baumkarte · Even Server 0.5.3</summary>
 <p>Komprimierte Baumkarte vorher → nachher. Linux Mono, fünf Prozesspaare mit je sieben Durchläufen und 1.024 Änderungen an einem 4 × 4 großen Bereich. Die unkomprimierte Spielkarte schreibt mit etwa 57 ns weiterhin schneller. Die Komprimierung spart Speicher. Die Speicherwerte stammen aus .NET 10. Die Zeiten gelten für einzelne Vorgänge beim Laden.</p>
 <dl><div><dt>16 Felder schreiben</dt><dd>376.962 ns → 18.433 ns</dd></div><div><dt>16 Felder prüfen</dt><dd>972 ns → 622 ns</dd></div><div><dt>Ein Feld lesen</dt><dd>23,5 ns → 23,1 ns</dd></div><div><dt>Speicher je Schreibzugriff</dt><dd>21.376 B → 288 B</dd></div></dl></details>
 <details id="trial-checks"><summary>Paketprüfungen für diese Testversionen</summary>
 <p>Linux · SDK 10.0.405 · V3.50 b16. Paketbau, Testprojekte und Mehrspieler-Szenarien liefen getrennt. Einzelne Prüfungen können sich überschneiden. Der Klang eines entfernten Schusses muss noch im Spiel geprüft werden.</p>
 <dl><div><dt>Kompilierte Projekte</dt><dd>102</dd></div><div><dt>Spielerdateien ohne Komprimierung</dt><dd>173,9 MiB</dd></div><div><dt>Bestandene Testprojekte</dt><dd>244 / 244</dd></div><div><dt>Mod-Ladetest für Server und Client</dt><dd>138 / 137</dd></div><div><dt>Inventareinträge auf beiden Seiten</dt><dd>454</dd></div><div><dt>Mehrspieler-Szenarien</dt><dd>20 / 20</dd></div><div><dt>Vergleiche der Zielwahl</dt><dd>256</dd></div><div><dt>Settlers mit Spielkonfiguration</dt><dd>47.250</dd></div><div><dt>Prüfungen in der Teststadt</dt><dd>5.235</dd></div><div><dt>Dark Nights separat und mit b16</dt><dd>57.480 / 118</dd></div><div><dt>Stromwache und Leitungen</dt><dd>189 / 4.152</dd></div></dl></details></section>
+<section class="log-width bench" id="zombie-detail" aria-labelledby="mesh-title">
+<p class="bench-kicker">Client-Versuch · Fine Tuning 0.15.0</p>
+<h2 id="mesh-title">Wie viele Details braucht eine Horde?</h2>
+<p class="bench-lead">Wir haben dieselben 256 simulierten Zombies in verschiedenen Bildgrößen getestet. Bei allen drei Einstellungen blieben 253 sichtbar. Mit Stark wechselten 20 mehr zum einfachsten Modell als mit Früher wechseln.</p>
+<dl class="mesh-modes">
+<div class="mesh-row"><dt>Wie im Spiel</dt><dd>
+<div class="mesh-bar" aria-hidden="true"><i style="flex:56"></i><i style="flex:120"></i><i style="flex:77"></i><i style="flex:3"></i></div>
+<div class="mesh-counts"><span>Hoch <b>56</b></span><span>Mittel <b>120</b></span><span>Niedrig <b>77</b></span><span>Ausgeblendet <b>3</b></span></div></dd></div>
+<div class="mesh-row"><dt>Früher wechseln</dt><dd>
+<div class="mesh-bar" aria-hidden="true"><i style="flex:6"></i><i style="flex:150"></i><i style="flex:97"></i><i style="flex:3"></i></div>
+<div class="mesh-counts"><span>Hoch <b>6</b></span><span>Mittel <b>150</b></span><span>Niedrig <b>97</b></span><span>Ausgeblendet <b>3</b></span></div></dd></div>
+<div class="mesh-row"><dt>Stark</dt><dd>
+<div class="mesh-bar" aria-hidden="true"><i style="flex:6"></i><i style="flex:130"></i><i style="flex:117"></i><i style="flex:3"></i></div>
+<div class="mesh-counts"><span>Hoch <b>6</b></span><span>Mittel <b>130</b></span><span>Niedrig <b>117</b></span><span>Ausgeblendet <b>3</b></span></div></dd></div>
+</dl>
+<p>Die Zahlen zeigen, welches Modell gewählt wurde. FPS und GPU-Zeit müssen wir noch im Spiel messen. Bei Stark können Gelenke in der Ferne steifer wirken.</p>
+<details><summary>So haben wir die drei Einstellungen getestet</summary>
+<p>Wir haben den Code von Fine Tuning mit Testobjekten für Unity ausgeführt. Jedes Modell hatte drei Detailstufen. Die Bildhöhen reichten in Schritten von 0,1 Prozentpunkten von 0,05 % bis 25,55 %. Alle drei Einstellungen blendeten Modelle unter 0,3 % aus. Nur die Detailstufe wurde umgestellt. Wie im Spiel nutzt die ursprünglichen Schwellen des Tests. Ein Vanilla-Client lief dabei nicht.</p>
+<p>Nach der Einrichtung aller Modelle entstanden bei 3.600 Aktualisierungen mit Stark 0 B neue verwaltete Speicherzuweisungen im Testthread. Dabei wurden keine Modelle erneut gesucht oder geändert. Das Erfassen neuer Modelle und die Wiederherstellung beim Verlassen kosten zusätzlich Arbeit.</p>
+</details></section>
+
+<section class="log-width build-run reader-run" id="model-loading" aria-labelledby="reader-title">
+<div class="run-heading"><div>
+<h2 id="reader-title">Werkstattmodelle laden</h2>
+<p>Offline-Versuch · Speicherzuweisungen beim Lesen einer Modelldatei</p></div>
+<div class="run-total"><strong>−57,3 %</strong>ggü. 0.2.27</div></div>
+<dl class="reader-bars">
+<div><dt>Next Gen 0.2.27</dt><dd><span aria-hidden="true"><i style="width:100.000%"></i></span>
+<strong>350,8 MB</strong></dd></div>
+<div><dt>Testversion</dt><dd><span aria-hidden="true"><i style="width:42.701%"></i></span>
+<strong>149,8 MB</strong></dd></div>
+</dl>
+<p>Die Testversion entpackt die Modelle direkt in die vorgesehenen Datenfelder. Alle 224 Modelle und ihre Texturen stimmten überein. Im Grundspiel gibt es keine vergleichbare Workshop-Art-Datei.</p>
+<details><summary>So haben wir gemessen</summary>
+<p>Linux, .NET 10. Nach je einem Aufwärmlauf folgten fünf Paare mit wechselnder Reihenfolge. Wir prüften alle 1.190.374 Eckpunkte, Dreiecksindizes, Modellnamen und Texturdaten. Der Median sank von 350.790.344 auf 149.790.944 Byte.</p>
+<p>Wir zählten alle Speicherzuweisungen des Lesethreads im verwalteten Speicher, auch kurzlebige Kopien. Spitzenbedarf an RAM, Grafikspeicher, Ladezeit und FPS müssen wir im Spiel getrennt messen.</p>
+</details></section>
 
 
 <section class="log-width bench" id="world-cells" aria-labelledby="cell-title">
