@@ -26,8 +26,8 @@
 <link rel="icon" href="/favicon.ico?v=0f18bb44" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/icon-180.png?v=e6ca7893">
 <link rel="preload" href="/assets/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=b8764625">
-<script src="/assets/site.js?v=a9633ae3" defer></script><link rel="stylesheet" href="/assets/bench.css?v=bcf9a71a">
+<link rel="stylesheet" href="/assets/site.css?v=9168ae83">
+<script src="/assets/site.js?v=a9633ae3" defer></script><link rel="stylesheet" href="/assets/bench.css?v=49bf8231">
 <script src="/assets/bench.js?v=ef13b206" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://7-days-to-die-next-gen.github.io/#site", "name": "7 Days to Die Next Gen", "url": "https://7-days-to-die-next-gen.github.io/", "inLanguage": ["en", "de"]}, {"@type": "WebPage", "@id": "https://7-days-to-die-next-gen.github.io/stats/", "url": "https://7-days-to-die-next-gen.github.io/stats/", "name": "Stats for nerds", "description": "Compare Vanilla with Next Gen, explore measured improvements and run a local CPU test.", "inLanguage": "en", "isPartOf": {"@id": "https://7-days-to-die-next-gen.github.io/#site"}}]}</script>
 </head><body>
@@ -48,6 +48,7 @@
 <a href="#multiplayer">Multiplayer</a>
 <a href="#server-scale">Server load</a>
 <a href="#hordes">Hordes</a>
+<a href="#model-loading">Model loading</a>
 <a href="#improvements">Vanilla comparison</a>
 <a href="#self-test">Test my CPU</a>
 </div>
@@ -152,9 +153,11 @@
 
 <section class="log-width build-run" id="recovery" aria-labelledby="recovery-title">
 <div class="run-heading"><div><h2 id="recovery-title">When play gets interrupted</h2>
-<p>Five offline tests on Linux using simulated players and V3.50 b16 game libraries.</p></div></div>
+<p>Six offline tests on Linux using simulated players and V3.50 b16 game libraries.</p></div></div>
 <p class="run-guide">Open a result to see what changed. Memory figures cover new managed allocations in the warmed test loop. Total game memory and live server performance are outside these tests.</p>
 <div class="run-timings"><details class="run-step recovery-case">
+<summary><span class="wave-mod">Region trial</span><span>A crossing interrupted by a restart</span><strong>4,096 inventories</strong></summary>
+<p>We moved simulated backpacks, toolbelts and equipment between two local workers, one at a time. The b16 reader recovered every inventory after restart. We also swapped two records, and the check rejected them. Each sample used 544 bytes, or 2,228,224 bytes in all. In a separate crash test only one side could resume. Live region travel is still in development.</p></details><details class="run-step recovery-case">
 <summary><span class="wave-mod">Quest Care</span><span>Saving a full quest</span><strong>255 / 255 fields</strong></summary>
 <p>Adding a trader to a job with 255 custom fields broke the next load. We saved the job in memory and read it back with the game’s b16 code. All 255 fields survived. With 253 fields, the original shop and one pending reward also fit.</p></details><details class="run-step recovery-case">
 <summary><span class="wave-mod">Last Letters</span><span>A late reply after changing jobs</span><strong>0 stray entries</strong></summary>
@@ -319,6 +322,51 @@
 <p>Median time per save</p>
 <details><summary>Breakdown and method</summary>
 <dl><div><dt>Managed bytes allocated per save</dt><dd>2,360,496 B → 632 B</dd></div></dl><p>Each relay had 16 links and 16 supply targets. Each run wrote the same 140,008 bytes to local disk 25 times after five warmups, including flush and backup. Values are medians of three run medians. Disk speed affects the result.</p></details></article></div></div></section>
+<section class="log-width bench" id="crowding" aria-labelledby="crowd-title">
+<p class="bench-kicker">Offline experiments · Synthetic data</p>
+<h2 id="crowd-title">What if everyone defends one base?</h2>
+<p class="bench-lead">We placed 4,096 simulated players on a map. Switch layouts to see how many zombies are nearby for the busiest players. These counts do not predict server capacity or FPS.</p>
+<fieldset class="cell-view crowd-switch">
+<legend>Where are the players?</legend>
+<input type="radio" name="crowding" id="site-spread"><label for="site-spread">Spread out</label><input type="radio" name="crowding" id="site-towns" checked><label for="site-towns">64 towns</label><input type="radio" name="crowding" id="site-siege"><label for="site-siege">One siege</label>
+<div aria-live="polite"><div class="crowd-spread"><dl><div><dt>25,000 Zombies</dt>
+<dd><strong>7</strong> within 64 m</dd>
+<dd><b>3</b> within 16 m</dd></div><div><dt>50,000 Zombies</dt>
+<dd><strong>13</strong> within 64 m</dd>
+<dd><b>5</b> within 16 m</dd></div></dl>
+<p>Other players within 64 m <b>0</b></p></div><div class="crowd-towns"><dl><div><dt>25,000 Zombies</dt>
+<dd><strong>282</strong> within 64 m</dd>
+<dd><b>25</b> within 16 m</dd></div><div><dt>50,000 Zombies</dt>
+<dd><strong>564</strong> within 64 m</dd>
+<dd><b>47</b> within 16 m</dd></div></dl>
+<p>Other players within 64 m <b>47</b></p></div><div class="crowd-siege"><dl><div><dt>25,000 Zombies</dt>
+<dd><strong>4,902</strong> within 64 m</dd>
+<dd><b>331</b> within 16 m</dd></div><div><dt>50,000 Zombies</dt>
+<dd><strong>9,802</strong> within 64 m</dd>
+<dd><b>653</b> within 16 m</dd></div></dl>
+<p>Other players within 64 m <b>847</b></p></div></div>
+</fieldset>
+<p class="bench-foot">Each number is a separate 95th percentile. At least 95% of the players had that many neighbours or fewer. The test counts distances on flat ground, including through walls.</p>
+<details><summary>How we placed the crowds</summary>
+<p>In the first test each player stood at the centre of a 64 m square. Towns used 128 m squares. The siege used one 256 m square. We kept the same player positions for both zombie populations in each layout.</p></details>
+<div class="wave-columns">
+<div><h3>Choosing a way around you</h3>
+<article class="wave-case"><p class="wave-mod">Horde Sense · 0.8.0 → 0.8.1</p>
+<h4>Position reads per step</h4>
+<div class="wave-pair"><strong>262,144 → 32,768</strong><b class="fall">−87.5%</b></div>
+<p>64 defenders, 4,096 zombies. Sharing nearby positions gave the same flanking decisions with fewer reads.</p>
+<details><summary>Small and large groups</summary>
+<p>One flanking request per defender. We compared the previous scan with a shared grid. This counts reads from simulated objects, excluding work inside the grid. Vanilla has no matching flanking routine.</p>
+<p>Four defenders and 512 zombies<br><b>2,048 → 2,048</b></p>
+<p>4,096 defenders and 50,000 zombies<br><b>204,800,000 → 400,000</b></p></details></article></div>
+<div><h3>Crossing a region border</h3>
+<article class="wave-case"><p class="wave-mod">Two local processes</p>
+<h4>Inventory records preserved</h4>
+<div class="wave-pair"><strong>4,096 / 4,096</strong></div>
+<p>We stopped both processes and checked every byte of the simulated inventories. Each record had exactly one owner.</p>
+<details><summary>Interruptions and retries</summary>
+<p>We retried 512 cancelled crossings and rejected 4,608 late messages. Each record held 16,384 bytes. The workers shared one local database. No game clients connected.</p></details></article></div>
+</div></section>
 
 <section class="log-width bench" id="hordes" aria-labelledby="wave-title">
 <p class="bench-kicker">Test builds after 0.2.16 · Linux x64</p>
@@ -358,12 +406,54 @@
 <details class="wave-limits"><summary>How many shadows can change? · Horde Frame 0.5.0</summary>
 <p>Simulated limits for ordinary shadows that can be paused. Heavy mode → sustained low FPS. After three seconds at 20 FPS or below, Auto can reduce more shadows if at least 48 awake zombies are within 32 m. Zombies stay visible. A 10,000-frame steady loop allocated 0 B. GPU savings remain unknown.</p>
 <dl><div><dt>96 Zombies</dt><dd>32 → 64</dd></div><div><dt>128 Zombies</dt><dd>64 → 96</dd></div><div><dt>256 Zombies</dt><dd>96 → 128</dd></div><div><dt>512 Zombies</dt><dd>128 → 128</dd></div></dl></details>
+<details id="spawn-reads"><summary>When will the next group arrive? · Horde Sense</summary>
+<p>The server can stop checking distances once another zombie cannot change the call for reinforcements. Every living zombie still counts. We compared position reads per decision in 0.2.27 and a test build.</p>
+<dl><div><dt>Blood Moon · all still approaching</dt><dd>50,000 → 24</dd></div><div><dt>Blood Moon · all at the wall</dt><dd>50,000 → 53</dd></div><div><dt>Outdoors · player positions</dt><dd>8,192 → 4,096</dd></div><div><dt>Wandering horde · player positions</dt><dd>8,192 → 4,096</dd></div></dl>
+<p>One simulated Blood Moon group had 50,000 living zombies and a wave limit of 30. We tried one player and then 4,096. Both runs gave the same counts. With 20,000 changes in crowd size and timing, both versions made the same spawn decisions.</p>
+<p>The other two tests read the positions of 4,096 simulated players to choose zombie strength. Difficulty stayed the same. These counts describe isolated checks. Live capacity and frame rates remain unmeasured.</p></details>
 <details id="tree-map"><summary>World loading · Tree map · Even Server 0.5.3</summary>
 <p>Packed tree map before → after. Linux Mono, five pairs of processes, seven batches of 1,024 changes to a 4 × 4 region. The uncompressed game map still writes faster at about 57 ns. The packed map trades speed for memory. Allocation figures come from .NET 10. Each timing covers one operation during loading.</p>
 <dl><div><dt>Write 16 cells</dt><dd>376,962 ns → 18,433 ns</dd></div><div><dt>Check 16 cells</dt><dd>972 ns → 622 ns</dd></div><div><dt>Read one cell</dt><dd>23.5 ns → 23.1 ns</dd></div><div><dt>Allocated per write</dt><dd>21,376 B → 288 B</dd></div></dl></details>
 <details id="trial-checks"><summary>Full pack checks for these test builds</summary>
 <p>Linux · SDK 10.0.405 · V3.50 b16. The pack, test projects and multiplayer scenarios ran separately. The smaller checks below can overlap. A distant gunshot still needs a game client to verify.</p>
 <dl><div><dt>Projects built</dt><dd>102</dd></div><div><dt>Uncompressed player files</dt><dd>173.9 MiB</dd></div><div><dt>Test projects passed</dt><dd>244 / 244</dd></div><div><dt>Server and client mods loaded in simulation</dt><dd>138 / 137</dd></div><div><dt>Inventory definitions on each side</dt><dd>454</dd></div><div><dt>Multiplayer scenarios</dt><dd>20 / 20</dd></div><div><dt>Guard targeting comparisons</dt><dd>256</dd></div><div><dt>Settlers with game configuration</dt><dd>47,250</dd></div><div><dt>City Blocks model checks</dt><dd>5,235</dd></div><div><dt>Dark Nights standalone and b16 checks</dt><dd>57,480 / 118</dd></div><div><dt>Power Watch logic and wire checks</dt><dd>189 / 4,152</dd></div></dl></details></section>
+<section class="log-width bench" id="zombie-detail" aria-labelledby="mesh-title">
+<p class="bench-kicker">Client experiment · Fine Tuning 0.15.0</p>
+<h2 id="mesh-title">How much detail does a horde need?</h2>
+<p class="bench-lead">We tested the same 256 simulated zombies at different sizes on screen. All three settings kept 253 visible. Strong shifted 20 more to the simplest mesh than the first trial.</p>
+<dl class="mesh-modes">
+<div class="mesh-row"><dt>Game</dt><dd>
+<div class="mesh-bar" aria-hidden="true"><i style="flex:56"></i><i style="flex:120"></i><i style="flex:77"></i><i style="flex:3"></i></div>
+<div class="mesh-counts"><span>High <b>56</b></span><span>Medium <b>120</b></span><span>Low <b>77</b></span><span>Hidden <b>3</b></span></div></dd></div>
+<div class="mesh-row"><dt>Earlier detail change</dt><dd>
+<div class="mesh-bar" aria-hidden="true"><i style="flex:6"></i><i style="flex:150"></i><i style="flex:97"></i><i style="flex:3"></i></div>
+<div class="mesh-counts"><span>High <b>6</b></span><span>Medium <b>150</b></span><span>Low <b>97</b></span><span>Hidden <b>3</b></span></div></dd></div>
+<div class="mesh-row"><dt>Strong</dt><dd>
+<div class="mesh-bar" aria-hidden="true"><i style="flex:6"></i><i style="flex:130"></i><i style="flex:117"></i><i style="flex:3"></i></div>
+<div class="mesh-counts"><span>High <b>6</b></span><span>Medium <b>130</b></span><span>Low <b>117</b></span><span>Hidden <b>3</b></span></div></dd></div>
+</dl>
+<p>These counts show which mesh was selected. In-game FPS and GPU time still need measurement. Distant joints can look stiffer on Strong.</p>
+<details><summary>How we tested the three settings</summary>
+<p>We ran the Fine Tuning code with stand-ins for Unity. Each model had three detail levels. Screen heights ranged from 0.05% to 25.55% in 0.1-point steps. All three settings hid models below 0.3%. We varied only the detail setting. Game uses the original thresholds in this test, without running a Vanilla client.</p>
+<p>Once all models were set up, 3,600 updates on Strong added 0 B of managed allocations on the test thread. We recorded no further mesh searches or changes in those updates. Finding new models and restoring them on exit cost extra.</p>
+</details></section>
+
+<section class="log-width build-run reader-run" id="model-loading" aria-labelledby="reader-title">
+<div class="run-heading"><div>
+<h2 id="reader-title">Loading workshop models</h2>
+<p>Offline experiment · Memory allocated while reading one model file</p></div>
+<div class="run-total"><strong>−57.3 %</strong>vs. 0.2.27</div></div>
+<dl class="reader-bars">
+<div><dt>Next Gen 0.2.27</dt><dd><span aria-hidden="true"><i style="width:100.000%"></i></span>
+<strong>350.8 MB</strong></dd></div>
+<div><dt>Test reader</dt><dd><span aria-hidden="true"><i style="width:42.701%"></i></span>
+<strong>149.8 MB</strong></dd></div>
+</dl>
+<p>The test reader unpacks models directly into their final arrays. All 224 models and their textures matched. Vanilla has no Workshop Art file to compare.</p>
+<details><summary>How we measured</summary>
+<p>Linux, .NET 10. After one warm-up per reader we ran five pairs in alternating order. We checked all 1,190,374 vertices, triangle indices, model names and texture bytes. The median fell from 350,790,344 to 149,790,944 bytes.</p>
+<p>We counted all managed allocations on the reading thread, including temporary copies. Peak RAM, graphics memory, load times and FPS need separate in-game tests.</p>
+</details></section>
 
 
 <section class="log-width bench" id="world-cells" aria-labelledby="cell-title">
