@@ -22,10 +22,21 @@ progress.hidden = true;
 pair.hidden = true;
 readout.textContent = message;
 }
-const failed = t('No reliable reading. Keep this tab active and try again.', 'Keine verlässliche Messung. Lass den Tab aktiv und versuche es erneut.');
+const failed = t('No reliable result. Run the test again.', 'Kein verlässliches Ergebnis. Starte den Test erneut.');
+const hidden = t('Test stopped because the tab was hidden. Keep it visible during the test.',
+'Der Tab war nicht sichtbar. Lass ihn während des Tests geöffnet und sichtbar.');
+const deadline = t('The test took longer than 12 seconds. Close busy apps and try again.',
+'Der Test hat länger als 12 Sekunden gedauert. Schließe rechenintensive Programme und versuche es erneut.');
+const blocked = t('The browser could not start the test. Reload the page or try another browser.',
+'Der Browser konnte den Test nicht starten. Lade die Seite neu oder versuche es in einem anderen Browser.');
+const interrupted = t('The calculation was interrupted. Reload the page and try again.',
+'Die Berechnung wurde unterbrochen. Lade die Seite neu und versuche es erneut.');
+const clock = t('The browser timer could not measure both methods reliably. Try another browser.',
+'Die Zeitmessung des Browsers war zu ungenau. Probiere einen anderen Browser aus.');
 function finish(data) {
 const {before, after} = data;
-if (!Number.isFinite(before) || !Number.isFinite(after) || before <= 0 || after <= 0) return stop(failed);
+if (!Number.isSafeInteger(data.loops) || data.loops < 1 ||
+!Number.isFinite(before) || !Number.isFinite(after) || before <= 0 || after <= 0) return stop(failed);
 const difference = Math.round((after / before - 1) * 1000) / 10;
 if (!Number.isFinite(difference)) return stop(failed);
 const label = difference === 0 ? t('Same time', 'Gleiche Zeit') :
@@ -52,22 +63,23 @@ progress.value = 0;
 progress.hidden = false;
 worker.onmessage = ({data}) => {
 if (worker !== job) return;
+if (!data || data.failed) return stop(data?.clock ? clock : failed);
 if (data.step === 0) {
 progress.value = 0;
 readout.textContent = t('Trying longer rounds…', 'Neuer Versuch mit längeren Runden…');
-} else if (data.step) {
+} else if (Number.isInteger(data.step) && data.step > 0 && data.step <= 8) {
 progress.value = data.step;
 readout.textContent = t('Round ', 'Runde ') + data.step + ' / 8';
 } else if (data.result) finish(data.result);
 else stop(failed);
 };
-worker.onerror = () => { if (worker === job) stop(failed); };
-timeout = setTimeout(() => stop(failed), 12000);
+worker.onerror = worker.onmessageerror = () => { if (worker === job) stop(interrupted); };
+timeout = setTimeout(() => { if (worker === job) stop(deadline); }, 12000);
 worker.postMessage(Number(size.value));
-} catch { stop(failed); }
+} catch { stop(blocked); }
 };
 size.onchange = () => stop('');
 window.addEventListener('pagehide', () => stop(''));
-document.addEventListener('visibilitychange', () => { if (document.hidden && job) stop(failed); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && job) stop(hidden); });
 root.querySelector('#bench-tools').hidden = false;
 })();
