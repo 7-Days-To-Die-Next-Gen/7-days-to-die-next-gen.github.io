@@ -153,9 +153,11 @@
 
 <section class="log-width build-run" id="recovery" aria-labelledby="recovery-title">
 <div class="run-heading"><div><h2 id="recovery-title">When play gets interrupted</h2>
-<p>Six offline tests on Linux using simulated players and V3.50 b16 game libraries.</p></div></div>
+<p>Seven offline tests on Linux with simulated players. Some also use V3.50 b16 game libraries.</p></div></div>
 <p class="run-guide">Open a result to see what changed. Memory figures cover new managed allocations in the warmed test loop. Total game memory and live server performance are outside these tests.</p>
 <div class="run-timings"><details class="run-step recovery-case">
+<summary><span class="wave-mod">Shared Access</span><span>Switching crates while waiting</span><strong>360,448 → 0 B</strong></summary>
+<p>We reopened a crate before the first reply arrived. In the Shared Access 0.6.4 trial, the old reply left the new window alone. Vanilla allows one player at a time, so we used pack 0.2.28 for the shared crate comparison. Looking up 1,024 turns in order took 524,800 crate checks before and 1,024 direct matches in the trial. We also sent 4,096 changes to three simulated readers. Both versions delivered all 12,288 updates. The byte counts cover temporary allocations during dispatch after warm-up, excluding encoding and network traffic.</p></details><details class="run-step recovery-case">
 <summary><span class="wave-mod">Region trial</span><span>A crossing interrupted by a restart</span><strong>4,096 inventories</strong></summary>
 <p>We moved simulated backpacks, toolbelts and equipment between two local workers, one at a time. The b16 reader recovered every inventory after restart. We also swapped two records, and the check rejected them. Each sample used 544 bytes, or 2,228,224 bytes in all. In a separate crash test only one side could resume. Live region travel is still in development.</p></details><details class="run-step recovery-case">
 <summary><span class="wave-mod">Quest Care</span><span>Saving a full quest</span><strong>255 / 255 fields</strong></summary>

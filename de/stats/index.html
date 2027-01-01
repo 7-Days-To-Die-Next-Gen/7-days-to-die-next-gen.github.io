@@ -153,9 +153,11 @@
 
 <section class="log-width build-run" id="recovery" aria-labelledby="recovery-title">
 <div class="run-heading"><div><h2 id="recovery-title">Wenn etwas dazwischenkommt</h2>
-<p>Sechs Offline-Tests unter Linux mit simulierten Spielern und Spielbibliotheken aus V3.50 b16.</p></div></div>
+<p>Sieben Offline-Tests unter Linux mit simulierten Spielern. Einige nutzen auch die Spielbibliotheken aus V3.50 b16.</p></div></div>
 <p class="run-guide">Öffne ein Ergebnis für die Details. Die Speicherwerte erfassen neue Zuweisungen im verwalteten Speicher nach dem Aufwärmen. Den gesamten Speicherbedarf und die Leistung im laufenden Spiel haben wir hier nicht gemessen.</p>
 <div class="run-timings"><details class="run-step recovery-case">
+<summary><span class="wave-mod">Shared Access</span><span>Beim Warten die Kiste wechseln</span><strong>360.448 → 0 B</strong></summary>
+<p>Wir öffneten eine Kiste erneut, bevor die erste Antwort eintraf. Im Test mit Shared Access 0.6.4 blieb das neue Fenster dabei unverändert. In Vanilla kann nur eine Person die Kiste öffnen. Deshalb verglichen wir den gemeinsamen Zugriff mit Paket 0.2.28. Für 1.024 Zugriffe der Reihe nach brauchten wir zuvor 524.800 Prüfungen. Im Versuch genügten 1.024 direkte Treffer. Außerdem schickten wir 4.096 Änderungen an drei simulierte Leser. Beide Versionen lieferten alle 12.288 Meldungen. Die Bytewerte erfassen nur vorübergehende Zuweisungen beim Verteilen nach dem Aufwärmen. Kodierung und Netzwerkverkehr sind ausgenommen.</p></details><details class="run-step recovery-case">
 <summary><span class="wave-mod">Regionentest</span><span>Neustart beim Regionswechsel</span><strong>4.096 Inventare</strong></summary>
 <p>Wir übertrugen simulierte Rucksäcke, Werkzeugleisten und Ausrüstung nacheinander zwischen zwei lokalen Prozessen. Der Spielcode aus b16 las nach dem Neustart jedes Inventar wieder ein. Zwei absichtlich vertauschte Datensätze wies die Prüfung zurück. Jede Probe belegte 544 Byte, insgesamt 2.228.224 Byte. Im separaten Absturztest konnte nur eine Seite fortfahren. Regionswechsel im Spiel sind noch in Arbeit.</p></details><details class="run-step recovery-case">
 <summary><span class="wave-mod">Quest Care</span><span>Einen vollen Auftrag speichern</span><strong>255 / 255 Felder</strong></summary>
