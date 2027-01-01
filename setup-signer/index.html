@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CVMG+GXumYombE+DY7ax3GJAvNNj40srnpeuEsrjdhc='; style-src 'sha256-pbQhfGrxhbyPrr0WkrIwmq3LECgnqDTOJ+Atnu+lEbU='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Next Gen · Release key</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#151717;color:#f6f1e8}
+body{margin:0;overflow-wrap:anywhere;border-top:4px solid #ff7b51}
+main{width:min(100% - 32px,690px);margin:clamp(20px,7vh,80px) auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header b,small{font-weight:750;font-size:.79rem;letter-spacing:.13em;text-transform:uppercase;color:#ff986e}
+h1{font-size:clamp(1.95rem,6vw,2.85rem);letter-spacing:-.04em;line-height:1.13;margin:22px 0 10px}
+h2{font-size:1.36rem;line-height:1.28;margin:10px 0}
+p,li{color:#d4d7cf;margin:10px 0}strong{color:#fff}
+section{padding:clamp(14px,4vw,27px);background:#212524;border:1px solid #434845;border-radius:8px;margin:20px 0 10px}
+ol{padding-left:22px}li{padding-left:5px}
+label{display:flex;gap:12px;align-items:baseline;margin:20px 0;cursor:pointer}
+input{width:20px;height:20px;flex:none;accent-color:#ff8c60;align-self:start}
+button{max-width:100%;overflow-wrap:anywhere;color:#191e1b;background:#ff976d;padding:12px 19px;font:inherit;font-weight:720;border:1px solid transparent;border-radius:5px;cursor:pointer;margin:8px 8px 4px 0}
+button:hover{background:#ffb38b}button:disabled{opacity:.55;cursor:default}
+.alt{background:transparent;color:inherit;border-color:#747974;font-size:.9rem}.alt:hover{background:#373d39}
+:focus-visible{outline:3px solid #ffd3ae;outline-offset:3px}
+code{font:600 .94rem/1.55 ui-monospace,monospace;color:#ffe0c3;overflow-wrap:anywhere;user-select:all}
+output{display:block;color:#ffce90;font-weight:600;min-height:1.7em;margin:12px 0}
+footer{border-top:1px solid #424845;padding-top:12px;font-size:.86rem;color:#c1c8c0}
+#code{display:block;max-height:9em;overflow:auto;background:#151717;padding:13px;border-radius:4px;font-size:.82rem}
+#finger{display:block;padding:8px 0}.notice{border-left:3px solid #ff9064;padding-left:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><b>Next Gen / ModSync</b><button id="lang" class="alt" type="button">Deutsch</button></header>
+<h1 data-i="title">Set up a release key</h1>
+<p data-i="lead">Create a separate key for gameplay updates. Your owner key stays offline. This page never needs it.</p>
+<noscript>Enable JavaScript for local key generation. Für die lokale Erstellung ist JavaScript erforderlich.</noscript>
+<section id="panel" hidden>
+<small id="step"></small>
+<h2 id="heading" tabindex="-1"></h2>
+<div id="prepare">
+<ol>
+<li><span data-i="repo"></span> <code>7-Days-To-Die-Next-Gen/pack-signing</code></li>
+<li data-i="protect"></li>
+<li data-i="environment"></li>
+<li data-i="clipboard"></li>
+</ol>
+<p data-i="trust" class="notice"></p>
+<label><input id="ready" type="checkbox" autocomplete="off"><span data-i="checked"></span></label>
+<button id="create" type="button" disabled data-i="create"></button>
+</div>
+<div id="secret" hidden>
+<p data-i="where"></p>
+<code>RELEASE_SIGNING_PEM</code>
+<p class="notice" data-i="private"></p>
+<button type="button" id="copyPrivate" data-i="copyPrivate"></button>
+<p data-i="replace"></p>
+<button id="saved" type="button" disabled class="alt" data-i="saved"></button>
+</div>
+<div id="pin" hidden>
+<p data-i="other"></p>
+<code>RELEASE_MODULUS_SHA256</code>
+<code id="finger"></code>
+<button id="copyPin" type="button" data-i="copyPin"></button>
+<button id="finish" type="button" class="alt" data-i="finish"></button>
+</div>
+<div id="public" hidden>
+<p data-i="confirm"></p>
+<code id="compare"></code>
+<p data-i="share"></p>
+<code id="code" tabindex="0"></code>
+<button id="copyPublic" type="button" data-i="copyPublic"></button>
+<p class="notice" data-i="after"></p>
+</div>
+</section>
+<output role="status" id="message" aria-live="polite"></output>
+<footer><span data-i="footer"></span><button hidden id="discard" class="alt" type="button" data-i="discard"></button></footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const labels = {
+    title:['Set up a release key','Updateschlüssel einrichten'],
+    lead:['Create a separate key for gameplay updates. Your owner key stays offline. This page never needs it.',
+          'Erstelle einen eigenen Schlüssel für Spielupdates. Dein Eigentümerschlüssel bleibt offline. Diese Seite braucht ihn nicht.'],
+    repo:['Open GitHub in another tab. Keep Actions disabled. Check the repository and the three reviewed files on main.',
+          'Öffne GitHub in einem zweiten Tab. Lass Actions aus. Prüfe das Repository und die drei geprüften Dateien auf main.'],
+    protect:['Protect main for everyone, including admins. Require a pull request, a code owner’s approval, fresh approval after changes, last-push review and resolved conversations. Block force pushes and deletion.',
+             'Schütze main auch für Admins. Verlange Pull Requests, Freigabe durch den Code-Eigentümer, erneute Freigabe nach Änderungen, Prüfung des letzten Pushs und geklärte Diskussionen. Verbiete erzwungene Pushs und das Löschen.'],
+    environment:['In Settings → Environments, select pack-signing. Allow only the main branch. Exclude tags and admin bypass. Verify the environment has no secrets.',
+                 'Wähle unter Settings → Environments die Umgebung pack-signing. Erlaube nur den Zweig main, keine Tags und keine Umgehung durch Admins. Prüfe, dass noch keine Geheimnisse vorhanden sind.'],
+    clipboard:['Use a trusted computer. Turn off clipboard history and sync. Close screen sharing. Keep this tab open. Save the private value within 15 minutes of generating it.',
+               'Nutze einen vertrauenswürdigen Rechner. Schalte Verlauf und Synchronisierung der Zwischenablage sowie die Bildschirmfreigabe aus. Lass diesen Tab offen. Speichere den privaten Wert innerhalb von 15 Minuten nach dem Erstellen.'],
+    trust:['This page cannot check GitHub settings. The new key is exportable. A workflow with access to it could copy it. Do not replace existing secrets.',
+           'Diese Seite kann die Einstellungen bei GitHub nicht prüfen. Der neue Schlüssel ist exportierbar. Ein berechtigter Workflow könnte ihn kopieren. Überschreibe keine vorhandenen Geheimnisse.'],
+    checked:['I verified the protections, the empty environment and my clipboard settings.',
+             'Ich habe den Schutz, die leere Umgebung und die Zwischenablage geprüft.'],
+    create:['Generate a new key','Neuen Schlüssel erzeugen'],
+    where:['In the pack-signing environment, choose Add environment secret. Enter this name first, before copying the private value.',
+           'Wähle in der Umgebung pack-signing die Option Add environment secret. Trage zuerst diesen Namen ein, bevor du den privaten Wert kopierst.'],
+    private:['Paste the private value only into the GitHub secret field. Never paste it into chat, an issue or a repository file.',
+             'Füge den privaten Wert nur ins geheime Eingabefeld bei GitHub ein. Niemals in einen Chat, ein Issue oder eine Datei im Repository einfügen.'],
+    copyPrivate:['Copy private value for GitHub','Privaten Wert für GitHub kopieren'],
+    replace:['Save it in GitHub. Then return here. The next step replaces the clipboard with the public fingerprint.',
+             'Speichere den Wert bei GitHub. Kehre dann hierher zurück. Der nächste Schritt ersetzt den Inhalt der Zwischenablage durch den öffentlichen Fingerabdruck.'],
+    saved:['Saved. Replace clipboard','Gespeichert. Zwischenablage ersetzen'],
+    other:['In the same environment, add a second secret. Enter this name, then copy and paste the fingerprint.',
+           'Lege in derselben Umgebung ein zweites Geheimnis an. Trage diesen Namen ein. Kopiere danach den Fingerabdruck und füge ihn ein.'],
+    copyPin:['Copy fingerprint','Fingerabdruck kopieren'],
+    finish:['Both values saved','Beide Werte gespeichert'],
+    confirm:['Compare this fingerprint with the one the operator returns before approving any update.',
+             'Vergleiche diesen Fingerabdruck vor der Freigabe mit dem Wert, den die Release-Verwaltung zurückmeldet.'],
+    share:['Copy only this public code back to the release operator. It contains the public key and a proof that this browser generated a matching signature.',
+           'Gib nur diesen öffentlichen Code an die Release-Verwaltung weiter. Er enthält den öffentlichen Schlüssel und eine passende Signatur aus diesem Browser.'],
+    copyPublic:['Copy public code for chat','Öffentlichen Code für den Chat kopieren'],
+    after:['Keep this tab open to compare the fingerprint. Keep Actions disabled. This code grants no authority. The owner must review the fingerprint and sign the updater before it can accept patches.',
+           'Lass diesen Tab zum Vergleich offen. Lass Actions deaktiviert. Dieser Code vergibt keine Rechte. Vor dem ersten Update muss der Eigentümer den Fingerabdruck prüfen und den Updater signieren.'],
+    discard:['Clear this session','Sitzung leeren'],
+    footer:['Local generation · RSA 3072 · No uploads','Lokale Erstellung · RSA 3072 · Kein Upload'],
+    making:['Generating and checking the key locally…','Schlüssel wird lokal erstellt und geprüft…'],
+    copied:['Private value copied. Paste only into GitHub.','Privater Wert kopiert. Nur bei GitHub einfügen.'],
+    copiedPin:['Public fingerprint copied.','Öffentlicher Fingerabdruck kopiert.'],
+    copiedPublic:['Public code copied. You can paste it into chat.','Öffentlicher Code kopiert. Du kannst ihn jetzt in den Chat einfügen.'],
+    denied:['Copy failed. Allow clipboard access for this page and try again.','Kopieren fehlgeschlagen. Erlaube den Zugriff auf die Zwischenablage und versuche es erneut.'],
+    stopped:['Session closed. Clear the clipboard manually. Do not overwrite any saved secret.','Sitzung beendet. Leere die Zwischenablage manuell. Überschreibe keine gespeicherten Geheimnisse.'],
+    unavailable:['Setup unavailable. Use the official page directly in a modern browser.','Einrichtung nicht verfügbar. Öffne die offizielle Seite direkt in einem aktuellen Browser.'],
+    headings:[['Check GitHub first','Save the private value in GitHub','Save the public fingerprint','Share the public code'],
+              ['GitHub prüfen','Privaten Wert bei GitHub speichern','Öffentlichen Fingerabdruck speichern','Öffentlichen Code weitergeben']]
+  };
+  let de = Number(/^de\b/i.test(navigator.language));
+  let index = 0, status = '', closed = false, busy = false, timer, expires = 0;
+  let privateBytes, fingerprint = '', enrollment = '';
+  const say = key => { status = key; $('message').textContent = key ? labels[key][de] : ''; };
+  function render() {
+    document.documentElement.lang = de ? 'de' : 'en';
+    document.title = 'Next Gen · ' + labels.title[de];
+    $('lang').textContent = de ? 'English' : 'Deutsch';
+    for (const el of document.querySelectorAll('[data-i]')) el.textContent = labels[el.dataset.i][de];
+    $('step').textContent = (de ? 'Schritt ' : 'Step ') + (index + 1) + ' / 4';
+    $('heading').textContent = labels.headings[de][index];
+    say(status);
+  }
+  function show(next) {
+    index = next;
+    for (const [i,id] of ['prepare','secret','pin','public'].entries()) $(id).hidden = i !== index;
+    $('discard').hidden = !index;
+    render();
+    $('heading').focus();
+  }
+  function forget() {
+    if (privateBytes) privateBytes.fill(0);
+    privateBytes = undefined;
+  }
+  function close(reason) {
+    closed = true;
+    clearTimeout(timer);
+    forget();
+    enrollment = fingerprint = $('code').textContent = $('compare').textContent = $('finger').textContent = '';
+    $('panel').hidden = $('discard').hidden = true;
+    say(reason);
+  }
+  // Check again on return from a background tab where timers may have paused.
+  function expired() {
+    if (!closed && expires && Date.now() >= expires) close('stopped');
+    return closed;
+  }
+  addEventListener('focus', expired);
+  document.addEventListener('visibilitychange', expired);
+  const b64 = b => btoa(String.fromCharCode(...b));
+  const url64 = b => b64(b).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  const hex = b => Array.from(b, n => n.toString(16).padStart(2,'0')).join('');
+  const key = {name:'RSASSA-PKCS1-v1_5', hash:'SHA-256', modulusLength:3072, publicExponent:new Uint8Array([1,0,1])};
+  async function generate() {
+    if (index || busy || closed || !$('ready').checked) return;
+    busy = $('create').disabled = $('ready').disabled = true;
+    say('making');
+    try {
+      const pair = await crypto.subtle.generateKey(key,true,['sign','verify']);
+      const pub = await crypto.subtle.exportKey('jwk',pair.publicKey);
+      if (pub.e !== 'AQAB' || !/^[a-zA-Z0-9_-]{512}$/.test(pub.n)) throw Error();
+      const raw = Uint8Array.from(atob(pub.n.replaceAll('-','+').replaceAll('_','/')), c => c.charCodeAt(0));
+      const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',raw));
+      const prefix = 'ng-release-key-v1.' + pub.n;
+      const message = new TextEncoder().encode('NextGen/enroll/v1\0' + prefix);
+      const signature = new Uint8Array(await crypto.subtle.sign(key.name,pair.privateKey,message));
+      if (signature.length !== 384 || !await crypto.subtle.verify(key.name,pair.publicKey,signature,message)) throw Error();
+      const bytes = new Uint8Array(await crypto.subtle.exportKey('pkcs8',pair.privateKey));
+      if (closed) { bytes.fill(0); return; }
+      privateBytes = bytes;
+      fingerprint = hex(hash);
+      enrollment = prefix + '.' + url64(signature);
+      say('');
+      show(1);
+      expires = Date.now() + 15*60*1000;
+      timer = setTimeout(() => close('stopped'), 15*60*1000);
+    } catch { close('unavailable'); }
+    finally { busy = false; }
+  }
+  async function copy(at, value, notice, done) {
+    if (busy || expired() || index !== at) return;
+    busy = true;
+    say('');
+    try {
+      await navigator.clipboard.writeText(value());
+      if (!expired()) { say(notice); done(); }
+    } catch { if (!closed) say('denied'); }
+    finally { busy = false; }
+  }
+  $('lang').onclick = () => { de = 1-de; render(); };
+  $('discard').onclick = () => close('stopped');
+  addEventListener('pagehide',() => close('stopped'));
+  $('ready').checked = false;
+  $('ready').onchange = () => { $('create').disabled = !$('ready').checked; };
+  $('create').onclick = generate;
+  $('copyPrivate').onclick = () => copy(1, () => '-----BEGIN PRIVATE KEY-----\n' +
+    b64(privateBytes).match(/.{1,64}/g).join('\n') + '\n-----END PRIVATE KEY-----\n', 'copied', () => { $('saved').disabled = false; });
+  $('saved').onclick = () => {
+    if ($('saved').disabled) return;
+    copy(1, () => fingerprint, 'copiedPin', () => {
+      forget();
+      clearTimeout(timer);
+      expires = 0;
+      $('finger').textContent = fingerprint;
+      show(2);
+    });
+  };
+  $('copyPin').onclick = () => copy(2, () => fingerprint, 'copiedPin', () => {});
+  $('finish').onclick = () => {
+    if (index !== 2 || busy || expired()) return;
+    $('compare').textContent = fingerprint;
+    $('code').textContent = enrollment;
+    say('');
+    show(3);
+  };
+  $('copyPublic').onclick = () => copy(3, () => enrollment, 'copiedPublic', () => {});
+  render();
+  if (self !== top || location.href !== 'https://7-days-to-die-next-gen.github.io/setup-signer/' ||
+      !isSecureContext || !crypto.subtle || !navigator.clipboard?.writeText || navigator.serviceWorker?.controller) {
+    close('unavailable');
+    return;
+  }
+  $('panel').hidden = false;
+})();
+</script>
+</body>
+</html>
