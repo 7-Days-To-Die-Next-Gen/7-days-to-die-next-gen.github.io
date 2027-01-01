@@ -262,6 +262,19 @@ try {
 const response = await fetch('/join.json', { cache: 'no-store' });
 if (!response.ok) throw new Error('Release unavailable');
 const join = await response.json();
+const latest = document.querySelector('.latest[data-installer]');
+const patch = latest?.querySelector('[data-v="release"]')?.textContent;
+if (latest && latest.dataset.installer === join.release && versionPattern.test(patch) && newer(patch, join.release)) {
+if (initial) {
+const note = document.createElement('p');
+note.className = 'quiet';
+note.textContent = say(
+`The installer is for ${join.release}. Open ModSync → Updates to check for ${patch}.`,
+`Das Installationspaket ist für ${join.release}. Öffne ModSync → Updates und suche nach ${patch}.`);
+document.querySelector('#join .when-out')?.prepend(note);
+}
+join.release = patch;
+}
 refreshChangelog(join.release);
 if (initial) showDownloads(join);
 } catch {
